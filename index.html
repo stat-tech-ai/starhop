@@ -1607,6 +1607,10 @@ button.c1hgr{display:grid;gap:2px;width:100%;margin:8px 0 0;padding:8px 0 0;bord
 .xsclk.idle{color:var(--muted);font-size:28px}
 .xsmeta{font-size:11.5px;color:var(--muted);line-height:1.45}
 .xsbtns{display:flex;gap:8px;margin-top:10px;position:relative;z-index:1}.xsbtns .btn{flex:1;white-space:nowrap}.xsbtns .btn.ghost{flex:0 0 auto}
+.xsminin{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0 2px;font-size:12.5px;color:var(--muted)}
+.xsminin input{width:5.5em;height:40px;font-size:17px;font-weight:700;text-align:center;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);font-variant-numeric:tabular-nums}
+.xshand{margin-top:10px;position:relative;z-index:1;width:100%}
+@media (max-width:374px){.xsbtns{flex-wrap:wrap}.xsbtns .btn.ghost{flex:1 1 0}.xsbtns .btn.hot{flex:1 1 100%}}
 .xslab{font-size:12px;font-weight:700;color:var(--muted);margin-top:8px}
 .xsml{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .xsmr{display:flex;align-items:center;gap:10px;padding:9px 10px 9px 12px;border-top:1px solid var(--line)}.xsml .xsmr:first-child{border-top:0}
@@ -2455,6 +2459,23 @@ html.calm .tmtank .tmwave{animation:none}
 .fsxmodel{font-size:12.5px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
 .fsxmodel span[lang]{font-family:var(--en)}
 .fsxsum b{display:block;margin-bottom:6px}
+.tjc .exh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px}.tjc .exov{font-family:var(--display);font-size:20px;color:var(--fg)}.tjc .sub{margin-top:4px}
+
+/* V180 書くタブ:入力欄は大きく、書くほど伸びる(中でスクロールしない)。iPhoneで拡大されない16px */
+#mailInput{min-height:220px;resize:none;overflow:hidden;font-size:16px;line-height:1.6;padding:14px 14px 18px}
+#wMemoIn{resize:none;overflow:hidden;font-size:16px}
+.wmeta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wmeta .lnk.wrest{margin-left:auto;font-size:12.5px;padding:6px 2px}
+.whist{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.whist::after{content:"";flex:none;width:7px;height:7px;border-right:1.5px solid var(--muted);border-top:1.5px solid var(--muted);transform:rotate(45deg);margin-left:-2px;opacity:.7}
+.whist:active{transform:scale(.985)}
+.wdh .q{font-family:var(--en);font-size:14px;line-height:1.5;margin:2px 0 4px}
+.wdh .m{font-size:12px;color:var(--muted)}
+.wdet pre{white-space:pre-wrap;word-break:break-word;font-family:var(--en);font-size:14px;line-height:1.55;margin:0}
+.wdet .wold{font-size:12.5px;color:var(--muted);line-height:1.6}
+.wdet .wrd{font-size:13px;line-height:1.6;padding:6px 0;border-top:1px solid var(--line)}
+.wdet .wrd:first-of-type{border-top:0}
+.wdet .wrd span{display:block;font-size:12px;color:var(--muted)}
 </style>
 <script>
 /* iPhoneのSafariは「つまんで拡大」をCSSだけでは止めきれないため、ジェスチャーの開始を止める */
@@ -2777,7 +2798,7 @@ html.calm .tmtank .tmwave{animation:none}
           <div class="row" style="margin-top:10px"><button class="btn ghost" id="wNext" style="font-size:13px;padding:8px 14px">別のお題</button><button class="btn ghost" id="wList" style="font-size:13px;padding:8px 14px">問題一覧</button><button class="btn ghost" id="wTimerBtn" style="font-size:13px;padding:8px 14px" hidden>40分タイマー</button></div></div>
         <details class="card wmemo" id="wMemo" hidden><summary>構成メモ(書く前に3分)</summary><div class="sub" id="wMemoTip"></div><textarea class="mail" id="wMemoIn" rows="3" aria-label="構成メモ" autocapitalize="off"></textarea></details>
         <textarea class="mail" id="mailInput" aria-label="書く"></textarea>
-        <div class="wmeta"><span id="wCount"></span></div>
+        <div class="wmeta"><span id="wCount"></span><button class="lnk wrest" id="wRestore" hidden>前の文を戻す</button></div>
         <div class="seg" id="mailSeg"><button data-f="draft" aria-pressed="true">ヒント</button><button data-f="fix" aria-pressed="false">添削</button></div>
         <div id="draftPane" class="stack">
           <p class="h2">こんな表現を使ってみよう(タップで挿入)</p>
@@ -2928,7 +2949,7 @@ html.calm .tmtank .tmwave{animation:none}
   // 保存に失敗したら(容量いっぱいなど)、作り直せる控え(解説・例文の控え)を空けてもう一度。それでもだめなら画面の上に赤い1行で知らせる
   var saveFailN=0;
   function storeWrite(){ var r=parseInt(localStorage.getItem(STORE+".rev"),10)||0; if(r>storeRev){ markStale(); return; } localStorage.setItem(STORE, JSON.stringify(appState)); storeRev=r+1; localStorage.setItem(STORE+".rev", String(storeRev)); }
-  function freeCaches(){ var n=0; ["grammarCache","quizCache","flCache","lookCache","transCache"].forEach(function(k){ var o=appState[k]; if(o && typeof o==="object" && Object.keys(o).length){ appState[k]={}; n++; } }); try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(STORE+".broken.")===0 || k===STORE+".before-import"){ localStorage.removeItem(k); n++; } }); }catch(e){} return n; }
+  function freeCaches(){ var n=0; try{ var WH=appState.writing&&appState.writing.hist; if(WH){ var k=0; WH.forEach(function(h){ if(h.det && (h.det.notes||h.det.model)){ k++; if(k>5){ h.det={text:h.det.text, seg:h.det.seg, comment:h.det.comment, cefr:h.det.cefr, lite:1}; n++; } } }); } }catch(e){} ["grammarCache","quizCache","flCache","lookCache","transCache"].forEach(function(k){ var o=appState[k]; if(o && typeof o==="object" && Object.keys(o).length){ appState[k]={}; n++; } }); try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(STORE+".broken.")===0 || k===STORE+".before-import"){ localStorage.removeItem(k); n++; } }); }catch(e){} return n; }
   function saveStore(){ if(storeLocked || storeStale) return;
     try{ storeWrite(); if(saveFailN){ saveFailN=0; showSaveWarn(false); } return; }catch(e){}
     try{ if(freeCaches()){ storeWrite(); saveFailN=0; showSaveWarn(false); return; } }catch(e){}
@@ -3215,8 +3236,8 @@ html.calm .tmtank .tmwave{animation:none}
   }
   function compRaw(lim, end){
     var out=[], g={}, PS=appState.placement, ppT=(PS && PS.course && PS.pp>0) ? PS.pp : 0, pre=function(x){ return ppT>0 && x && typeof x.pp==="number" && x.pp<=ppT; };
-    (appState.turnBands||[]).forEach(function(x){ if(!x || !x.d || pre(x) || x.d<lim || x.d>end || typeof x.v!=="number") return; var k=x.c?("c"+x.c):("d"+x.d), o=g[k]||(g[k]={s:0,n:0,d:x.d}); o.s+=x.v; o.n++; if(x.d>o.d) o.d=x.d; });
-    Object.keys(g).forEach(function(k){ var o=g[k]; if(o.n>=3) out.push({k:"talk", d:o.d, v:o.s/o.n}); });
+    (appState.turnBands||[]).forEach(function(x){ if(!x || !x.d || pre(x) || x.d<lim || x.d>end || typeof x.v!=="number") return; var k=x.c?("c"+x.c):("d"+x.d), o=g[k]||(g[k]={s:0,n:0,d:x.d,cid:x.c||null}); o.s+=x.v; o.n++; if(x.d>o.d) o.d=x.d; });
+    Object.keys(g).forEach(function(k){ var o=g[k]; if(o.n>=3) out.push({k:"talk", d:o.d, v:o.s/o.n, cid:o.cid}); }); try{ tjApply(out); }catch(e){}
     (appState.assessments||[]).forEach(function(a){ if(!a || pre(a)) return; var v=bandNum(a.band), d=String(a.day||""); if(v==null || !/^\d{4}-/.test(d) || d<lim || d>end) return; if(a.src==="mock") out.push({k:"mock", d:d, v:v, w:(a.w>0&&a.w<=1)?a.w:1, via:a.via||a.place||"voice", full:a.full===1}); else if(!a.src) out.push({k:"app", d:d, v:v}); });
     (appState.imports||[]).forEach(function(im){ if(!im || pre(im) || !im.ev || im.ev.thin || !im.vb || !im.day || im.day<lim || im.day>end) return; var v=parseFloat(im.ev.band); if(!isFinite(v)) return; out.push({k:im.src==="lesson"?"lesson":"gpt", d:im.day, v:v, w:im.clean?0.5:1}); });
     ((appState.writing||{}).hist||[]).forEach(function(h){ if(!h || pre(h) || !/ielts/.test(h.type||"") || !h.day || h.day<lim || h.day>end) return; var v=bandNum(h.band); if(v==null) return; out.push({k:"write", d:h.day, v:v, w:h.type==="ielts1"?0.5:1}); }); // 本番と同じく Task 2 は Task 1 の2倍の重さ
@@ -3234,16 +3255,16 @@ html.calm .tmtank .tmwave{animation:none}
   //   ①のときは模擬テストの点も直す。ライティングは本物の試験の Writing があれば、前後30日の点と比べて直す。
   //   差は過去180日の点で見て(本物の試験は年に数回のため)、今の90日の点に当てる。
   var CAL_WIN=14, CAL_WIN_W=30, CAL_MAX=0.75, CAL_UP1=0.3; // 本物の試験が1回だけのときは、点を上げる向きの補正を0.3まで(甘くならないように)
-  var CAL_REF_JA={real:"本物の試験", mock:"声の模擬テスト", gptmock:"ChatGPTで受けた模擬テスト"};
+  var CAL_REF_JA={real:"本物の試験", mock:"声の模擬テスト", gptmock:"ChatGPTで受けた模擬テスト", anymock:"模擬・会話テスト"};
   var CAL_JA={talk:"アプリの会話", app:"レベル判定", gpt:"ChatGPTの取り込み", lesson:"レッスンの取り込み", mock:"声の模擬テスト", mockg:"文字・ChatGPTの模擬テスト", write:"ライティング"};
   function compCalib(out, keep, pool){
     pool=pool||out; var res={};
     var real=pool.filter(function(x){ return x.k==="real"; }), vm=pool.filter(function(x){ return x.k==="mock" && (x.w||1)>=1; }), gm=pool.filter(function(x){ return x.k==="mock" && x.via==="gpt" && x.full; });
-    var tiers=[]; if(real.length) tiers.push(["real",real]); if(vm.length>=2) tiers.push(["mock",vm]); if(gm.length>=2) tiers.push(["gptmock",gm]);
+    var tiers=[]; if(real.length) tiers.push(["real",real]); if(vm.length>=2) tiers.push(["mock",vm]); if(gm.length>=2) tiers.push(["gptmock",gm]); if(!tiers.length){ var am=pool.filter(function(x){ return x.k==="mock"; }); if(am.length) tiers.push(["anymock",am]); }
     function one(k, R, win, lab){ var df=[], used={};
       pool.forEach(function(x){ if(calKey(x)!==k) return; var m=R.filter(function(r){ return r!==x && Math.abs(keyDiff(x.d, r.d))<=win; }); if(!m.length) return; m.forEach(function(r){ used[r.d]=1; }); var mv=m.reduce(function(a,r){ return a+r.v; },0)/m.length; df.push(x.v-mv); });
       if(df.length<3) return false; var off=df.reduce(function(a,b){ return a+b; },0)/df.length*df.length/(df.length+3);
-      if(Math.abs(off)<0.1) return true; off=Math.max(-CAL_MAX, Math.min(CAL_MAX, Math.round(off*10)/10)); var cap=false; if(lab==="real" && Object.keys(used).length<2 && off<-CAL_UP1){ off=-CAL_UP1; cap=true; } res[k]={off:off, n:df.length, ref:lab, cap:cap};
+      if(Math.abs(off)<0.1) return true; off=Math.max(-CAL_MAX, Math.min(CAL_MAX, Math.round(off*10)/10)); var cap=false; if(lab==="real" && Object.keys(used).length<2 && off<-CAL_UP1){ off=-CAL_UP1; cap=true; } var cap1=false; if(lab==="anymock" && Object.keys(used).length<2 && Math.abs(off)>0.5){ off=off>0?0.5:-0.5; cap1=true; } res[k]={off:off, n:df.length, ref:lab, cap:cap, cap1:cap1};
       out.forEach(function(x){ if(calKey(x)===k){ x.raw=x.v; x.v=Math.max(0, Math.min(9, x.v-off)); } }); return true; }
     // 種類ごとに、上の基準から順に試す。本物の試験の前後に点が足りない種類は、声の模擬テスト→ChatGPTの模擬テストで直す(補正が消えて甘くならないように)
     ["talk","app","gpt","lesson","mock","mockg"].forEach(function(k){ for(var i=0;i<tiers.length;i++){ var t=tiers[i]; if(t[0]!=="real" && (k==="mock"||k==="mockg")) continue; if(one(k, t[1], CAL_WIN, t[0])) return; } });
@@ -3323,7 +3344,7 @@ html.calm .tmtank .tmwave{animation:none}
     s.appendChild(el("h3",null,"今の実力"));
     var tp=el("div","skbig"); tp.appendChild(el("span",null,"総合評価")); tp.appendChild(el("b",null,c?avg1(c.v):"—")); tp.appendChild(el("small",null,c?"±"+c.pm.toFixed(1)+" ・ 確かさ "+c.conf:"IELTSの目安")); s.appendChild(tp);
     if(c){ var cf=el("div","sub skconf"); cf.textContent="今の実力は "+avg1(c.lo)+"〜"+avg1(c.hi)+" のあいだと見ています。"+compTip(c); s.appendChild(cf); }
-    var calK=Object.keys(compCal); if(calK.length){ var cl=el("div","sub skconf"); cl.textContent="補正:"+calK.map(function(k){ var o=compCal[k]; var a=String(Math.abs(o.off)); return (CAL_JA[k]||COMP_JA[k]||k)+"の点は"+(CAL_REF_JA[o.ref]||"模擬テスト")+"より "+a+(o.off>0?" 高め":" 低め")+"に出ているため、その分を"+(o.off>0?"引いて":"足して")+"います"+(o.cap?"(比べられた本物の試験が1回だけなので、足すのは0.3までにしています)":""); }).join("。")+"。"; s.appendChild(cl); }
+    var calK=Object.keys(compCal); if(calK.length){ var cl=el("div","sub skconf"); cl.textContent="補正:"+calK.map(function(k){ var o=compCal[k]; var a=String(Math.abs(o.off)); return (CAL_JA[k]||COMP_JA[k]||k)+"の点は"+(CAL_REF_JA[o.ref]||"模擬テスト")+"より "+a+(o.off>0?" 高め":" 低め")+"に出ているため、その分を"+(o.off>0?"引いて":"足して")+"います"+(o.cap?"(比べられた本物の試験が1回だけなので、足すのは0.3までにしています)":"")+(o.cap1?"(比べられたテストが1回だけなので、0.5までにしています)":""); }).join("。")+"。"; s.appendChild(cl); }
     s.appendChild(skillRow("div","insheet", g.top?null:g.need));
     if(!g.top) s.appendChild(el("div","sub", "次の "+g.nx.cefr+" は IELTS "+g.nx.band+"。"+(!c?"会話かテストをすると点が出ます。":g.bandOk?"総合評価は届いています(幅の下の端 "+avg1(c.lo)+")。":"総合評価の幅の下の端(今 "+avg1(c.lo)+")が "+g.nx.band+" に届き、練習量・語彙・試験の形での確認もそろうと上がります。")));
     var JA={real:"本物の試験", realw:"本物の試験", mock:"模擬・会話テスト", talk:"アプリの会話", app:"AIでレベル判定", gpt:"ChatGPTの取り込み", lesson:"レッスンの取り込み", write:"IELTS Task 1・2"};
@@ -3417,13 +3438,65 @@ html.calm .tmtank .tmwave{animation:none}
   function aiJson(promptTxt, opts){ var jd=!!(opts&&opts.judge); if(AI.mode==="live" && AI.sample){ var o=Object.assign({modelTier:"default"}, opts||{}); delete o.judge; return AI.sample.json(promptTxt, o); } if(gmWanted()) return jd ? gmJudgeJson(promptTxt) : gmJson(promptTxt); return openaiJson(promptTxt); }
   // 採点・添削:2回採点して低い方を使う(AIの採点は甘くぶれやすいため)。score(d) は点の合計を返す関数。1回だけ成功したらそれを使う
   //  pick="high" なら高い方(IELTSのライティング:12-17 に決めた扱い。メール・日記と話す模擬テストは低い方のまま)
+  // ===== 採点の見直し(V179案):ライティングの点を4観点から出す・語数の決まり・ふつうのAIに落ちた採点を見分ける・2回採点の取り方 =====
+  // 総合のバンドはAIが書いた数字をそのまま使わず、4観点の平均から出す(IELTS全体の点と同じ丸め方:.25は上の0.5へ、.75は上の整数へ)
+  function bandRound(v){ return Math.floor(v*2+0.5+1e-9)/2; }
+  var WRT_MIN={ielts1:150, ielts2:250};
+  // ライティングの採点を整える:観点を0.5きざみに、語数が足りないときは課題の観点を上限で止め、全体の点を観点から計算し直す
+  function wrtNorm(d, type, words){ if(!d || !Array.isArray(d.criteria)) return d; var C=d.criteria.filter(function(c){ return Array.isArray(c) && isFinite(parseFloat(c[2])); }); if(C.length<3) return d;
+    C.forEach(function(c){ c[2]=Math.max(0, Math.min(9, Math.round(parseFloat(c[2])*2)/2)); });
+    var mn=WRT_MIN[type]; if(mn && words>0 && words<mn && /task/i.test(String(C[0][0]||""))){ var cap=words<mn*2/3 ? 4 : 5; if(C[0][2]>cap){ C[0][2]=cap; d.capNote=(type==="ielts1"?"Task 1":"Task 2")+"は"+mn+"語以上が条件です("+words+"語)。課題の観点を"+cap+".0までにしました。"; } }
+    var m=C.reduce(function(s,c){ return s+c[2]; },0)/C.length; d.aiBand=d.band; d.band=bandRound(m).toFixed(1); return d; }
+  // 2回採点の選び方(ライティングのIELTS):"high"=高いほう(12-17 の決定)/"avg"=2回の平均
+  function wrtPickPref(){ var v=appState.prefs.wrtPick; return v==="avg" ? "avg" : "high"; }
+  // 2回の平均:観点ごとに平均して全体を計算し直す(直しの文・解説は低いほうの回のものを使う)
+  function wrtAvg(L){ var a=L[0], b=L[1]; if(!b) return a; var out=Object.assign({}, a); out.criteria=a.criteria.map(function(c, i){ var o=(b.criteria||[])[i]; var v=(o && isFinite(parseFloat(o[2]))) ? (parseFloat(c[2])+parseFloat(o[2]))/2 : parseFloat(c[2]); return [c[0], c[1], Math.round(v*4)/4]; });
+    var m=out.criteria.reduce(function(s,c){ return s+c[2]; },0)/out.criteria.length; out.band=bandRound(m).toFixed(1); out.capNote=a.capNote||b.capNote; return out; }
+  function liteMark(d){ try{ if(d && typeof d==="object") Object.defineProperty(d, "_lite", {value:1, enumerable:false, configurable:true}); }catch(e){} return d; }
+  // ===== アプリの会話の点を、会話全体で採点し直す(V179案)=====
+  // 発言ごとの点(会話の返事と一緒に軽い型が付ける目安)は1発言だけを見るため甘く出やすい。
+  // 英語を60語以上話した会話は、終わったとき(または次の会話を始めたとき)に、模擬テストと同じ上の型・同じ目安・2回採点の低い方で、会話全体を採点し直す。
+  // 採点できた会話は、総合評価で発言ごとの平均の代わりにこの点を使う。appState.talkJ[cid]={d, v, c:{FC,LR,GRA}, w:語数, pt:発言ごとの平均}
+  var TJ_MIN_WORDS=60, tjBusy={};
+  function tjS(){ var T=appState.talkJ; if(!T || typeof T!=="object" || Array.isArray(T)) T=appState.talkJ={}; return T; }
+  function tjSnap(){ try{ if(!session.cid || mockOn()) return null; var us=session.turns.filter(function(t){ return t.role==="user"; }), w=us.reduce(function(s,t){ return s+enWords(t.content); },0);
+    var nb=(appState.turnBands||[]).filter(function(x){ return x && x.c===session.cid; }); if(nb.length<3 || w<TJ_MIN_WORDS) return null;
+    return {cid:session.cid, d:nb[nb.length-1].d, w:w, pt:nb.reduce(function(s,x){ return s+x.v; },0)/nb.length, turns:session.turns.map(function(t){ return {r:t.role, t:String(t.content||"")}; }).slice(-60), mode:modeLabel()}; }catch(e){ return null; } }
+  function tjPrompt(S){ var tr=S.turns.map(function(t){ return (t.r==="user"?"Candidate: ":"Partner: ")+t.t; }).join("\n");
+    return "You are an IELTS Speaking examiner. Below is a PRACTICE conversation ("+S.mode+") between a Japanese adult learner (Candidate) and an AI partner, not a test. Judge the learner's spoken English across the WHOLE conversation with the same standard you would use in a real IELTS Speaking test. The Candidate lines come from speech recognition of their voice; they may have been tidied a little, so do not give credit for fluency or accuracy that might only come from that tidying, and when unsure choose the lower band. Ignore Candidate lines written in Japanese. Short answers, answers that only repeat the partner's wording, and answers that never develop an idea should limit Fluency and Coherence and Lexical Resource as they would in the test. Do NOT rate pronunciation.\n"
+      +tr+"\n\nReply with only JSON: {\"FC\":band 0-9 in 0.5 steps for Fluency and Coherence,\"LR\":band for Lexical Resource,\"GRA\":band for Grammatical Range and Accuracy,\"why\":\"日本語1文:いちばん点を決めた理由(実際の発言を短く引用)\"}"+IELTS_SPK_GUIDE; }
+  function tjRun(S){ if(!S || tjBusy[S.cid] || tjS()[S.cid] || !aiLive()) return Promise.resolve(tjS()[S&&S.cid]||null); tjBusy[S.cid]=1;
+    return aiJudgeTwice(tjPrompt(S), function(d){ var t=0; ["FC","LR","GRA"].forEach(function(k){ var v=bandNum(d&&d[k]); if(v==null) throw 0; t+=v; }); return t; }, "low")
+      .then(function(d){ if(d && d._lite){ delete tjBusy[S.cid]; return null; } var c={}; ["FC","LR","GRA"].forEach(function(k){ c[k]=Math.round(bandNum(d[k])*2)/2; }); var v=Math.round((c.FC+c.LR+c.GRA)/3*100)/100, T=tjS();
+        T[S.cid]={d:S.d, v:v, c:c, w:S.w, pt:Math.round(S.pt*100)/100, why:sTxt(d.why,200)}; var ks=Object.keys(T); if(ks.length>80) ks.sort().slice(0, ks.length-80).forEach(function(k){ delete T[k]; });
+        delete tjBusy[S.cid]; saveStore(); try{ renderGrowth(); renderStudyLine(); }catch(e){} return T[S.cid]; }, function(){ delete tjBusy[S.cid]; return null; }); }
+  // 会話のまとめの画面に出す
+  function tjEndCard(s, tok){ var S=tjSnap(); if(!S) return; var have=tjS()[S.cid], box=el("div","card tjc"); s.appendChild(box);
+    function show(r){ box.textContent=""; if(!r){ box.appendChild(el("div","sub","会話全体の採点はできませんでした(次に会話を始めたとき、もう一度試します)")); return; }
+      var hd=el("div","exh"); hd.appendChild(el("b",null,"会話全体の採点")); hd.appendChild(el("b","exov", (Math.floor(r.v*2+1e-9)/2).toFixed(1))); box.appendChild(hd);
+      box.appendChild(el("div","sub","流暢さ "+r.c.FC+" ・ 語彙 "+r.c.LR+" ・ 文法 "+r.c.GRA+" ・ 発言ごとの平均は "+r.pt.toFixed(1)));
+      if(r.why) box.appendChild(richTx(r.why, "sub"));
+      box.appendChild(el("div","sub","模擬テストと同じ目安で採点しました。今の実力の計算には、発言ごとの平均ではなくこの点を使います。")); }
+    if(have){ show(have); return; }
+    if(!aiLive()){ box.remove(); return; }
+    box.appendChild(el("div","sub","会話全体を、模擬テストと同じ目安で採点しています…(30秒〜1分。閉じても裏で続きます)"));
+    tjRun(S).then(function(r){ if(tok!==sheetToken) return; show(r); }); }
+  // 次の会話を始める前に、まだ採点していない会話を裏で採点する
+  function tjBeforeReset(){ try{ var S=tjSnap(); if(S && !tjS()[S.cid]) tjRun(S); }catch(e){} }
+  function tjApply(out){ var T=appState.talkJ; if(!T || typeof T!=="object") return; out.forEach(function(x){ if(x.k==="talk" && x.cid && T[x.cid] && typeof T[x.cid].v==="number"){ x.pt=x.v; x.v=T[x.cid].v; x.j=1; } }); }
+
+  function sfNoteTry(){ try{ if(appState.sfNote179) return; if(!((appState.assessments||[]).length || (appState.turnBands||[]).length || ((appState.writing||{}).hist||[]).length)){ appState.sfNote179=1; saveStore(); return; } var cov=Array.prototype.some.call(document.querySelectorAll(".pmlayer"), function(e){ var r=e.getBoundingClientRect(); return !e.hidden && r.width>0 && r.height>0 && getComputedStyle(e).display!=="none" && getComputedStyle(e).visibility!=="hidden"; }) || ($("sheet") && !$("sheet").hidden); if(cov){ setTimeout(sfNoteTry, 3000); return; } toast("採点をきびしくしたので、点が変わることがあります。レベルは下がりません"); appState.sfNote179=1; saveStore(); }catch(e){} }
+  setTimeout(sfNoteTry, 3500); // 航路図や下からの画面が開いている間は待ち、見えたときに印を付ける
   function aiJudgeTwice(promptTxt, score, pick){ var ctag=calTag; calTag=null;
     var a=aiJson(promptTxt, {judge:true}).then(function(d){ return {d:d}; }, function(e){ return {e:e}; });
     var b=aiJson(promptTxt, {judge:true}).then(function(d){ return {d:d}; }, function(e){ return {e:e}; });
     return Promise.all([a,b]).then(function(r){
       var ok=r.filter(function(x){ var v; try{ v=x.d && score(x.d); }catch(e){ v=null; } x.v=v; return typeof v==="number" && isFinite(v); });
       if(!ok.length){ var bad=r.filter(function(x){ return x.d; }); if(bad.length) return bad[0].d; throw r[0].e || r[1].e || {code:"invalid_json"}; }
-      ok.sort(function(x,y){ return pick==="high" ? y.v-x.v : x.v-y.v; }); if(ctag) calAdd(ctag, promptTxt, ok[0].v/(ctag.div||1)); return ok[0].d;
+      var okj=ok.filter(function(x){ return !(x.d && x.d._lite); }); if(okj.length) ok=okj;
+      ok.sort(function(x,y){ return pick==="high" ? y.v-x.v : x.v-y.v; });
+      if(typeof pick==="function"){ var md=pick(ok.slice().sort(function(x,y){ return x.v-y.v; }).map(function(x){ return x.d; })); if(!okj.length) liteMark(md); if(ctag && okj.length){ try{ calAdd(ctag, promptTxt, score(md)/(ctag.div||1)); }catch(e){} } return md; }
+      if(ctag && !ok[0].d._lite) calAdd(ctag, promptTxt, ok[0].v/(ctag.div||1)); return ok[0].d;
     });
   }
 
@@ -3796,7 +3869,7 @@ html.calm .tmtank .tmwave{animation:none}
   }
   function pickItem(list){ var key="ieltsIdx", i=(appState.prefs[key]=(appState.prefs[key]||0)+1); return list[i%list.length]; }
   function startMode(k, part){
-    resetConv(); session.cid=null; session.later=null; session.lex=null; session.tipSeen=null; session.mock=null; session.mockRes=null; session.place=null; session.placeStep=null; session.listen=null; session.tpx=null; session.azc=null; session.azcT=null; curMode=k; curPart=part||"p1"; modeChosen=true; session.log=null; appState.live=null; session.news=null; newsCur=null;
+    tjBeforeReset(); resetConv(); session.cid=null; session.later=null; session.lex=null; session.tipSeen=null; session.mock=null; session.mockRes=null; session.place=null; session.placeStep=null; session.listen=null; session.tpx=null; session.azc=null; session.azcT=null; curMode=k; curPart=part||"p1"; modeChosen=true; session.log=null; appState.live=null; session.news=null; newsCur=null;
     missions=buildMissions(); renderMissions();
     appState.prefs.lastMode=k; if(part) appState.prefs.lastPart=part; saveStore();
     if(startCardEl){ startCardEl.remove(); startCardEl=null; }
@@ -5418,17 +5491,18 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
   var GM_JUDGE = "gemini-3.8-flash";
   function gmJudgeOn(){ return appState.prefs.gmJudge!=="lite" && !gm.judgeDown; }
   // 上の型で採点。使えない・止まった・遅すぎるときは、今の軽い型で採点し直して一言出す
-  function gmJudgeJson(promptTxt){
-    if(!gmJudgeOn()) return gmJson(promptTxt);
+  function gmJudgeJson(promptTxt, again){
+    if(!gmJudgeOn()) return gmJson(promptTxt).then(liteMark);
     var ac=window.AbortController ? new AbortController() : null, slow=false;
     var tm=ac ? setTimeout(function(){ slow=true; ac.abort(); }, 100000) : 0;
     return gmJson(promptTxt, ac?ac.signal:undefined, GM_JUDGE).then(function(d){ clearTimeout(tm); return d; }, function(e){
       clearTimeout(tm);
       var code=slow ? "judge_slow" : (e && e.code);
       if(!/^(bad_model|no_credit|rate_limited|upstream_error|judge_slow)$/.test(code||"")) throw e;
+      if(!again && (code==="rate_limited"||code==="upstream_error")) return new Promise(function(r){ setTimeout(r, 4000); }).then(function(){ return gmJudgeJson(promptTxt, true); });
       if(code==="bad_model") gm.judgeDown=true; // このアカウントでは使えない:今日はもう試さない
       toast(code==="bad_model" ? "高性能のAIが使えないため、ふつうのAIで採点しました" : code==="no_credit" ? "高性能のAIが止まったため、ふつうのAIで採点します" : code==="judge_slow" ? "高性能のAIが遅いため、ふつうのAIで採点しました" : "高性能のAIが混んでいるため、ふつうのAIで採点しました");
-      return gmJson(promptTxt);
+      return gmJson(promptTxt).then(liteMark);
     });
   }
   // モデルごとの細かい設定。fast=声の会話(考える時間を最小にして、返事を早く出す)
@@ -5990,7 +6064,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
       s.appendChild(el("h3",null,"会話のまとめ"));
       s.appendChild(el("div","sub",modeLabel()+" ・ "+userTurns+"回話しました ・ +"+session.xp+"XP"));
       var br=bandRangeCard(); if(br){ s.appendChild(el("p","h2",mockOn()?"発言ごとの点数(目安)":"この会話のIELTSスコア(目安)")); s.appendChild(br); }
-      if(mockOn()){ s.appendChild(el("p","h2",session.place?"会話テストの結果":"模擬テストの結果")); var mbx=el("div","stack"); s.appendChild(mbx); scoreMock(mbx, tok, userTurns); }
+      if(mockOn()){ s.appendChild(el("p","h2",session.place?"会話テストの結果":"模擬テストの結果")); var mbx=el("div","stack"); s.appendChild(mbx); scoreMock(mbx, tok, userTurns); } else { try{ tjEndCard(s, tok); }catch(e){} }
       var lt=session.later; if(lt && (lt.b.length || lt.c.length)){
         s.appendChild(el("p","h2","会話中のヒント(自分で言い直してから、ぼかしを押す)")); var lc=el("div","card");
         lt.b.slice(0,8).forEach(function(x){ var t=el("div","tip"); var s1=el("s",null,x.you); s1.setAttribute("lang","en"); t.appendChild(s1); var hb=el("button","hidans shut",x.better); hb.setAttribute("lang","en"); hb.addEventListener("click", function(){ hb.classList.remove("shut"); }); t.appendChild(hb); if(x.why) t.appendChild(el("span","why",x.why)); lc.appendChild(t); });
@@ -9660,7 +9734,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     var a={src:"mock", cefr:cefr||curLevel().cefr, band:band, criteria:[["Fluency & Coherence","流暢さとまとまり",c.FC],["Lexical Resource","語彙の幅",c.LR],["Grammatical Range & Accuracy","文法の幅と正確さ",c.GRA]], advice:m.next, steps:[], comm:"", date:today(), day:todayKey()};
     if(how){ a.place=how; if(how!=="voice") a.w=0.5; if(opt && opt.step) a.step=opt.step; }
     else if(opt && opt.via){ a.via=opt.via; a.w=0.5; }
-    if(opt && opt.full!=null) a.full=opt.full?1:0;
+    if(opt && opt.full!=null) a.full=opt.full?1:0; if(d && d._lite){ a.lite=1; m.lite=1; try{ toast("この採点は、ふつうのAI(会話と同じ型)でした。点が甘く出ることがあります"); }catch(e){} }
     appState.assessments=appState.assessments.filter(function(x){ return !(x.src==="mock" && x.day===a.day && (x.step||"")===(a.step||"")); }); appState.assessments.push(a); appState.assessments=appState.assessments.slice(-12); appState.assessment=a;
     var pr=how?((opt && opt.step && placeRunGet()) ? placeStepDone(opt.step, {band:band, c:c, cefr:cefr, how:how, key:key, prevKey:prevKey}) : placeApply(band, cefr, how, key, prevKey)):null;
     try{ pmAfterMock(m); }catch(e){}
@@ -10736,10 +10810,52 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     renderWReply();
     renderT1Chart($("wChart"), W.type==="ielts1" ? t.chart : null);
     $("wTimerBtn").hidden = !WTYPES[W.type].minutes; if(!wTimer) $("wTimerBtn").textContent=WTYPES[W.type].minutes+"分タイマー";
+    wFreshFor(t);
     mailInput.value = W.drafts[W.type]!=null ? W.drafts[W.type] : (W.type==="email" ? "Hi Mr. Smith,\n\n" : "");
     mailInput.placeholder = W.type==="email" ? "ここにメールを書きます" : W.type==="diary" ? "今日のことを英語で短く。まちがえても大丈夫です" : W.type==="ielts1" ? "ここに図の説明を書きます(150語以上。概要 Overall… を必ず入れる)" : "ここにエッセイを書きます(250語以上が目安)";
-    $("mailResult").hidden=true; updateCount(); renderHints(); renderWHist(); renderMemo();
+    $("mailResult").hidden=true; updateCount(); renderHints(); renderWHist(); renderMemo(); wRestoreBtn(); wGrowAll();
   }
+  // ---- V180 お題が変わったら入力欄を空にする ----
+  // 書いた文が「どのお題のものか」を W.draftFor に覚える。別のお題になったら空に。
+  // 添削した文はそのまま消す。添削していない書きかけは W.prevDraft に移して「前の文を戻す」で戻せる
+  function wSeedTx(v){ v=String(v||"").trim(); return !v || v==="Hi Mr. Smith,"; }
+  function wFreshFor(t){
+    if(!W.draftFor) W.draftFor={}; if(!W.prevDraft) W.prevDraft={};
+    var ty=W.type, d=W.drafts[ty], cur=t&&t.p||"", own=W.draftFor[ty];
+    if(d==null || wSeedTx(d) || (t && (t.real || t.reply))){ W.draftFor[ty]=cur; return; }
+    if(own==null){ // 前の版からの文:最後に添削した文で、そのお題が今と違うときだけ空に
+      var last=W.hist.filter(function(h){ return h.type===ty; })[0];
+      own = (W.lastFixed && W.lastFixed[ty]===String(d).trim() && last) ? last.prompt : cur;
+    }
+    if(own===cur){ W.draftFor[ty]=cur; return; }
+    var fixed = W.lastFixed && W.lastFixed[ty]===String(d).trim();
+    if(!fixed) W.prevDraft[ty]={text:d, p:own};
+    W.drafts[ty]=""; W.draftFor[ty]=cur; saveStore();
+    if(!fixed) setTimeout(function(){ toast("前のお題の書きかけは、入力欄の下の「前の文を戻す」で戻せます"); }, 50);
+  }
+  function wRestoreBtn(){ var b=$("wRestore"), pd=W.prevDraft&&W.prevDraft[W.type]; b.hidden = !(pd && pd.text && wSeedTx(mailInput.value)); }
+  $("wRestore").addEventListener("click", function(){ var pd=W.prevDraft&&W.prevDraft[W.type]; if(!pd) return; mailInput.value=pd.text; W.drafts[W.type]=pd.text; if(!W.draftFor) W.draftFor={}; W.draftFor[W.type]=wTopic().p; delete W.prevDraft[W.type]; saveStore(); updateCount(); renderHints(); wRestoreBtn(); wGrow(mailInput); toast("前の文を戻しました(お題は今のままです)"); });
+  // ---- V180 入力欄:書くほど伸びる。キーボードが出ても、打っている所が見える範囲に入るよう画面を動かす ----
+  function wGrow(ta){ if(!ta || !ta.offsetParent) return; var v=$("view-write"), st=v.scrollTop; ta.style.height="auto"; ta.style.height=(ta.scrollHeight+2)+"px"; v.scrollTop=st; }
+  function wGrowAll(){ wGrow(mailInput); var m=$("wMemoIn"); if(m && m.closest("details").open) wGrow(m); }
+  function wCaretY(ta){ var cs=getComputedStyle(ta), m=document.createElement("div");
+    ["boxSizing","width","paddingTop","paddingRight","paddingBottom","paddingLeft","borderTopWidth","borderRightWidth","borderBottomWidth","borderLeftWidth","fontFamily","fontSize","fontWeight","fontStyle","lineHeight","letterSpacing","wordSpacing","textIndent","textTransform"].forEach(function(k){ m.style[k]=cs[k]; });
+    m.style.position="absolute"; m.style.visibility="hidden"; m.style.whiteSpace="pre-wrap"; m.style.overflowWrap="break-word"; m.style.wordBreak="break-word"; m.style.top="0"; m.style.left="-9999px";
+    var pos=typeof ta.selectionEnd==="number"?ta.selectionEnd:ta.value.length; m.textContent=ta.value.slice(0,pos); var sp=document.createElement("span"); sp.textContent="\u200b"; m.appendChild(sp); document.body.appendChild(m);
+    var y=sp.offsetTop, lh=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.6||24; m.remove(); return {y:y, h:lh}; }
+  function wKeepCaret(){
+    var ta=document.activeElement, v=$("view-write"); if(!ta || ta.tagName!=="TEXTAREA" || v.hidden || !v.contains(ta)) return;
+    var c=wCaretY(ta), vr=v.getBoundingClientRect(), top=ta.getBoundingClientRect().top-vr.top+v.scrollTop+c.y, bot=top+c.h;
+    if(bot+16>v.scrollTop+v.clientHeight) v.scrollTop=bot+28-v.clientHeight; else if(top-12<v.scrollTop) v.scrollTop=Math.max(0, top-40);
+  }
+  [mailInput, $("wMemoIn")].forEach(function(ta){
+    ta.setAttribute("autocorrect","on"); ta.setAttribute("spellcheck","true");
+    ta.addEventListener("input", function(){ wGrow(ta); wKeepCaret(); if(ta===mailInput) wRestoreBtn(); });
+    ta.addEventListener("focus", function(){ [80, 350, 700].forEach(function(t){ setTimeout(wKeepCaret, t); }); });
+  });
+  $("wMemo").addEventListener("toggle", function(){ if($("wMemo").open) wGrow($("wMemoIn")); });
+  if(window.visualViewport) window.visualViewport.addEventListener("resize", function(){ setTimeout(wKeepCaret, 40); });
+  window.addEventListener("resize", function(){ wGrowAll(); });
   // ---- 構成メモ(案E):IELTSだけ。書く前に3分。いちばん低い観点を1行で ----
   if(!W.memo) W.memo={};
   var wPrev=null, wRedoKey=null, wNotes=[]; // 書き直しの再採点・自分で直す(保存しない)
@@ -10755,13 +10871,12 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
   $("wMemoIn").addEventListener("input", function(){ W.memo[W.type]=$("wMemoIn").value; clearTimeout(this._t); this._t=setTimeout(saveStore, 600); });
   function updateCount(){ var n=wordCount(mailInput.value), tg=WTYPES[W.type].target; $("wCount").textContent=n+"語 ・ 目安 "+tg[0]+"〜"+tg[1]+"語"; $("wCount").classList.toggle("ok", n>=tg[0]); }
   document.querySelectorAll("#wType button").forEach(function(b){ b.addEventListener("click", function(){ if(W.type===b.dataset.t) return; W.drafts[W.type]=mailInput.value; W.type=b.dataset.t; saveStore(); stopWTimer(); renderWriteTop(); }); });
-  mailInput.addEventListener("input", function(){ W.drafts[W.type]=mailInput.value; updateCount(); renderHints(); clearTimeout(mailInput._t); mailInput._t=setTimeout(saveStore, 600); });
+  mailInput.addEventListener("input", function(){ W.drafts[W.type]=mailInput.value; if(!W.draftFor) W.draftFor={}; W.draftFor[W.type]=wTopic().p; updateCount(); renderHints(); clearTimeout(mailInput._t); mailInput._t=setTimeout(saveStore, 600); });
   // 別のお題(AIが使えるときはAIが作る。使えないときは用意したお題を順番に)
   $("wNext").addEventListener("click", function(){ nextTopic(); });
   function filtered(type){ var f=W.filter[type]||""; return wTopics(type).filter(function(t){ return !f || t.theme===f || t.kind===f || (t.chart && t.chart.type===f); }); }
   function nextTopic(){
     $("mailResult").hidden=true;
-    if(mailInput.value.trim() && mailInput.value.trim()!=="Hi Mr. Smith,") toast("書きかけの文はそのまま残しています(消すときは「添削」の「消す」)");
     // 用意した問題から、まだ書いていないものを選ぶ(全部書いたら一番前に書いたものから)
     var l=filtered(W.type), d=doneSet(), cur=wTopic(), fresh=l.filter(function(t){ return !d[t.p] && t.p!==cur.p; });
     if(fresh.length){ W.topic[W.type]=fresh[Math.floor(Math.random()*fresh.length)]; saveStore(); renderWriteTop(); return; }
@@ -10931,7 +11046,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     wTimer=setInterval(function(){ var s=Math.max(0,Math.round((wEnd-Date.now())/1000)); $("wTimerBtn").textContent="残り "+Math.floor(s/60)+":"+("0"+s%60).slice(-2)+"(押すと止める)"; if(!s){ var m=WTYPES[W.type].minutes; stopWTimer(); toast(m+"分たちました。ここまでで添削してみましょう"); } }, 1000);
   });
   var wIns={}; // 書くタブでヒントから挿入した表現(書いて使っても0.5回)
-  function insertMail(t){ try{ var ip=findSavedLoose(String(t)); if(ip) wIns[ip.id]=1; }catch(e){} var s=(typeof mailInput.selectionStart==="number"?mailInput.selectionStart:mailInput.value.length), v=mailInput.value; t=String(t).replace(/~/g,"..."); mailInput.value=v.slice(0,s)+(s&&!/\s$/.test(v.slice(0,s))?" ":"")+t+v.slice(s); W.drafts[W.type]=mailInput.value; updateCount(); renderHints(); toast("挿入しました"); }
+  function insertMail(t){ try{ var ip=findSavedLoose(String(t)); if(ip) wIns[ip.id]=1; }catch(e){} var s=(typeof mailInput.selectionStart==="number"?mailInput.selectionStart:mailInput.value.length), v=mailInput.value; t=String(t).replace(/~/g,"..."); mailInput.value=v.slice(0,s)+(s&&!/\s$/.test(v.slice(0,s))?" ":"")+t+v.slice(s); W.drafts[W.type]=mailInput.value; if(!W.draftFor) W.draftFor={}; W.draftFor[W.type]=wTopic().p; updateCount(); renderHints(); wGrow(mailInput); wRestoreBtn(); toast("挿入しました"); }
   function hintChip(en, ja, saved){ var c=el("button","chip"+(saved?" saved":""),String(en)); c.appendChild(el("em",null,String(ja||""))); c.addEventListener("click", function(){ insertMail(en); }); return c; }
   function renderHints(){
     var txt=mailInput.value.toLowerCase(), box=$("hints"); box.textContent="";
@@ -10965,7 +11080,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
   document.querySelectorAll("#mailSeg button").forEach(function(b){ b.addEventListener("click", function(){
     document.querySelectorAll("#mailSeg button").forEach(function(x){ x.setAttribute("aria-pressed", String(x===b)); });
     var fix=b.dataset.f==="fix"; $("draftPane").hidden=fix; $("fixPane").hidden=!fix;
-    if(fix && !mailInput.value.trim() && W.type==="email"){ mailInput.value=seed.emailSample; W.drafts.email=mailInput.value; updateCount(); }
+    if(fix && !mailInput.value.trim() && W.type==="email"){ mailInput.value=seed.emailSample; W.drafts.email=mailInput.value; updateCount(); wGrow(mailInput); }
     if(!fix) renderHints(); }); });
   function renderFix(d){
     var dEl=$("diff"); dEl.textContent="";
@@ -11075,17 +11190,21 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     }
     var btn=$("fixBtn"); btn.disabled=true; btn.textContent=W.type==="email"?"直しています…":"採点しています…(1分ほど。混むと少し長め)";
     var type=W.type, topic=wTopic().p;
-    if(/ielts/.test(type)) calTag={k:"wr", src:type}; aiJudgeTwice(fixPrompt(draft), wrtScore, /ielts/.test(type) ? "high" : "low")
+    var refix=wRefix; wRefix=null;
+    if(/ielts/.test(type) && !refix) calTag={k:"wr", src:type}; aiJudgeTwice(fixPrompt(draft), function(d){ wrtNorm(d, type, wordCount(draft)); return wrtScore(d); }, /ielts/.test(type) ? (wrtPickPref()==="avg" ? wrtAvg : "high") : "low")
       .then(function(d){
         if(!d || !Array.isArray(d.segments)) throw {code:"invalid_json"};
         if(type!==W.type) return;
         var prevRec=W.hist.filter(function(h){ return h.type===type && h.prompt===topic && bandNum(h.band)!=null; })[0];
         wPrev = (wRedoKey && prevRec && wRedoKey===type+"|"+topic) ? {band:bandNum(prevRec.band), crit:prevRec.crit||[]} : null; wRedoKey=null;
-        renderFix(d);
+        renderFix(d); try{ var tn=[d.capNote, d._lite?"この採点は、ふつうのAI(会話と同じ型)でした。点が甘く出ることがあります":""].filter(Boolean).join(" "); if(tn) toast(tn); }catch(e){}
+        // 前の版の記録を「もう一度添削」したとき:その記録に添削の中身だけ足す(点・回数・XPはそのまま)
+        if(refix && refix.prompt===topic && W.hist.indexOf(refix)>=0){ refix.det=wDetOf(d, draft); refix.det.re=today(); refix.tp=wTpOf(wTopic()); wHistTrim(); saveStore(); renderWHist(); toast("添削の中身をこの記録に残しました(点・回数・XPは前のまま)"); return; }
         // 同じ文をもう一度直してもらったときは、記録を増やさずXPも入れない
         if(!W.lastFixed) W.lastFixed={};
         var rec={type:type, date:today(), day:todayKey(), prompt:topic, words:wordCount(draft), band:d.band?String(d.band):null, cefr:d.cefr?String(d.cefr):null,
-          crit:(Array.isArray(d.criteria)?d.criteria:[]).filter(function(c){ return Array.isArray(c) && isFinite(parseFloat(c[2])); }).slice(0,4).map(function(c){ return [String(c[0]), String(c[1]||""), parseFloat(c[2])]; })};
+          crit:(Array.isArray(d.criteria)?d.criteria:[]).filter(function(c){ return Array.isArray(c) && isFinite(parseFloat(c[2])); }).slice(0,4).map(function(c){ return [String(c[0]), String(c[1]||""), parseFloat(c[2])]; })}; if(d._lite) rec.lite=1;
+        rec.det=wDetOf(d, draft); rec.tp=wTpOf(wTopic());
         if(wPrev) rec.from=wPrev.band;
         var same = W.lastFixed[type]===draft;
         // 同じお題を同じ日に直し直したときは、1回分として数える(回数・XPは最初の1回だけ)
@@ -11099,14 +11218,14 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
         if(same && W.hist.length && W.hist[0].type===type && W.hist[0].prompt===topic){ W.hist[0]=rec; } else { W.hist.unshift(rec); }
         W.lastFixed[type]=draft;
         if(W.hist.length>60) W.hist.length=60;
-        saveStore(); renderWHist();
+        wHistTrim(); saveStore(); renderWHist();
         var wu=countWriteUses(draft, W.counted[tk]); saveStore();
         if(same) toast("添削しました(同じお題の直し直しなのでXPは増えません"+(wu.length?"。新しく使えた表現 "+wu.length+"つは回数に入れました":"")+")"); else { addXp(20); toast("添削しました +20XP"+(wu.length?" ・ 表現帳の表現を"+wu.length+"つ使えました":"")); bumpDay("write"); }
       })
       .catch(function(e){ toast(aiError(e)); })
       .then(function(){ btn.disabled=false; btn.textContent="直す"; });
   });
-  $("clearBtn").addEventListener("click", function(){ mailInput.value=""; W.drafts[W.type]=""; saveStore(); updateCount(); $("mailResult").hidden=true; });
+  $("clearBtn").addEventListener("click", function(){ mailInput.value=""; W.drafts[W.type]=""; saveStore(); updateCount(); $("mailResult").hidden=true; wGrow(mailInput); wRestoreBtn(); });
   // 書き直して再採点:今の文のまま入力欄へ。直してもう一度「直す」を押すと、前回との点数の差が出る
   $("wRedo").addEventListener("click", function(){ wRedoKey=W.type+"|"+wTopic().p; try{ mailInput.scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} setTimeout(function(){ mailInput.focus(); }, 300); toast("直された所を自分で書き直して、もう一度「直す」を押してください。点数の差が出ます"); });
   // 答えを隠して自分で直す:直された所(元の語句)だけを見て、自分で直してから答え合わせ
@@ -11131,8 +11250,65 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
       show(); var cl=el("div"); s.appendChild(cl); closeBtn(cl,"やめる");
     });
   });
-  $("wAgain").addEventListener("click", function(){ mailInput.value=""; W.drafts[W.type]=""; saveStore(); updateCount(); $("mailResult").hidden=true; document.querySelector('#mailSeg button[data-f="draft"]').click(); mailInput.focus(); toast("同じお題でもう一度。直してもらった表現を使ってみましょう"); });
+  $("wAgain").addEventListener("click", function(){ mailInput.value=""; W.drafts[W.type]=""; saveStore(); updateCount(); $("mailResult").hidden=true; wGrow(mailInput); document.querySelector('#mailSeg button[data-f="draft"]').click(); mailInput.focus(); toast("同じお題でもう一度。直してもらった表現を使ってみましょう"); });
   $("wNext2").addEventListener("click", function(){ document.querySelector('#mailSeg button[data-f="draft"]').click(); nextTopic(); });
+
+  // ================= V180 これまでの練習:その回の添削結果を開く =================
+  var wRefix=null;
+  function wTpOf(t){ if(!t) return null; var o={p:String(t.p||"")}; if(t.ja) o.ja=String(t.ja); if(t.chart) o.chart=t.chart; if(t.real) o.real=1; if(t.reply) o.reply=1; if(t.theme) o.theme=t.theme; return o; }
+  function wDetOf(d, draft){
+    var o={text:String(draft), seg:(d.segments||[]).filter(Array.isArray).map(function(x){ return [String(x[0]), x[1]==="del"||x[1]==="ins"?x[1]:""]; })};
+    o.notes=(d.notes||[]).slice(0,8);
+    ["comment","good","next","model","gl","capNote"].forEach(function(k){ if(d[k]) o[k]=String(d[k]); });
+    if(d.cefr) o.cefr=String(d.cefr);
+    o.ph=(d.phrases||[]).filter(function(x){ return Array.isArray(x)&&x[0]; }).slice(0,5).map(function(x){ return [String(x[0]), String(x[1]||"")]; });
+    return o; }
+  // 保存場所を食べすぎないように:くわしい中身は新しい20回分まで。それより前は「書いた文・直した文・講評」だけ残す
+  function wHistTrim(keep){ keep=keep||20; var n=0, cut=0; W.hist.forEach(function(h){ if(!h.det) return; n++; if(n>keep && (h.det.notes||h.det.model||h.det.ph)){ var o=h.det; h.det={text:o.text, seg:o.seg, comment:o.comment, cefr:o.cefr, re:o.re, lite:1}; cut++; } }); return cut; }
+  function wTopicFor(h){ if(h.tp && h.tp.p) return h.tp; var l=wTopics(h.type); for(var i=0;i<l.length;i++) if(l[i].p===h.prompt) return l[i]; return h.type==="ielts1" ? null : {p:h.prompt}; }
+  // 前の版の記録で添削の中身がないとき、取り出せるもの:書いた文(最後に添削した文と語数が合うとき)、その日に直された所
+  function wOldText(h){ var last=W.hist.filter(function(x){ return x.type===h.type; })[0]; var t=W.lastFixed&&W.lastFixed[h.type]; if(h===last && t && Math.abs(wordCount(t)-(h.words||0))<=1) return t; return null; }
+  function wOldFixes(h){ var same=W.hist.filter(function(x){ return x.day===h.day; }).length; return {only:same<=1, list:(appState.redoPool||[]).filter(function(r){ return r.src==="write" && r.d===h.day; }).slice(0,8)}; }
+  function wGoTopic(h, text){ var t=wTopicFor(h); if(!t) return false;
+    W.type=h.type; W.topic[h.type]=t; saveStore(); stopWTimer(); renderWriteTop();
+    if(text!=null){ mailInput.value=text; W.drafts[W.type]=text; W.draftFor[W.type]=t.p; saveStore(); updateCount(); renderHints(); wGrow(mailInput); wRestoreBtn(); }
+    return true; }
+  function wShowHist(h){
+    openSheet(function(s, tok){
+      var hd=el("div","wdh"); hd.appendChild(el("div","lbl",(WTYPES[h.type]||{}).label||"書く"));
+      var q=el("div","q",h.prompt); q.setAttribute("lang","en"); hd.appendChild(q);
+      hd.appendChild(el("div","m",h.date+" ・ "+h.words+"語"+(h.band?" ・ "+(/ielts/.test(h.type)?"IELTS ":"目安 ")+(h.from!=null&&bandNum(h.band)!==h.from?h.from.toFixed(1)+"→":"")+h.band:"")+(h.lite?" ・ ふつうのAIで採点":"")));
+      s.appendChild(hd);
+      var box=el("div","stack wdet"); s.appendChild(box); var D=h.det;
+      if(D){
+        if(D.seg && D.seg.length){ box.appendChild(el("p","h2","直した文(赤=元の文、緑=直した所)")); var df=el("div","card diff"); D.seg.forEach(function(x){ df.appendChild(x[1]? el(x[1],null,x[0]) : document.createTextNode(x[0])); }); box.appendChild(df);
+          var nl=null; if(D.notes && D.notes.length){ box.appendChild(el("p","h2","ポイント")); nl=el("div","card"); var nds=[]; D.notes.forEach(function(x){ var nd=fixNote(x); if(nd){ nl.appendChild(nd.row); nds.push(nd); } }); box.appendChild(nl); try{ linkDiffNotes(df, nds); }catch(e){} } }
+        var mine=el("details","card"); mine.appendChild(el("summary",null,"自分が書いた文")); var mp=el("pre",null,D.text||""); mp.setAttribute("lang","en"); mine.appendChild(mp); box.appendChild(mine);
+        var sc=el("div","card"); var bdn=bandNum(h.band); sc.appendChild(el("b","big",String(D.cefr||h.cefr||"—").toUpperCase())); sc.querySelector("b").style.fontSize="22px";
+        var mc=el("div","rpt"); mc.style.fontSize="13px"; mc.style.color="var(--muted)";
+        if(bdn!=null) mc.appendChild(el("div",null,(/ielts/.test(h.type)?"IELTS Writing "+(h.type==="ielts1"?"Task 1":"Task 2")+" の採点 ":"IELTS Writingの目安 ")+bdn.toFixed(1)));
+        if(D.comment) mc.appendChild(richTx(D.comment));
+        if(D.good){ var gd=el("div"); gd.style.marginTop="6px"; gd.appendChild(el("b",null,"よかった点 ")); gd.appendChild(richTx(D.good)); mc.appendChild(gd); }
+        if(D.next && bdn!=null){ var nx=rcall("あと0.5("+Math.min(9,bdn+0.5).toFixed(1)+")へ", D.next); nx.style.marginTop="8px"; mc.appendChild(nx); }
+        sc.appendChild(mc); box.appendChild(sc);
+      } else {
+        box.appendChild(el("div","wold","この回は前の版で添削したので、直した文と講評は残っていません。これからの添削は、ここで全部見られます。"));
+      }
+      if(Array.isArray(h.crit) && h.crit.length){ var cr=el("div","card crit"); h.crit.forEach(function(c){ var v=+c[2]||0, nm=el("div","nm"), en=el("b",null,String(c[0])); en.setAttribute("lang","en"); nm.appendChild(en); nm.appendChild(el("span",null,String(c[1]||""))); cr.appendChild(nm); cr.appendChild(el("div","bandv",v.toFixed(1))); var tr=el("div","tr"), i=el("i"); i.style.width=Math.min(100,v/9*100)+"%"; tr.appendChild(i); cr.appendChild(tr); }); box.appendChild(cr); }
+      var oldTx=null;
+      if(!D){
+        oldTx=wOldText(h);
+        if(oldTx){ var ot=el("div","card"); ot.appendChild(el("p","h2","自分が書いた文")); var op=el("pre",null,oldTx); op.setAttribute("lang","en"); ot.appendChild(op); box.appendChild(ot); }
+        var of=wOldFixes(h); if(of.list.length){ var oc=el("div","card"); oc.appendChild(el("p","h2",of.only?"この回で直された文法":"この日の書く練習で直された文法")); of.list.forEach(function(r){ var w=el("div","wrd"), ft=el("div","nft"), a=el("del",null,r.said), b=el("ins",null,r.better); a.setAttribute("lang","en"); b.setAttribute("lang","en"); ft.appendChild(a); ft.appendChild(document.createTextNode(" → ")); ft.appendChild(b); w.appendChild(ft); if(r.why) w.appendChild(el("span",null,r.why)); oc.appendChild(w); }); box.appendChild(oc); }
+      }
+      if(D && D.ph && D.ph.length){ box.appendChild(el("p","h2","次から使える表現(表現帳へ)")); var pc=el("div","card stack"); D.ph.forEach(function(x){ pc.appendChild(phraseRow(x[0], x[1], "ライティング")); }); box.appendChild(pc); }
+      if(D && D.model){ var md=el("details","card wmodel"); md.appendChild(el("summary",null,"あなたの内容のまま、バンド7の書き方(お手本)")); var m0=el("pre",null,String(D.model).replace(/\\n/g,"\n")); m0.setAttribute("lang","en"); md.appendChild(m0); box.appendChild(md); }
+      var acts=el("div","stack"); s.appendChild(acts);
+      if(!D && oldTx && wTopicFor(h)){ var rb=el("button","btn","この文をもう一度AIで添削して残す"); rb.addEventListener("click", function(){ if(!aiLive()){ toast(NOAI()); return; } if(!wGoTopic(h, oldTx)) return; wRefix=h; closeSheet(); showView("write"); var fb=document.querySelector('#mailSeg button[data-f="fix"]'); if(fb) fb.click(); setTimeout(function(){ $("fixBtn").click(); }, 60); }); acts.appendChild(rb); acts.appendChild(el("div","wold","点・回数・XPは前のまま。添削の中身だけこの記録に足します(AIを1回使います)")); }
+      if(wTopicFor(h)){ var ab=el("button","btn ghost","このお題でもう一度書く"); ab.addEventListener("click", function(){ if(!wGoTopic(h)) return; closeSheet(); var dr=document.querySelector('#mailSeg button[data-f="draft"]'); if(dr) dr.click(); setTimeout(function(){ try{ mailInput.scrollIntoView({block:"center"}); }catch(e){} mailInput.focus(); }, 80); }); acts.appendChild(ab); }
+      closeBtn(acts);
+    });
+  }
   function renderWHist(){
     var box=$("wHist"); box.textContent="";
     var list=W.hist.filter(function(h){ return h.type===W.type; });
@@ -11142,6 +11318,8 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     list.slice(0,10).forEach(function(h){
       var r=el("div","card whist"), t=el("div","t"); var p=el("b",null,h.prompt); p.setAttribute("lang","en"); t.appendChild(p); t.appendChild(el("span",null,h.date+" ・ "+h.words+"語"));
       r.appendChild(t); r.appendChild(el("span","wb",h.band?(h.from!=null&&bandNum(h.band)!=null&&bandNum(h.band)!==h.from?h.from.toFixed(1)+"→"+h.band:h.band):(h.cefr||"")));
+      r.setAttribute("role","button"); r.tabIndex=0; r.setAttribute("aria-label","この回の添削を見る");
+      r.addEventListener("click", function(){ wShowHist(h); });
       box.appendChild(r);
     });
   }
@@ -11352,6 +11530,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     ["talk","note","review","growth","write"].forEach(function(k){ $("view-"+k).hidden = k!==v; });
     $("selBar").hidden=true; try{ window.getSelection().removeAllRanges(); }catch(e){}
     if(v==="note"){ renderNote(); setTimeout(function(){ try{ bdyRender(true); bdyAiMaybe(); }catch(e){} }, 80); }
+    if(v==="write") setTimeout(function(){ try{ wGrowAll(); }catch(e){} }, 0);
     document.querySelectorAll(".tabs button").forEach(function(b){ b.setAttribute("aria-selected", String(b.dataset.view===v)); });
     $("dock").hidden = v!=="talk"; $("talkTop").hidden = v!=="talk"; document.querySelector(".app").classList.toggle("talking", v==="talk");
     $("brand").firstChild.textContent=heads[v][0]; $("brandSub").textContent=heads[v][1]; $("brandSub").hidden=!heads[v][1];
@@ -15178,6 +15357,20 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     mk("x", XE_PLAY, "外の教材", run&&!ru?(run.t0?"計測中 ":"一時停止 ")+xsFmt(xsElapsed()):xm?"今日 "+hm(xm)+" ›":"測る・足す ›", run&&!ru, "外の教材の時間を測る・足す(シャドテンなど)", function(){ xeOpen(false); });
     mk("u", XE_TALK, "使った英語", ru?(run.t0?"計測中 ":"一時停止 ")+xsFmt(xsElapsed()):um?"今日 "+hm(um)+" ›":"会社・独り言 ›", !!ru, "英語を使った時間を記録する(会社・プライベート・独り言)", function(){ xeOpen(true); }); }
   setInterval(function(){ if(appState.ext && appState.ext.run){ var v=$("view-note"); if(v && !v.hidden) try{ xeRender(); }catch(e){} } }, 1000);
+  // タイマーを 0:00 に戻す/記録しないで止める
+  function xsReset(){ var X=xsState(); if(!X.run) return; var nm=String(X.run.m).indexOf("u:")===0?xuName(String(X.run.m).slice(2)):xsMat(X.run.m).n;
+    openSheet(function(s){ s.appendChild(el("h3",null,"タイマーをリセット")); s.appendChild(el("div","sub",nm+" ・ 今 "+xsFmt(xsElapsed())+"。この分は記録しません。"));
+      var a=el("button","btn hot","0:00 から測り直す"); a.addEventListener("click", function(){ if(X.run){ var t=Date.now(); X.run.start=t; X.run.t0=t; X.run.acc=0; saveStore(); xsPill(); } toast("0:00 から測り直します"); xsOpen(); }); s.appendChild(a);
+      var b=el("button","btn ghost","記録しないで止める"); b.addEventListener("click", function(){ X.run=null; saveStore(); xsPill(); toast("タイマーを止めました(記録はしていません)"); xsOpen(); }); s.appendChild(b);
+      var c=el("button","btn ghost","やめる"); c.addEventListener("click", function(){ xsOpen(); }); s.appendChild(c); }); }
+  // 測らずに時間を手で入れる(教材は最後に記録したもの)
+  function xsHand(){ var X=xsState(); if(!X.mats.length){ xsMatSheet(null); return; } var lr=X.recs[X.recs.length-1], m0=(lr && X.mats.some(function(x){ return x.id===lr.m; }))?lr.m:X.mats[0].id;
+    xsEntry({title:"時間を入れる", m:m0, min:X.last[m0]||25, via:"hand", ok:function(o){ xsAdd(o); toast(xsMat(o.m).n+" "+hm(o.min)+" を記録しました"); }}); }
+  // 分を数字で打てる欄(−・＋・よく使う分のほかに)
+  function xsMinBox(set, cap){ var w=el("label","xsminin"); w.appendChild(document.createTextNode("分を数字で")); var ip=document.createElement("input"); ip.type="number"; ip.min="1"; ip.max=String(cap); ip.step="1"; ip.setAttribute("inputmode","numeric"); ip.setAttribute("aria-label","分を数字で入れる");
+    ip.addEventListener("input", function(){ var v=parseInt(ip.value,10); if(isFinite(v) && v>=1) set(Math.min(cap, v)); });
+    ip.addEventListener("blur", function(){ var v=parseInt(ip.value,10); set(isFinite(v) && v>=1 ? Math.min(cap, v) : null); });
+    w.appendChild(ip); w.appendChild(document.createTextNode("分")); return {w:w, ip:ip, show:function(v){ if(document.activeElement!==ip) ip.value=String(v); }}; }
   // ---- 記録の画面 ----
   var xsSheetTok=-1;
   function xsRefresh(){ if(xsSheetTok===sheetToken && !$("sheet").hidden && $("xsPanel")) xsOpen(true); }
@@ -15197,15 +15390,15 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
         var ck=el("div","xsclk",xsFmt(xsElapsed())); ck.id="xsClk"; tc.appendChild(ck);
         tc.appendChild(el("div","xsmeta",("0"+st.getHours()).slice(-2)+":"+("0"+st.getMinutes()).slice(-2)+" に開始 ・ ほかのアプリへ移っても続きます"));
         var rw=el("div","xsbtns"), pz=el("button","btn ghost",X.run.t0?"一時停止":"再開"); pz.addEventListener("click", function(){ if(X.run.t0){ X.run.acc=(X.run.acc||0)+Date.now()-X.run.t0; X.run.t0=null; } else X.run.t0=Date.now(); saveStore(); xsPill(); xsOpen(true); });
-        var fn=el("button","btn hot","終えて記録"); fn.addEventListener("click", xsFinish); rw.appendChild(pz); rw.appendChild(fn); tc.appendChild(rw); }
-      else { tc.appendChild(el("div","xsclk idle","00:00")); tc.appendChild(el("div","xsmeta","教材の ▶ で測り始めます。シャドテンなどに移っても、戻って「終えて記録」を押すまで続きます")); }
+        var fn=el("button","btn hot","終えて記録"); fn.addEventListener("click", xsFinish); var rs=el("button","btn ghost","リセット"); rs.addEventListener("click", xsReset); rw.appendChild(pz); rw.appendChild(rs); rw.appendChild(fn); tc.appendChild(rw); }
+      else { tc.appendChild(el("div","xsclk idle","00:00")); tc.appendChild(el("div","xsmeta","教材の ▶ で測り始めます。シャドテンなどに移っても、戻って「終えて記録」を押すまで続きます")); var hb=el("button","btn ghost xshand","測らずに、時間を手で入れる"); hb.addEventListener("click", xsHand); tc.appendChild(hb); }
       P.appendChild(tc);
       // 教材
       var tsum={}; X.recs.forEach(function(r){ if(r.d===todayKey()) tsum[r.m]=(tsum[r.m]||0)+r.min; });
       P.appendChild(el("div","xslab","教材 ・ ▶ 測る ・ ＋ 前回の分を足す"));
       var ml=el("div","xsml");
       X.mats.forEach(function(m){ var row=el("div","xsmr"); row.appendChild(xsGlyph(m.n)); var mi=el("button","xsmi"); mi.type="button"; mi.appendChild(el("b",null,m.n)); var tg=xsTags(m.sk); if(tsum[m.id]) tg.appendChild(el("span","xstd","今日 "+hm(tsum[m.id]))); mi.appendChild(tg); mi.addEventListener("click", function(){ xsMatSheet(m); }); row.appendChild(mi);
-        var q=el("button","xsq","＋"+(X.last[m.id]||25)+"分"); q.type="button"; q.setAttribute("aria-label", m.n+"に前回の分を足す"); q.addEventListener("click", function(){ var min=X.last[m.id]||25; xsAdd({m:m.id, d:todayKey(), min:min, memo:"", via:"hand"}); toast(m.n+" "+hm(min)+" を足しました(下の記録から直せます)"); xsOpen(true); }); row.appendChild(q);
+        var q=el("button","xsq","＋"+(X.last[m.id]||25)+"分"); q.type="button"; q.setAttribute("aria-label", m.n+"に前回の分を足す"); q.addEventListener("click", function(){ var min=X.last[m.id]||25; xsAdd({m:m.id, d:todayKey(), min:min, memo:"", via:"hand"}); toast(m.n+" "+hm(min)+" を足しました。下の記録を押すと、やったことのメモも書けます"); xsOpen(true); }); row.appendChild(q);
         var g=el("button","xsgo"); g.type="button"; g.setAttribute("aria-label", m.n+"を測る"); g.innerHTML='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>'; g.addEventListener("click", function(){ xsStart(m.id); }); row.appendChild(g); ml.appendChild(row); });
       var ad=el("div","xsadd"), a1=el("button",null,"＋ 教材を登録"), a2=el("button",null,"＋ 手で時間を足す"); a1.type=a2.type="button"; a1.addEventListener("click", function(){ xsMatSheet(null); });
       a2.addEventListener("click", function(){ if(!X.mats.length){ xsMatSheet(null); return; } var m0=X.mats[0]; xsEntry({title:"時間を足す", m:m0.id, min:X.last[m0.id]||25, via:"hand", ok:function(o){ xsAdd(o); toast(xsMat(o.m).n+" "+hm(o.min)+" を足しました"); }}); });
@@ -15248,6 +15441,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
       var stp=el("div","xsstp"), mi=el("button",null,"−"), mv=el("b"), pl=el("button",null,"＋"); mi.type=pl.type="button"; mi.setAttribute("aria-label","5分へらす"); pl.setAttribute("aria-label","5分ふやす");
       mi.addEventListener("click", function(){ min=Math.max(1,min-5); scale(); paint(); }); pl.addEventListener("click", function(){ min=Math.min(XS_CAP,min+5); scale(); paint(); });
       stp.appendChild(mi); stp.appendChild(mv); stp.appendChild(pl); s.appendChild(stp);
+      var mbx=xsMinBox(function(v){ if(v!=null){ min=v; scale(); } paint(); }, XS_CAP); s.appendChild(mbx.w);
       var qm=el("div","chips xspick xsc"); [10,15,25,30,45,60].forEach(function(v){ var b=el("button","chip",String(v)); b.dataset.v=v; b.addEventListener("click", function(){ min=v; scale(); paint(); }); qm.appendChild(b); }); s.appendChild(qm);
       s.appendChild(el("div","xsfl","今日やったこと(書かなくても記録できます)"));
       var ta=el("textarea","search"); ta.rows=2; ta.maxLength=200; ta.placeholder="例:課題の文を10回シャドーイング、添削で th を直した"; ta.value=memo; s.appendChild(ta);
@@ -15278,7 +15472,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
           jg.appendChild(el("div","xswhy","ふやした分は、いちばん多い技能から引きます(合計はいつも "+min+"分)。重みは0.3〜1.0。")); }
         var lr=el("div","xslr"), tg2=el("button","lnk",open?"閉じる":"割りふりと重みを直す"); tg2.addEventListener("click", function(){ open=!open; paintJ(); }); lr.appendChild(tg2);
         if(hand){ var rs2=el("button","lnk","決まりの判断に戻す"); rs2.addEventListener("click", function(){ hand=false; rej(); paintJ(); }); lr.appendChild(rs2); } jg.appendChild(lr); }
-      function paint(){ mv.textContent=""; mv.appendChild(document.createTextNode(String(min))); mv.appendChild(el("small",null,"分")); w60.hidden=!(min>60);
+      function paint(){ mv.textContent=""; mv.appendChild(document.createTextNode(String(min))); mv.appendChild(el("small",null,"分")); mbx.show(min); w60.hidden=!(min>60);
         Array.prototype.forEach.call(qm.children, function(b){ b.classList.toggle("on", +b.dataset.v===min); });
         Array.prototype.forEach.call(ed.children, function(b){ b.classList.toggle("on", b.dataset.k===d); });
         if(em) Array.prototype.forEach.call(em.children, function(b){ b.classList.toggle("on", b.dataset.k===m); }); paintJ(); }
@@ -15764,8 +15958,9 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     openSheet(function(s){ s.appendChild(el("h3",null,r?"記録を直す":(o.title||XU_N[u]+"で英語を使った")));
       var kp=el("div","chips xspick"); XU_K.forEach(function(x){ var b=el("button","chip"+(x[0]===u?" on":""),x[1]); b.addEventListener("click", function(){ u=x[0]; Array.prototype.forEach.call(kp.children, function(c,i){ c.classList.toggle("on", XU_K[i][0]===u); }); }); kp.appendChild(b); }); s.appendChild(kp);
       var stp=el("div","xsstp"), mi=el("button",null,"−"), mv=el("b"), pl=el("button",null,"＋"); mi.type=pl.type="button"; mi.setAttribute("aria-label","5分へらす"); pl.setAttribute("aria-label","5分ふやす");
-      function pm(){ mv.textContent=""; mv.appendChild(document.createTextNode(String(min))); mv.appendChild(el("small",null,"分")); Array.prototype.forEach.call(qm.children, function(b){ b.classList.toggle("on", +b.dataset.v===min); }); }
+      function pm(){ mv.textContent=""; mv.appendChild(document.createTextNode(String(min))); mv.appendChild(el("small",null,"分")); mbx.show(min); Array.prototype.forEach.call(qm.children, function(b){ b.classList.toggle("on", +b.dataset.v===min); }); }
       mi.addEventListener("click", function(){ min=Math.max(1,min-5); pm(); }); pl.addEventListener("click", function(){ min=Math.min(600,min+5); pm(); }); stp.appendChild(mi); stp.appendChild(mv); stp.appendChild(pl); s.appendChild(stp);
+      var mbx=xsMinBox(function(v){ if(v!=null) min=v; pm(); }, 600); s.appendChild(mbx.w);
       var qm=el("div","chips xspick xsc"); [15,30,45,60,90,120].forEach(function(v){ var b=el("button","chip",String(v)); b.dataset.v=v; b.addEventListener("click", function(){ min=v; pm(); }); qm.appendChild(b); }); s.appendChild(qm);
       s.appendChild(el("div","xsfl","日にち")); var ed=el("div","chips xspick"); for(var k=0;k<8;k++){ (function(k){ var x=new Date(); x.setDate(x.getDate()-k); var key=dateStr(x), b=el("button","chip"+(key===d?" on":""),k===0?"今日":k===1?"昨日":(x.getMonth()+1)+"/"+x.getDate()); b.addEventListener("click", function(){ d=key; Array.prototype.forEach.call(ed.children, function(c){ c.classList.toggle("on", c===b); }); }); ed.appendChild(b); })(k); } s.appendChild(ed);
       if(o.warn) s.appendChild(el("div","xswarn",o.warn));
