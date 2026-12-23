@@ -47,7 +47,7 @@ html:not([data-palette]):not([data-theme="light"]) body{background:radial-gradie
 [hidden]{display:none!important}
 .modebar{display:flex;align-items:center;gap:8px;padding-block:4px 6px;flex-shrink:0}
 .modebar .cur{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 12px;text-align:left}
-.modebar .cur b{font-size:13px;line-height:1.3}
+.modebar .cur b{font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .modebar .cur span{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .modebar .chg{flex-shrink:0;border-radius:14px;padding:9px 12px;background:var(--surface-2);border:1px solid var(--line);font-size:13px;font-weight:700}
 .startcard{background:var(--surface-2);border-radius:var(--r);padding:14px;margin-block:6px}
@@ -703,7 +703,7 @@ details.nmore[open] summary::before{content:"▾ "}
 .para{display:grid;grid-template-columns:1fr auto 1fr auto;gap:6px 8px;align-items:center;font-family:var(--en);font-size:13px}
 .para s{color:var(--muted)}
 .para b{color:var(--ok)}
-.toast{position:fixed;left:50%;bottom:calc(170px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:13px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center}
+.toast{position:fixed;left:0;right:0;bottom:var(--tstb,56px);background:var(--fg);color:var(--bg);padding:7px 14px;font-size:12.5px;line-height:1.4;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center;overflow-wrap:anywhere}
 .toast.show{opacity:1}
 .day{display:flex;flex-direction:column;gap:8px}
 .day summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px;font-weight:700;list-style:none}
@@ -775,7 +775,7 @@ html.calm .xerow button{box-shadow:none}
 .modebar .chg{padding:6px 12px;border-radius:12px;font-size:12.5px}
 .missions{padding-block:5px 5px;gap:6px}
 .ticket{flex-direction:row;align-items:baseline;gap:6px;padding:4px 10px 4px 12px;border-radius:10px;max-width:250px}
-.ticket .when{font-size:9.5px;white-space:nowrap}
+.ticket .when{font-size:10px;white-space:nowrap}
 .ticket .p{font-size:12.5px}
 .ticket.used{padding-right:52px}
 .stamp{font-size:10px;margin-top:-9px}
@@ -788,7 +788,7 @@ html.calm .xerow button{box-shadow:none}
 .dockrow{gap:6px}
 .orb{width:62px;height:62px}
 .orb .core svg{width:22px;height:22px}
-.sbtn{font-size:9.5px;gap:1px;min-width:46px}
+.sbtn{font-size:10px;gap:1px;min-width:46px}
 .sbtn .ic{width:36px;height:36px}
 .sbtn svg{width:17px;height:17px}
 @media (max-height:600px){.sbtn span:not(.ic){display:none}.orb{width:54px;height:54px}}
@@ -813,7 +813,7 @@ html.calm .xerow button{box-shadow:none}
 .sheet,.view,.pmbody{overscroll-behavior:contain}
 .sheet>textarea,.sheet>input,.sheet>select,.sheet>.lsyin{flex-shrink:0}
 html.kbon .sheet{padding-bottom:12px}
-html.kbon .toast{bottom:calc(var(--kbb,0px) + 14px)}
+html.kbon .toast{bottom:var(--kbb,0px)}
 html.kbon .selbar{bottom:calc(var(--kbb,0px) + 10px)}
 .askbtn{font-size:12px;margin-top:2px;align-self:flex-start}
 .askq{font-weight:700;font-size:13px}
@@ -1013,7 +1013,7 @@ body{font-size:14px}
 .dock{padding-block:2px 4px;gap:1px}
 .orb{width:54px;height:54px}
 .orb .core svg{width:20px;height:20px}
-.sbtn{font-size:9.5px;gap:0;min-width:44px}
+.sbtn{font-size:10px;gap:0;min-width:44px}
 .sbtn .ic{width:34px;height:34px}
 .sbtn svg{width:16px;height:16px}
 .tabs button{padding:6px 0 3px;font-size:10.5px;gap:1px;min-height:44px}
@@ -1023,7 +1023,6 @@ body{font-size:14px}
 html.inframe .tabs{padding-bottom:0}
 html.inframe .sheet{padding-bottom:18px}
 html.inframe .selbar{bottom:78px}
-html.inframe .toast{bottom:170px}
 /* 点検の直し:保存の失敗・バックアップ・会話中の指摘1つ・聞いてから文字・模擬テスト */
 .savewarn{position:fixed;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top,0px));z-index:40;background:var(--del-soft);color:var(--fg);border:1px solid var(--del);border-radius:12px;padding:9px 12px;font-size:12.5px;line-height:1.45;text-align:left;cursor:pointer}
 .savewarn b{color:var(--del)}
@@ -1338,7 +1337,7 @@ html.calm .gband .gst-w,html.calm .gband .gst-eng,html.calm .gband .gst-back,htm
 .gradar svg{display:block;width:100%;max-width:360px;height:auto;margin:0 auto;overflow:visible}
 .gradar .rdl{font-size:12px;font-weight:700;fill:var(--fg)}.gradar .rdv{font-size:11.5px;font-weight:700;fill:var(--me);font-variant-numeric:tabular-nums}
 .gradar .rdna .rdl{fill:var(--muted);opacity:.6}.gradar .rdna .rdv{fill:var(--muted);font-weight:600;opacity:.75}
-.gradar .rdr{font-size:8.5px;fill:var(--muted);opacity:.85}
+.gradar .rdr{font-size:10px;fill:var(--muted);opacity:.85}
 .gradar .rdtap{cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}.gradar .rdhit{fill:transparent}.gradar .rdsel .rdhit{fill:var(--me);fill-opacity:.12}.gradar .rdtap:active .rdhit{fill:var(--me);fill-opacity:.08}.gradar .rdtap .rdl{text-decoration:underline dotted;text-underline-offset:3px}
 .gradar .rdx{margin:6px 4px 4px;padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:12px;line-height:1.55;animation:rdIn .25s ease-out both}
 .gradar .rdxh{display:flex;align-items:center;gap:8px}.gradar .rdxh b{flex:1;font-size:13.5px}.gradar .rdxc{flex:none;width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--muted);font-size:18px}
@@ -1384,8 +1383,8 @@ html.calm .imphero .stp{background:var(--surface-3);color:var(--fg)}
 .gmback{display:block;width:100%;margin:0 0 10px;font-size:13px}
 .legal{font-size:11px;line-height:1.6;color:var(--muted);margin:14px 2px 6px;overflow-wrap:anywhere}
 /* シンプル(ライト/ダーク) */
-html:root[data-palette="ios"]:not(#zz){--bg:#F2F2F7;--surface:#FFFFFF;--surface-2:#F2F2F7;--surface-3:#E5E5EA;--fg:#1C1C1E;--muted:#6C6C70;--line:#E3E3E8;--me:#007AFF;--me-soft:#E6F0FF;--ai:#3A3A3C;--ai-soft:#F2F2F7;--gold:#007AFF;--gold-soft:#E6F0FF;--ok:#248A3D;--ok-soft:#E4F6E8;--del:#D70015;--del-soft:#FDE8EA;--s1:#007AFF;--s2:#8E8E93;--s3:#34C759;--on-gold:#FFFFFF;--on-me:#FFFFFF;--card:#FFFFFF;--display:-apple-system,BlinkMacSystemFont,"Hiragino Sans",system-ui,sans-serif;--en:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color-scheme:light}
-html:root[data-palette="iosdark"]:not(#zz){--bg:#000000;--surface:#1C1C1E;--surface-2:#2C2C2E;--surface-3:#3A3A3C;--fg:#F5F5F7;--muted:#98989F;--line:#2C2C2E;--me:#0A84FF;--me-soft:#0B2A4A;--ai:#D1D1D6;--ai-soft:#2C2C2E;--gold:#0A84FF;--gold-soft:#0B2A4A;--ok:#30D158;--ok-soft:#10301A;--del:#FF453A;--del-soft:#3A1513;--s1:#0A84FF;--s2:#8E8E93;--s3:#30D158;--on-gold:#FFFFFF;--on-me:#FFFFFF;--card:#1C1C1E;--display:-apple-system,BlinkMacSystemFont,"Hiragino Sans",system-ui,sans-serif;--en:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color-scheme:dark}
+html:root[data-palette="ios"]:not(#zz){--bg:#F2F2F7;--surface:#FFFFFF;--surface-2:#F2F2F7;--surface-3:#E5E5EA;--fg:#1C1C1E;--muted:#5F5F64;--line:#E3E3E8;--me:#007AFF;--me-soft:#E6F0FF;--ai:#3A3A3C;--ai-soft:#F2F2F7;--gold:#007AFF;--gold-soft:#E6F0FF;--ok:#248A3D;--ok-soft:#E4F6E8;--del:#D70015;--del-soft:#FDE8EA;--s1:#007AFF;--s2:#8E8E93;--s3:#34C759;--on-gold:#FFFFFF;--on-me:#FFFFFF;--card:#FFFFFF;--display:-apple-system,BlinkMacSystemFont,"Hiragino Sans",system-ui,sans-serif;--en:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color-scheme:light}
+html:root[data-palette="iosdark"]:not(#zz){--bg:#000000;--surface:#1C1C1E;--surface-2:#2C2C2E;--surface-3:#3A3A3C;--fg:#F5F5F7;--muted:#A6A6AD;--line:#2C2C2E;--me:#0A84FF;--me-soft:#0B2A4A;--ai:#D1D1D6;--ai-soft:#2C2C2E;--gold:#0A84FF;--gold-soft:#0B2A4A;--ok:#30D158;--ok-soft:#10301A;--del:#FF453A;--del-soft:#3A1513;--s1:#0A84FF;--s2:#8E8E93;--s3:#30D158;--on-gold:#FFFFFF;--on-me:#FFFFFF;--card:#1C1C1E;--display:-apple-system,BlinkMacSystemFont,"Hiragino Sans",system-ui,sans-serif;--en:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color-scheme:dark}
 html.calm:root[data-palette="ios"]:not(#zz){--hl-y:rgba(0,122,255,.16);--hl-p:rgba(0,122,255,.16);--hl-s:58%;--hl-ps:60%;--hl-pb:#FFFFFF;--hl-pt:#1C1C1E}
 html.calm:root[data-palette="iosdark"]:not(#zz){--hl-y:rgba(10,132,255,.34);--hl-p:rgba(10,132,255,.30);--hl-s:58%;--hl-ps:60%;--hl-pb:#636366;--hl-pt:#FFFFFF}
 html.ios .card,html.ios .lvhero,html.ios .three,html.ios .rcard,html.ios .ncard,html.ios .startcard,html.ios .imphero .btn,html.ios .dcard{border-radius:14px}
@@ -1400,10 +1399,32 @@ html.ios .seg button,html.ios .tseg button,html.ios #revSeg button{border-radius
 html.ios.calm .seg button[aria-pressed="true"],html.ios.calm .tseg button[aria-pressed="true"],html.ios.calm #revSeg button[aria-pressed="true"]{background:var(--hl-pb);color:var(--hl-pt);box-shadow:0 3px 8px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)!important}
 html.ios .tabs{background:rgba(249,249,249,.86);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid rgba(60,60,67,.29)}
 html.ios[data-palette="iosdark"] .tabs{background:rgba(22,22,22,.86);border-top-color:rgba(84,84,88,.6)}
-html.ios .tabs button{color:#8E8E93;font-weight:500;font-size:10.5px}
+html.ios .tabs button{color:#62626A;font-weight:500;font-size:10.5px}
+html.ios[data-palette="ios"] .btn.ghost{color:#0057C0}html.ios[data-palette="ios"] .tabs button[aria-selected="true"]{color:#0062D6}
+html.ios[data-palette="iosdark"] .tabs button:not([aria-selected="true"]){color:#A6A6AD}
+html.ios[data-palette="iosdark"] .btn.ghost{color:#7DBBFF}
+html.ios .imphero .btn.ghost{color:var(--fg)}
 html.ios .tabs button[aria-selected="true"]{color:var(--me)}
 html.ios .tabs button[aria-selected="true"]::before{display:none}
 html.ios .imphero .stp{background:var(--me);color:#fff}
+/* 中を4つに分ける切り替え(成長・設定)・考え中の点・記録の検索・今月の費用 */
+.gtoff{display:none!important}
+.gtseg,.setseg{position:sticky;top:0;z-index:6;flex-shrink:0;box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}
+html.ios .gtseg,html.ios .setseg{background:var(--surface-3)!important}
+.gtseg button,.setseg button{min-height:38px}.setseg{margin:8px 0 4px}.sheet>[data-sg]{scroll-margin-top:62px}#view-growth .stack>*{scroll-margin-top:60px}.setseg button{font-size:12.5px;padding:6px 2px}
+.gfold{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:-1px}.gfold+.gfold{margin-top:-13px}
+.gfold>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;font-size:13px;font-weight:600;cursor:pointer;list-style:none}
+.gfold>summary::-webkit-details-marker{display:none}.gfold>summary::after{content:"読む";font-size:12px;font-weight:600;color:var(--muted);flex-shrink:0}.gfold[open]>summary::after{content:"閉じる"}
+.gfin{padding:2px 0 12px;font-size:13px;line-height:1.7}
+.wkf>summary{cursor:pointer;font-size:12px;color:var(--muted);min-height:36px;display:flex;align-items:center;gap:6px;list-style:none}.wkf>summary::-webkit-details-marker{display:none}.wkf>summary::after{content:"読む";text-decoration:underline;text-underline-offset:3px}.wkf[open]>summary::after{content:"閉じる"}
+@media (max-width:374px){.gradar .rdr,.gradar .rdl,.gradar .rdv,.stchartw svg text,#chart svg text{font-size:12.4px!important}.lvhero .row:has(.wkchip)>*{white-space:nowrap}}
+.stchartw svg text{font-size:10.4px}
+.tdots{display:flex;gap:5px;align-items:center;height:20px;padding:0 2px}.tdots i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:tdot 1.1s ease-in-out infinite}
+.tdots i:nth-child(2){animation-delay:.16s}.tdots i:nth-child(3){animation-delay:.32s}
+@keyframes tdot{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-5px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.tdots i{animation:tdotf 1.4s linear infinite}.tdots i:nth-child(2){animation-delay:.3s}.tdots i:nth-child(3){animation-delay:.6s}@keyframes tdotf{0%,100%{opacity:.35}50%{opacity:1}}}
+.lgb{display:flex;flex-direction:column;gap:8px}.lgm{background:var(--gold-soft);color:var(--fg);border-radius:3px;padding:0 1px;box-shadow:0 1px 0 var(--gold)}.lgall{font-size:13px;padding:9px}.lgn{text-align:center}
+.uset{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.uset span{font-size:13px}.uset b{font-size:22px;font-variant-numeric:tabular-nums}.caplink{display:block;text-align:center;text-decoration:none;font-size:13px}
 /* ===== 画面は上下だけに動く ===== */
 /* ページ全体:はね返りなし・つまんで拡大なし(ダブルタップ拡大もなし)。横に流す部品(.missions など)はそのまま横に動く */
 html,body{overscroll-behavior:none;touch-action:pan-x pan-y}
@@ -2357,6 +2378,30 @@ html.calm .lsymic.on{box-shadow:none}
 .altxf b{font-size:13px}
 .saybox .line .t .altx{margin-top:6px}
 .lsymoreq{justify-self:start;min-height:32px}
+/* 言えなかったことが増えても回る仕組み(12-21) */
+.sldst{padding:10px 12px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.sldnum{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.sldc{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
+.sldc b{font-size:17px;line-height:1.2;font-variant-numeric:tabular-nums}
+.sldc small{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.sldc.hot b{color:var(--me)}
+.sldbar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;align-items:end}
+.sldcol{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.sldcol em{font-style:normal;font-size:10px;color:var(--muted);min-height:12px;line-height:12px}
+.sldcol i{display:block;width:100%;max-width:22px;border-radius:3px;background:color-mix(in srgb,var(--me) 35%,var(--line))}
+.sldcol.now i{background:var(--me)}
+.sldcol small{font-size:10px;color:var(--muted);white-space:nowrap}
+.sldnote{font-size:11.5px;line-height:1.45;color:var(--muted);margin:4px 0}
+.sldmo{display:flex;align-items:flex-start;gap:8px;margin-top:8px;padding:8px 10px;border-radius:var(--r);background:color-mix(in srgb,var(--me) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--me) 25%,var(--line))}
+.sldmo .o{flex:none;width:28px;height:28px;display:grid;place-items:center}
+.sldmo .o .bdav,.sldmo .o svg{width:26px;height:26px}
+.sldmo .t{font-size:12px;line-height:1.5;color:var(--fg)}
+.sldsw{display:flex;flex-direction:column;gap:6px;margin-top:8px;font-size:12px;line-height:1.5;color:var(--muted)}
+.sldsw .btn{min-height:44px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sldchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.sldchip{min-height:38px;padding:0 11px;border-radius:16px;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}
+.sldchip.on{background:var(--me);border-color:var(--me);color:var(--bg);font-weight:600}
+.sldmore{display:block;margin:8px auto 2px;min-height:36px}
 /* 相づち・つなぎ帳と「質問して広げる」(12-17) */
 .azcgoal{font-size:13px;line-height:1.5;margin:4px 0 8px}
 .azcseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px}
@@ -2437,7 +2482,7 @@ html.calm .lsymic.on{box-shadow:none}
 .tmsvg .tmt1{fill:var(--fg);font-size:15px;font-weight:700}
 .tmsvg .tmt2{fill:var(--muted);font-size:11px}
 .tmsvg .tmt2b{fill:var(--fg);font-size:11px;font-weight:700}
-.tmsvg .tmt3{fill:var(--muted);font-size:9.5px}
+.tmsvg .tmt3{fill:var(--muted);font-size:10px}
 .tmtoday{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:center;background:color-mix(in srgb,var(--fg) 4%,transparent);border:1px solid color-mix(in srgb,var(--fg) 9%,transparent);border-radius:18px;padding:10px}
 .tmtank{position:relative;width:92px;height:92px}
 .tmtank svg{width:100%;height:100%;display:block}
@@ -2449,7 +2494,7 @@ html.calm .lsymic.on{box-shadow:none}
 .tmtank .c b{font-size:22px}.tmtank .c b small{font-size:12px}
 .tmtank .c span{font-size:11px;color:var(--muted)}
 .tmtank.sm{width:46px;height:46px;flex:none}
-.tmtank.sm .c b{font-size:13px}.tmtank.sm .c span{font-size:9px}
+.tmtank.sm .c b{font-size:13px}.tmtank.sm .c span{font-size:10px}
 .tmsteps{list-style:none;margin:0;padding:0;position:relative}
 .tmsteps:before{content:"";position:absolute;left:13px;top:18px;bottom:18px;width:2px;background:linear-gradient(var(--me),color-mix(in srgb,var(--me) 25%,transparent))}
 .tmstep{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;padding:6px 0;min-height:48px;background:none;border:0;color:var(--fg);text-align:left;position:relative}
@@ -2502,10 +2547,13 @@ html.calm .tmtank .tmwave{animation:none}
 .mo3log summary{font-size:12.5px;color:var(--muted);padding:10px 0;text-align:center;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.mo3cap.in{animation:none}}
 @media (max-height:680px){.mo3st{width:min(100%,34vh,380px)}.mo3cap{max-height:4.5em;min-height:2.6em}.mo3rp{min-height:40px}.mo3cap .en{font-size:14.5px}.mo3cap .ja{font-size:11.5px}}
+.cvtm{flex-shrink:0;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted);display:inline-flex;align-items:center;gap:5px;padding:0 2px}
+.cvtm[hidden]{display:none}.cvtm::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.4}
+.cvtm.on{color:var(--fg)}.cvtm.on::before{background:var(--gold);opacity:1}
 .gm-time{font-size:11px;color:var(--muted);margin-top:4px;opacity:.8}
 .orb .core .ol{position:absolute;left:50%;bottom:0;transform:translateX(-50%);white-space:nowrap;font-size:10px;font-weight:700;line-height:1;color:var(--fg);background:var(--bg);border-radius:8px;padding:2px 5px;letter-spacing:.02em}
 .orb .core.lbl svg{margin-bottom:10px}
-@media (max-height:600px){.orb .core .ol{font-size:9px;padding:1px 4px}}
+@media (max-height:600px){.orb .core .ol{font-size:10px;padding:1px 4px}}
 .gm-more{display:flex;margin-top:6px;min-height:34px;padding:6px 12px;font-size:12px;cursor:pointer;width:max-content}
 /* 会話で瞬間英作文(12-19) */
 .fsxhd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:2px}
@@ -2653,7 +2701,7 @@ html.calm .tmtank .tmwave{animation:none}
 .rdgbars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;height:92px;align-items:end}
 .rdgbc{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:2px}
 .rdgbc i{display:block;width:100%;max-width:28px;background:var(--gold);border-radius:4px 4px 0 0;opacity:.85}
-.rdgbc em{font-style:normal;font-size:9.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rdgbc em{font-style:normal;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
 .rdgbc span{font-size:10px;color:var(--muted)}
 .rdgbc i{max-height:calc(100% - 28px)}
 .rdgsw{position:relative}
@@ -3030,7 +3078,8 @@ html.kbon .lsyhd .sub{display:none}
 
     <section class="view pad" id="view-growth" hidden>
       <div class="stack">
-        <div class="card hero">
+        <div class="seg gtseg" id="gtSeg" role="group" aria-label="成長タブの中の切り替え"><button data-g="now" aria-pressed="true">いま</button><button data-g="time" aria-pressed="false">時間</button><button data-g="test" aria-pressed="false">テスト</button><button data-g="rec" aria-pressed="false">記録</button></div>
+        <div class="card hero" data-g="now">
           <div class="lvrow"><span class="big" id="gCefr">B1</span><span class="arrow">→</span><span class="big nextlv" id="gNext">B2</span>
             <div class="band gband"><svg class="gst" viewBox="0 0 84 40" aria-hidden="true"><defs><radialGradient id="gplG" cx=".32" cy=".3" r=".85"><stop offset="0" stop-color="#e4fdff"/><stop offset=".5" stop-color="#55bfd2"/><stop offset="1" stop-color="#0b3a52"/></radialGradient><radialGradient id="gplS" cx=".25" cy=".2" r="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity=".55"/></radialGradient><clipPath id="gplC"><circle cx="42" cy="20" r="14.5"/></clipPath></defs><circle class="gst-bc" cx="42" cy="20" r="19.5" fill="#8ff3ff" opacity=".18"/><ellipse cx="42" cy="20" rx="28.3" ry="5.8" fill="none" stroke="#8ff3ff" stroke-opacity=".45" stroke-width="2" transform="rotate(-16 42 20)"/><circle cx="42" cy="20" r="14.5" fill="url(#gplG)"/><g clip-path="url(#gplC)"><rect x="27.5" y="12.0" width="29.0" height="2.3" fill="#bff4ff" opacity="0.45"/><rect x="27.5" y="17.1" width="29.0" height="1.5" fill="#2f8fa8" opacity="0.5"/><rect x="27.5" y="22.2" width="29.0" height="2.6" fill="#9fe6f2" opacity="0.35"/><rect x="27.5" y="27.2" width="29.0" height="1.7" fill="#1f6f8a" opacity="0.5"/><ellipse cx="38.4" cy="24.4" rx="4.3" ry="2.0" fill="#08324a" opacity=".7"/></g><circle cx="42" cy="20" r="14.5" fill="url(#gplS)"/><path d="M28.2 24.4A14.5 14.5 0 0 1 46.4 6.2" fill="none" stroke="#8ff3ff" stroke-width="1.4" stroke-opacity=".8" stroke-linecap="round"/><path d="M13.7 20A28.3 5.8 0 0 0 70.3 20" fill="none" stroke="#bdf7ff" stroke-opacity=".85" stroke-width="2" transform="rotate(-16 42 20)"/></svg><div class="bv"><b id="gBand">5.0</b><span>総合評価(IELTS目安)</span></div></div></div>
           <div class="gtank" hidden><canvas id="gTank" aria-hidden="true"></canvas></div>
@@ -3040,26 +3089,23 @@ html.kbon .lsyhd .sub{display:none}
           <div class="gates" id="gGates"></div>
         </div>
         <div id="pmGrow" hidden></div>
-        <p class="h2">勉強時間</p>
+        <p class="h2" data-g="time">勉強時間</p>
         <div class="card study" id="studyCard"></div>
+        <p class="h2" data-g="test">最新の判定の内訳(IELTS Speaking)</p>
+        <div class="card crit" id="crit"></div>
+        <div style="font-size:12px;color:var(--muted)" id="assessNote"></div>
+        <details class="gfold"><summary>発音の扱い</summary><div class="gfin">発音はこの判定に入りません(発音は発音アプリの点で見ます)。本番の話す点は発音も4分の1の重さがあるので、本番では少し低めに出ることがあります。</div></details>
+        <button class="btn ghost" id="assessBtn">最近の会話からAIでレベル判定</button>
+        <p class="h2" data-g="rec">バンドの推移</p>
+        <div class="card chart" id="chart"></div>
+        <div class="stats" id="stats"></div>
         <p class="h2">練習した日</p>
         <div class="card" id="calCard"></div>
         <p class="h2">長文読解</p>
         <div class="card rdggrow" id="rdgGrow"></div>
-        <p class="h2">最新の判定の内訳(IELTS Speaking)</p>
-        <div class="card crit" id="crit"></div>
-        <div style="font-size:12px;color:var(--muted)" id="assessNote"></div>
-        <div style="font-size:12px;color:var(--muted)">発音はこの判定に入りません(発音は発音アプリの点で見ます)。本番の話す点は発音も4分の1の重さがあるので、本番では少し低めに出ることがあります。</div>
-        <button class="btn ghost" id="assessBtn">最近の会話からAIでレベル判定</button>
-        <p class="h2">バンドの推移</p>
-        <div class="card chart" id="chart"></div>
-        <div class="stats" id="stats"></div>
-        <p class="h2">レベルの決まり方</p>
-        <div class="card howto" id="howto"></div>
-        <p class="h2">練習量(XP)のため方</p>
-        <div class="card xp" id="xpRules"></div>
-        <p class="h2">CEFR と IELTS の対応(目安)</p>
-        <div class="card tbl"><table id="map"></table></div>
+        <details class="gfold" data-g="now"><summary>レベルの決まり方</summary><div class="gfin howto" id="howto"></div></details>
+        <details class="gfold"><summary>練習量(XP)のため方</summary><div class="gfin xp" id="xpRules"></div></details>
+        <details class="gfold"><summary>CEFR と IELTS の対応(目安)</summary><div class="gfin tbl"><table id="map"></table></div></details>
         <p class="legal" id="legalNote">Starhop は個人が作った非公式の学習アプリです。IELTS、TOEFL、TOEIC、英検、ELSA、シャドテン、ChatGPT、Gemini は各社の商標で、このアプリはどの団体からも承認・提携を受けていません。表示する点やレベルはAIによる推定の目安です。<br><span lang="en">TOEIC and TOEFL are registered trademarks of ETS. This product is not endorsed or approved by ETS.</span></p>
       </div>
     </section>
@@ -3240,7 +3286,7 @@ html.kbon .lsyhd .sub{display:none}
     document.body.appendChild(w);
   }
   // ---- バックアップ(書き出し・読み込み)。APIキーは別の場所に保存しているので、バックアップには入らない ----
-  function backupJson(){ return JSON.stringify(appState); }
+  function backupJson(){ var a=arcOut(); if(!a.length) return JSON.stringify(appState); var o={}; Object.keys(appState).forEach(function(k){ o[k]=appState[k]; }); o.arc=a; return JSON.stringify(o); } // 古い会話の置き場所の分も入れる
   function backupName(){ var d=new Date(); return "starhop-backup-"+d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+".json"; }
   function markBackup(){ appState.lastBackup=dateStr(new Date()); saveStore(); try{ renderBackupLine(); }catch(e){} }
   function backupToFile(){
@@ -3280,18 +3326,20 @@ html.kbon .lsyhd .sub{display:none}
     if(!badK.length && Array.isArray(o.logs) && o.logs.some(function(d){ return !d || typeof d!=="object" || !Array.isArray(d.lines); })) badK.push("logs");
     if(!badK.length && Array.isArray(o.imports) && o.imports.some(function(d){ return !d || typeof d!=="object"; })) badK.push("imports");
     if(badK.length) return {err:"記録の一部("+badK.slice(0,3).join("・")+")が壊れているため、読み込みません"};
-    var days=Object.keys(o.days||{}).sort();
-    return {o:o, n:o.savedPhrases.length, logs:(o.logs||[]).length, imps:(o.imports||[]).length, last:days.length?days[days.length-1]:null, back:o.lastBackup||null};
+    if(o.arc!=null && !Array.isArray(o.arc)) delete o.arc;
+    var days=Object.keys(o.days||{}).sort(), arN=function(t){ return (o.arc||[]).filter(function(x){ return arcGood(x) && x.t===t; }).length; };
+    return {o:o, n:o.savedPhrases.length, logs:(o.logs||[]).length+arN("log"), imps:(o.imports||[]).length+arN("imp"), last:days.length?days[days.length-1]:null, back:o.lastBackup||null};
   }
   function bkSummary(x){ return "表現 "+x.n+"個 ・ 会話の記録 "+x.logs+"件 ・ 取り込み "+x.imps+"件"+(x.last?" ・ 最後に練習した日 "+x.last.replace(/-/g,"/"):""); }
   function restoreBackup(o){
     // 入れ替える前の記録を別名で控える(1つだけ)。容量が足りないときは、先にファイルで残すよう知らせる
     try{ localStorage.setItem(STORE+".before-import", JSON.stringify(appState)); }catch(e){ if(!restoreBackup.force){ restoreBackup.force=true; toast("今の記録の控えを作れませんでした。先に「ファイルに保存」をしてから、もう一度押すと控えなしで入れ替えます"); return false; } }
-    var j=JSON.stringify(o);
+    var old=o.arc; delete o.arc; var j=JSON.stringify(o);
     try{ var r=parseInt(localStorage.getItem(STORE+".rev"),10)||0; localStorage.setItem(STORE, j); storeRev=r+1; localStorage.setItem(STORE+".rev", String(storeRev)); }
-    catch(e){ toast("保存場所がいっぱいで読み込めませんでした"); return false; }
+    catch(e){ if(old) o.arc=old; toast("保存場所がいっぱいで読み込めませんでした"); return false; }
     storeLocked=true; // 読み込み直すまで、古い画面の記録で上書きしない
-    toast("読み込みました。開き直します"); setTimeout(function(){ location.reload(); }, 900); return true;
+    toast("読み込みました。開き直します"); var bad=false, go=function(){ setTimeout(function(){ location.reload(); }, bad?3500:900); };
+    arcTake(old, arcG(o)).then(go, function(){ bad=true; toast("古い会話の分だけ入れられませんでした。ほかの記録は読み込みました"); go(); }); return true;
   }
 
   // ---- 最初から始める(2026-12-17)。練習の記録をすべて消して0から。キー・ChatGPTのリンク(appStateの外)と設定・わたしのことは残す ----
@@ -3299,7 +3347,7 @@ html.kbon .lsyhd .sub{display:none}
   var RS_KEEP=["prefs","profile","lastBackup"], RS_DROP_PREF=["lastOpenDay","gptLast","lastMode","lastPart"];
   function openReset(){
     openSheet(function(s, tok){
-      var cur=abkSum(appState);
+      var cur=abkSum(appState); cur.logs+=arcPast("log").length; cur.imps+=arcPast("imp").length;
       s.appendChild(el("h3",null,"最初から始める"));
       s.appendChild(el("div","sub","練習の記録をすべて消して、0から始めます。"));
       var c=el("div","card stack");
@@ -3328,7 +3376,7 @@ html.kbon .lsyhd .sub{display:none}
       if(!okLs && !okIdb && !resetAll.force){ resetAll.force=true; toast("控えを作れませんでした。先に「ファイルに保存」をしてから、もう一度押すと控えなしで消します"); return false; }
       var o={}; RS_KEEP.forEach(function(k){ if(appState[k]!=null) o[k]=JSON.parse(JSON.stringify(appState[k])); });
       if(o.prefs) RS_DROP_PREF.forEach(function(k){ delete o.prefs[k]; });
-      o.resetAt=new Date(Math.max(Date.now(), Date.parse(at)+1)).toISOString();
+      o.arcG=String(Date.now()); o.resetAt=new Date(Math.max(Date.now(), Date.parse(at)+1)).toISOString();
       try{ var r=parseInt(localStorage.getItem(STORE+".rev"),10)||0; localStorage.setItem(STORE, JSON.stringify(o)); storeRev=r+1; localStorage.setItem(STORE+".rev", String(storeRev)); }
       catch(e){ toast("消せませんでした(保存場所がいっぱいの可能性)"); return false; }
       storeLocked=true; // 開き直すまで、古い画面の記録で上書きしない
@@ -3411,6 +3459,50 @@ html.kbon .lsyhd .sub{display:none}
       cf.appendChild(yb); lst.parentNode.insertBefore(cf, lst); cf.scrollIntoView({block:"nearest"});
     }, function(){ toast("バックアップを読めませんでした"); });
   }
+  // ---- 古い会話の置き場所。会話60件・取り込み30件をこえた分を、消さずにこのiPhoneの中の大きい保存場所(IndexedDB)へ移す ----
+  //  書き込めたと分かってから元の場所を空ける(書き込めないときは移さず、そのまま残す)。1つずつに印(k)を付け、同じものは2回入らない。
+  //  「最初から始める」では消さず、組の番号(appState.arcG)を変えて見えなくするだけ。前の記録に戻すと、また見える。
+  var ARC_DB="starhop-archive", ARC_MAX={log:60, imp:30};
+  var arc={ok:null, all:[], log:[], imp:[], busy:false, p:null};
+  function arcOpen(){ return new Promise(function(res, rej){ var r; try{ r=indexedDB.open(ARC_DB, 1); }catch(e){ rej(e); return; }
+    r.onupgradeneeded=function(){ var db=r.result; if(!db.objectStoreNames.contains("items")) db.createObjectStore("items", {keyPath:"k"}); };
+    r.onsuccess=function(){ res(r.result); }; r.onerror=function(){ rej(r.error); }; r.onblocked=function(){ rej(new Error("blocked")); }; }); }
+  function arcDo(mode, fn){ return arcOpen().then(function(db){ return new Promise(function(res, rej){ var t, box={};
+    try{ t=db.transaction("items", mode); fn(t.objectStore("items"), box); }catch(e){ db.close(); rej(e); return; }
+    t.oncomplete=function(){ db.close(); res(box.v); }; t.onerror=t.onabort=function(){ db.close(); rej(t.error||new Error("abort")); }; }); }); }
+  function arcG(o){ return String((o||appState).arcG||""); }
+  function arcHash(x){ var h=5381, g=52711, i, c; for(i=0;i<x.length;i++){ c=x.charCodeAt(i); h=(h*33^c)>>>0; g=(g*31+c)>>>0; } return h.toString(36)+g.toString(36); }
+  function arcKey(t, d, g){ return g+"|"+t+"|"+(t==="imp" && d.id ? String(d.id) : arcHash([d.d||"",d.date||"",d.mode||"",d.c||"",(d.lines||[]).map(function(l){ return l.who+l.text; }).join("\n"),d.title||"",d.hash||""].join("|"))); }
+  function arcDay(t, d){ return (t==="log" ? tjLogDay(d) : isDay(d.day) ? d.day : null) || ""; }
+  function arcGood(x){ return !!x && typeof x==="object" && typeof x.k==="string" && (x.t==="log"||x.t==="imp") && !!x.d && typeof x.d==="object" && (x.t==="imp" || Array.isArray(x.d.lines)); }
+  // 今の組の分を、新しい順に並べる(まだ移す前の場所にもあるものは出さない)
+  function arcSort(){ var g=arcG(), L=arc.all.filter(function(x){ return x.g===g; }).sort(function(a,b){ return a.day<b.day?1:a.day>b.day?-1:b.s-a.s; });
+    ["log","imp"].forEach(function(t){ arc[t]=L.filter(function(x){ return x.t===t; }); }); }
+  function arcPast(t){ var have={}, g=arcG(); (t==="log"?appState.logs:appState.imports).forEach(function(d){ have[arcKey(t,d,g)]=1; }); return arc[t].filter(function(x){ return !have[x.k]; }).map(function(x){ return x.d; }); }
+  function arcPut(L){ return arcDo("readwrite", function(st){ L.forEach(function(x){ st.put(x); }); }).then(function(){ var ix={}; arc.all.forEach(function(x,i){ ix[x.k]=i; }); L.forEach(function(x){ if(ix[x.k]!=null) arc.all[ix[x.k]]=x; else arc.all.push(x); }); arcSort(); }); }
+  function arcLoad(){ if(!window.indexedDB){ arc.ok=false; return Promise.resolve(false); }
+    return arcDo("readonly", function(st, box){ var q=st.getAll(); q.onsuccess=function(){ box.v=q.result||[]; }; }).then(function(L){ arc.all=(L||[]).filter(arcGood); arc.ok=true; arcSort(); return true; }, function(){ arc.ok=false; return false; }); }
+  // 上限をこえた分を移す。書き込みが終わった分だけ、元の場所から外す
+  function arcMove(){
+    if(arc.busy || storeLocked || storeStale || !arc.ok) return Promise.resolve(false);
+    var g=arcG(), at=Date.now()*1000, L=[], from={log:appState.logs, imp:appState.imports};
+    ["log","imp"].forEach(function(t){ var a=from[t]; if(Array.isArray(a)) a.slice(ARC_MAX[t]).forEach(function(d, i){ if(d===session.log) return; L.push({k:arcKey(t,d,g), g:g, t:t, day:arcDay(t,d), s:at-i, d:d}); }); });
+    if(!L.length) return Promise.resolve(false);
+    arc.busy=true;
+    return arcPut(L).then(function(){ if(storeLocked || storeStale) return false;
+      var mv={log:[], imp:[]}; L.forEach(function(x){ mv[x.t].push(x.d); });
+      appState.logs=appState.logs.filter(function(d){ return mv.log.indexOf(d)<0; }); appState.imports=appState.imports.filter(function(d){ return mv.imp.indexOf(d)<0; });
+      saveStore(); return true; }).catch(function(){ return false; }).then(function(r){ arc.busy=false; return r; });
+  }
+  // 移した後の取り込みに書き足したとき(助言など)は、置き場所の中も書き直す
+  function arcTouch(d){ var x=arc.all.filter(function(y){ return y.d===d; })[0]; if(x) arcDo("readwrite", function(st){ st.put(x); }).catch(function(){}); }
+  function arcOut(){ return arc.log.concat(arc.imp).map(function(x){ return {k:x.k, t:x.t, day:x.day, s:x.s, d:x.d}; }); } // バックアップのファイルに入れる分
+  // バックアップの中の古い会話を置き場所へ入れる
+  function arcTake(L, g){ var a=(Array.isArray(L)?L:[]).filter(arcGood).map(function(x){ return {k:arcKey(x.t,x.d,g), g:g, t:x.t, day:String(x.day||""), s:+x.s||0, d:x.d}; }); return a.length ? arcPut(a) : Promise.resolve(); }
+  function arcStart(){ arc.p=arcLoad().then(function(ok){ if(!ok) return;
+      if(!Array.isArray(appState.arc)) return arcMove();
+      return arcTake(appState.arc, arcG()).then(function(){ delete appState.arc; saveStore(); return arcMove(); }, function(){}); }) // 前の版の画面で読み込んだバックアップに入っていた分
+    .then(function(){ var v=$("view-review"); if(v && !v.hidden && revFilter==="log") renderReview(); try{ renderImports(); }catch(e){} }); return arc.p; }
   var appState = loadStore();
   (function(){ var bad=0, raw=null; try{ raw=JSON.stringify(appState); }catch(e){}
     function ok(x){ return !!x && typeof x==="object" && !Array.isArray(x); }
@@ -3456,7 +3548,8 @@ html.kbon .lsyhd .sub{display:none}
   if(!appState.study.t || typeof appState.study.t!=="object") appState.study.t={};
 
   var toastTimer;
-  function toast(t){ var n=$("toast"); n.textContent=t; n.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){n.classList.remove("show");}, Math.min(6000, 2200+Math.max(0,String(t).length-30)*70)); }
+  // 画面の真ん中をふさがないよう、タブのすぐ上(会話タブでは入力欄のすぐ上)に横いっぱいの低い帯で出す
+  function toast(t){ var n=$("toast"), dk=$("dock"), tb=dk && !dk.hidden && dk.offsetHeight ? dk : document.querySelector(".tabs"), tr=tb && tb.getBoundingClientRect(); n.textContent=t; n.style.setProperty("--tstb", (tr && tr.height ? Math.max(0, Math.round(document.documentElement.clientHeight-tr.top)) : 0)+"px"); n.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){n.classList.remove("show");}, Math.min(6000, 2200+Math.max(0,String(t).length-30)*70)); }
   function hasJapanese(t){ return /[぀-ヿ㐀-鿿]/.test(t||""); }
   function langOf(t){ return hasJapanese(t)?"ja":"en"; }
   function findSaved(p){ for(var i=0;i<appState.savedPhrases.length;i++) if(appState.savedPhrases[i].phrase===p) return appState.savedPhrases[i]; return null; }
@@ -3689,6 +3782,7 @@ html.kbon .lsyhd .sub{display:none}
   function aiError(e){
     e = e || {};
     if(FATAL.indexOf(e.code)>=0){ AI.mode="mock"; renderAiBanner(); return "AIが使えないため、仮の内容にします"; }
+    if(e.code==="spend_cap") return "Geminiの今月の上限に届きました。設定の「AIと費用」から上限を変えられます";
     if(e.code==="rate_limited") return "AIの利用が混み合っています。少し待ってからもう一度どうぞ";
     if(e.code==="session_expired") return "claude.aiにもう一度ログインしてください";
     if(e.code==="bad_key") return "OpenAIのAPIキーが正しくないようです。設定で入れ直してください";
@@ -4007,7 +4101,7 @@ html.kbon .lsyhd .sub{display:none}
       var u=new SpeechSynthesisUtterance(s.replace(/~/g,"")); var lg=langOf(s); u.lang=lg==="ja"?"ja-JP":curAccent(); var v=role==="buddy"?pickBuddyVoice(lg):pickVoice(lg); if(v){ u.voice=v; if(role==="buddy") u.lang=v.lang; } if(role==="buddy") u.pitch=1.25; if(lg!=="ja") u.rate=role==="buddy"?1.03:appState.prefs.rate;
       tts.pending++;
       var fin=false; function end(){ if(fin) return; fin=true; tts.pending=Math.max(0,tts.pending-1); if(done) done(); maybeIdle(); }
-      u.onend=end; u.onerror=end; setTimeout(end, 4000+s.length*120); try{ if(typeof mo3Hook==="function") mo3Hook("native", role, null, s); }catch(x){} // iPhoneで終わりの合図が来ないときの保険
+      u.onstart=gmVoiceAt; u.onend=end; u.onerror=end; setTimeout(end, 4000+s.length*120); try{ if(typeof mo3Hook==="function") mo3Hook("native", role, null, s); }catch(x){} // iPhoneで終わりの合図が来ないときの保険
       aSessPlay(); speechSynthesis.speak(u);
     }catch(e){ if(done) done(); }
   }
@@ -4031,7 +4125,7 @@ html.kbon .lsyhd .sub{display:none}
   var AIV_MODELS=[["gemini-3.8-flash-lite-tts","速い・安い"],["gemini-3.8-flash-tts","いちばん自然"]];
   var AIV_CAT=[["Leda","若々しい"],["Laomedeia","元気"],["Zephyr","明るい"],["Achernar","やわらか"],["Aoede","さわやか"],["Callirrhoe","のんびり"]];
   var AIV_TALK=[["Kore","落ち着いた"],["Charon","説明上手"],["Aoede","さわやか"],["Puck","元気"],["Sulafat","あたたかい"],["Zephyr","明るい"]];
-  var aiv={role:"talk", gen:0, q:[], playing:null, cache:{}, keys:[], down:false, told:false, fails:0, el:null, unlocked:false};
+  var aiv={pend:{}, role:"talk", gen:0, q:[], playing:null, cache:{}, keys:[], down:false, told:false, fails:0, el:null, unlocked:false};
   function aivModel(){ var m=appState.prefs.aivModel; return AIV_MODELS.some(function(x){ return x[0]===m; }) ? m : AIV_MODELS[0][0]; }
   function aivVoice(role){ var L=role==="buddy"?AIV_CAT:AIV_TALK, v=appState.prefs[role==="buddy"?"aivCatVoice":"aivTalkVoice"]; return L.some(function(x){ return x[0]===v; }) ? v : L[0][0]; }
   function aivWanted(role){ return role==="buddy" ? appState.prefs.aivBuddy!=="phone" : appState.prefs.aivTalk==="ai"; }
@@ -4068,15 +4162,19 @@ html.kbon .lsyhd .sub{display:none}
   function aivFetch(txt, role, sig){
     var key=aivModel()+"|"+aivVoice(role)+"|"+role+"|"+(role==="talk"?curMode:"")+"|"+txt;
     if(aiv.cache[key]) return Promise.resolve(aiv.cache[key]);
+    if(aiv.pend[key]) return aiv.pend[key];
     var body={model:aivModel(), input:[{type:"user_input", content:[{type:"text", text:txt, annotations:[{type:"speech_metadata", style:aivStyle(role)}]}]}], response_format:{type:"audio"}, generation_config:{speech_config:[{voice:aivVoice(role)}]}};
     return fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {method:"POST", signal:sig, headers:{"x-goog-api-key":getGKey(), "Content-Type":"application/json"}, body:JSON.stringify(body)})
       .then(function(r){ if(r.ok) return r.json(); return gmHttpErr(r); }, gmNetErr)
-      .then(function(d){ var f=aivFind(d); if(!f) throw {code:"no_audio"}; var b=aivBlob(f.b64, f.mime); aiv.cache[key]=b; aiv.keys.push(key); if(aiv.keys.length>40) delete aiv.cache[aiv.keys.shift()]; aiv.fails=0; return b; });
+      .then(function(d){ var f=aivFind(d); if(!f) throw {code:"no_audio"}; var b=aivBlob(f.b64, f.mime); useTts(aivModel(), b, txt); aiv.cache[key]=b; aiv.keys.push(key); if(aiv.keys.length>40) delete aiv.cache[aiv.keys.shift()]; aiv.fails=0; return b; });
   }
+  function aivAhead(v, done){ try{ if(!appState.prefs.autoSpeak || !aivOn("talk")) return; var m=/^[\s\S]*?(?:[。！？]+[」』”)]*|[.!?]+["'”)]*(?:\s+|(?=[^\x00-\x7F])))/.exec(v), t=aivClean(m?m[0]:(done?v:"")); if(!t) return;
+    var key=aivModel()+"|"+aivVoice("talk")+"|talk|"+curMode+"|"+t; if(aiv.cache[key] || aiv.pend[key]) return;
+    var p=aivFetch(t, "talk"); aiv.pend[key]=p; var off=function(){ delete aiv.pend[key]; }; p.then(off, off); }catch(e){} }
   // 使えない(キー・モデル・残高)ときは、今回は iPhone の声に切り替えて一度だけ知らせる
   function aivFail(e){ var c=e && e.code; if(c==="cancelled") return; aiv.fails++;
-    if(/^(bad_model|bad_gkey|no_credit|no_audio)$/.test(c||"") || (c==="upstream_error" && e.status===400) || aiv.fails>=3){ aiv.down=true;
-      if(!aiv.told){ aiv.told=true; try{ toast(c==="no_credit"?"AIの声が止まったため、iPhoneの声で読みます":"AIの声が使えないため、iPhoneの声で読みます"); }catch(x){} } } }
+    if(/^(bad_model|bad_gkey|no_credit|spend_cap|no_audio)$/.test(c||"") || (c==="upstream_error" && e.status===400) || aiv.fails>=3){ aiv.down=true;
+      if(!aiv.told){ aiv.told=true; try{ toast(c==="spend_cap"?"今月の上限に届いたため、iPhoneの声で読みます":c==="no_credit"?"AIの声が止まったため、iPhoneの声で読みます":"AIの声が使えないため、iPhoneの声で読みます"); }catch(x){} } } }
   function aivAudio(){ if(!aiv.el){ var a=new Audio(); a.preload="auto"; try{ a.setAttribute("playsinline",""); a.setAttribute("webkit-playsinline",""); }catch(e){} aiv.el=a; } return aiv.el; }
   // iPhoneは、指で触れた時に一度鳴らした音の部品でないと、あとから自動で鳴らせない。最初のタップで無音を鳴らしておく
   function aivUnlock(){ if(aiv.unlocked || aiv.playing) return; try{ var a=aivAudio(), u=URL.createObjectURL(aivWav(new Uint8Array(480))); a.src=u; var p=a.play(); if(p && p.then) p.then(function(){ aiv.unlocked=true; }, function(){}); else aiv.unlocked=true; }catch(e){} }
@@ -4105,7 +4203,7 @@ html.kbon .lsyhd .sub{display:none}
     aSessPlay(); a.src=url; try{ a.preservesPitch=true; a.webkitPreservesPitch=true; a.defaultPlaybackRate=rate; a.playbackRate=rate; }catch(e){}
     var pr; try{ pr=a.play(); }catch(e){ pr=Promise.reject(e); }
     try{ if(typeof mo3Hook==="function") mo3Hook("ai", it, a, blob); }catch(e){}
-    if(pr && pr.then) pr.then(function(){ aiv.unlocked=true; try{ a.playbackRate=rate; }catch(e){} }, function(){ if(it.g!==aiv.gen || it.fin) return; clearTimeout(it.safe); aivNative(it); });
+    if(pr && pr.then) pr.then(function(){ aiv.unlocked=true; gmVoiceAt(); try{ a.playbackRate=rate; }catch(e){} }, function(){ if(it.g!==aiv.gen || it.fin) return; clearTimeout(it.safe); aivNative(it); });
     var sec=Math.max(0.5, (blob.size-44)/48000); it.safe=setTimeout(function(){ aivEnd(it); }, sec/rate*1000+2500); // 終わりの合図が来ないときの保険
   }
   function aivEnd(it){ if(it.fin) return; it.fin=true; clearTimeout(it.safe); if(it.url){ try{ URL.revokeObjectURL(it.url); }catch(e){} }
@@ -4181,12 +4279,25 @@ html.kbon .lsyhd .sub{display:none}
   }
   function renderModes(){
     var box=$("modes"); box.textContent="";
-    var tn=modeChosen?tjTalkNow():null, lb=modeChosen?modeLabel():"下から練習を選んでください"; if(tn) lb+=" ・ アプリの会話 "+avg1(tn.v)+" / 目標 "+targetBand().toFixed(1);
-    var cur=el("button","cur"); cur.appendChild(el("b",null, lb)); cur.appendChild(el("span",null,modeSub()));
+    var tn=modeChosen && !threeOn() && !(fsxSub()||tpxSub()||azcSub())?tjTalkNow():null, lb=modeChosen?modeLabel():"下から練習を選んでください";
+    var cur=el("button","cur"); cur.appendChild(el("b",null, lb)); cur.appendChild(el("span",null,tn?"アプリの会話 "+avg1(tn.v)+" / 目標 "+targetBand().toFixed(1):modeSub()));
     cur.addEventListener("click", showStart);
     var chg=el("button","chg", modeChosen?"変える":"選ぶ"); chg.addEventListener("click", showStart);
-    box.appendChild(cur); box.appendChild(chg);
+    box.appendChild(cur); var tm=el("span","cvtm"); tm.id="cvTm"; tm.setAttribute("role","timer"); box.appendChild(tm); box.appendChild(chg); cvShow();
   }
+  // 会話の時間:話し始めたら数え、ほかのタブ・別のアプリ・2分何もしない間・「終わる」のまとめを見ている間は止まる。新しい会話で0から
+  var cv={cid:null, ms:0, at:0, run:false};
+  function cvText(ms){ var t=Math.floor(ms/1000), h=Math.floor(t/3600), m=Math.floor(t/60)%60, x=("0"+t%60).slice(-2); return h ? h+":"+("0"+m).slice(-2)+":"+x : m+":"+x; }
+  function cvShow(){ var n=$("cvTm"); if(!n) return; n.hidden=!modeChosen || threeOn(); n.textContent=cvText(cv.ms); n.classList.toggle("on", cv.run); n.setAttribute("aria-label","会話の時間 "+cvText(cv.ms)); }
+  function cvTick(){ try{
+    var now=Date.now(), d=Math.min(3000, now-(cv.at||now)); cv.at=now;
+    var id=session.cid||null; if(cv.cid!==id){ if(!(cv.cid==null && cv.ms && session.turns.some(function(t){ return t.role==="user"; }))) cv.ms=0; cv.cid=id; session.cvEnd=false; }
+    var busy=phase!=="idle"; if(busy) session.cvEnd=false;
+    var begun=busy || session.turns.some(function(t){ return t.role==="user"; });
+    cv.run=modeChosen && !threeOn() && begun && !session.cvEnd && !document.hidden && stView()==="talk" && now-Math.max(stAct, stPhAt)<(busy?ST_BUSY:120000);
+    if(cv.run) cv.ms+=d; cvShow();
+  }catch(e){} }
+  setInterval(cvTick, 1000);
   // 会話の初めに出すモード選び
   function showStart(){
     if(startCardEl && startCardEl.isConnected){ startCardEl.scrollIntoView({block:"start"}); return; }
@@ -4775,21 +4886,21 @@ html.kbon .lsyhd .sub{display:none}
     box.insertBefore(b, box.firstChild); box.hidden=false;
   }
   function divider(t){ logEl.appendChild(el("div","divider",t)); }
-  function saveLive(){ if(!modeChosen || threeOn()) return; appState.live={t:Date.now(), cid:session.cid, bands:(session.bands||[]).slice(-40), mode:curMode, part:curPart, item:curItem, turns:session.turns.slice(-24)}; }
+  function saveLive(){ if(!modeChosen || threeOn()) return; appState.live={t:Date.now(), cid:session.cid, el:cv.ms, bands:(session.bands||[]).slice(-40), mode:curMode, part:curPart, item:curItem, turns:session.turns.slice(-24)}; }
   function clearLive(){ appState.live=null; saveStore(); }
   function restoreLive(){
     var L=appState.live; if(!L || !L.turns || !L.turns.some(function(t){ return t.role==="user"; }) || Date.now()-L.t>6*3600000 || !seed.modes[L.mode]) return false;
     curMode=L.mode; curPart=L.part||"p1"; curItem=L.item||null; modeChosen=true;
     divider("前回の続き("+modeLabel()+")");
     L.turns.forEach(function(t){ var l=addLine(t.role==="user"?"me":"ai", langOf(t.content), t.content); if(t.role!=="user") addAiTools(l,{},langOf(t.content)); });
-    session.turns=L.turns.slice(); session.cid=L.cid||null; session.bands=(L.bands||[]).slice(); missions=buildMissions(); renderMissions(); renderModes(); scrollDown();
+    session.turns=L.turns.slice(); session.cid=L.cid||null; cv.cid=session.cid; cv.ms=+L.el||0; cv.at=0; session.bands=(L.bands||[]).slice(); missions=buildMissions(); renderMissions(); renderModes(); scrollDown();
     return true;
   }
   function logLine(who, text){
     var ec=false; if(who==="me"){ ec=!!session.echoNow; session.echoNow=false; addWords(enWords(text)); bumpDay("talk"); if(!ec) try{ vocNote(text, null, fedFix().join(" ")); }catch(e){} }
     if(!session.log){ session.log={date:today(), d:todayKey(), mode:modeLabel(), lines:[]}; if(session.cid) session.log.c=session.cid; appState.logs.unshift(session.log); }
     if(session.log && (mockOn() || session.place)) session.log.mk=1; // テストの会話は会話の点にしない(テストの点がある)
-    session.log.lines.push(ec?{who:who, text:text, e:1}:{who:who, text:text}); if(appState.logs.length>60) appState.logs.length=60; saveLive(); saveStore();
+    session.log.lines.push(ec?{who:who, text:text, e:1}:{who:who, text:text}); saveLive(); saveStore(); if(appState.logs.length>ARC_MAX.log) arcMove();
     if(modeChosen && who==="me") backInTalk(text); if(modeChosen && who==="me" && !ec) c1hGramSeen(text); if(who==="me" && !ec) try{ corLive(text); }catch(e){} if(modeChosen) pwkInTalk(text, who); // 数えるのは本人の発言だけ(AIの文は、アプリが使わせようと頼んだ表現が入るため数えない)
   }
   // 会話の中で、前の週に学んだ表現が出てきたら小さく知らせる(1回の会話で1表現1回)
@@ -4811,7 +4922,7 @@ html.kbon .lsyhd .sub{display:none}
     for(var i=0;i<12;i++) bars+='<i style="height:'+(3+Math.round(Math.abs(Math.sin(i*1.7+text.length))*9))+'px"></i>';
     rec.innerHTML=ICON_PLAY+'<span class="wv">'+bars+'</span>録音';
     if(!url) rec.hidden=true; // 録音があるとき(Geminiで話したとき)だけ出す
-    rec.addEventListener("click", function(){ try{ var a=new Audio(url); a.setAttribute("playsinline",""); a.play().catch(function(){ toast("再生できませんでした"); }); }catch(e){ toast("再生できませんでした"); } });
+    rec.addEventListener("click", function(){ try{ var uu=typeof url==="object" ? url.u : url; if(!uu){ toast("録音を準備しています。もう一度押してください"); return; } var a=new Audio(uu); a.setAttribute("playsinline",""); a.play().catch(function(){ toast("再生できませんでした"); }); }catch(e){ toast("再生できませんでした"); } });
     tl.appendChild(rec);
     // 詳しく直す(押したときだけ高性能のAI。テストの最中は出さない)
     if(!mockOn() && enWords(text)>=3){ var lt=session.turns[session.turns.length-1], q=(lt && lt.role==="assistant") ? String(lt.content||"") : "";
@@ -5313,7 +5424,9 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
   // ---------- 声の流れ:待機 → 聞く → 考える → 話す(話している途中で押すと遮れる) ----------
   var phase="idle", curAi=null, interim=null, streamDone=true;
   var stateTexts={idle:"真ん中を押して話す ・ 文字でもOK", listen:"<b>聞いています</b> ・ 止まると自動で送ります", think:"考えています… ・ 押すと取り消し", speak:"<b>AIが話しています</b> ・ 押すと遮って話せます", live:"<b>音声AIと会話中</b> <span id=\"rtTime\">0:00</span> ・ そのまま話してください。AIの話の途中でも話せば遮れます ・ 押すと終了"};
-  function setPhase(p){ phase=p; $("state").innerHTML=stateTexts[p]; $("state").classList.toggle("quiet", p==="idle" && !!logEl.querySelector(".line.me")); orbFace(p); if(p==="live") rtShowTime(); }
+  // 返事を待つ間、AIの側にすぐ吹き出しを出す(点が3つ動く)。返事が届く・取り消す・失敗すると消える
+  function thinkDots(on){ var o=logEl.querySelector(".aidots"); if(o) o.remove(); if(!on) return; var w=el("div","line ai aidots"), b=el("div","body"), d=el("div","tdots"); w.setAttribute("role","status"); w.setAttribute("aria-label","考えています"); b.appendChild(el("div","who","AI")); for(var i=0;i<3;i++) d.appendChild(el("i")); b.appendChild(d); w.appendChild(b); logEl.appendChild(w); }
+  function setPhase(p){ phase=p; if(p!=="think") thinkDots(false); $("state").innerHTML=stateTexts[p]; $("state").classList.toggle("quiet", p==="idle" && !!logEl.querySelector(".line.me")); orbFace(p); if(p==="live") rtShowTime(); }
   var ICON_SEND = svg('<path d="M12 19V6M6 11.5L12 5.5l6 6"/>'), ICON_X = svg('<path d="M7 7l10 10M17 7L7 17"/>');
   // 真ん中のボタン:今押すと何が起きるかを、絵と短い文字で出す
   function orbFace(p){
@@ -5379,8 +5492,8 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
   function voiceUnavailable(code){ micHelp(code||"no-sr"); }
   // 設定を開いて「会話のAI(Gemini)」の所まで送る(キーの欄は押したときだけキーボードが出るよう、自動では選ばない)
   function openGeminiSettings(){
-    var back=gmBack; $("setBtn").click(); if(back){ gmBack=back; var bb=el("button","btn ghost gmback","‹ 元の画面に戻る(貼った文はそのまま)"); bb.type="button"; bb.addEventListener("click", function(){ if(gmBack) openSheet(gmBack.build); }); var sh=$("sheet"), g=sh.querySelector(".grab"); sh.insertBefore(bb, g?g.nextSibling:sh.firstChild); }
-    setTimeout(function(){ var h=Array.prototype.filter.call(document.querySelectorAll("#sheet p.h2"), function(x){ return x.textContent.indexOf("会話のAI(Gemini)")===0; })[0]; if(h) h.scrollIntoView({block:"start"}); }, 0);
+    var back=gmBack; setOpen("ai"); if(back){ gmBack=back; var bb=el("button","btn ghost gmback","‹ 元の画面に戻る(貼った文はそのまま)"); bb.type="button"; bb.addEventListener("click", function(){ if(gmBack) openSheet(gmBack.build); }); var sh=$("sheet"), g=sh.querySelector(".grab"); sh.insertBefore(bb, g?g.nextSibling:sh.firstChild); }
+    setTimeout(function(){ setHead("会話のAI(Gemini)"); }, 0);
   }
   function startListening(){
     unlockTts(); ttsReset();
@@ -5437,6 +5550,11 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     if(retryText!=null) addRetry(retryText);
     if(msg) toast(msg);
   }
+  // 月の上限に届いたとき:会話の中に、上限を変えるページへの入口を1つ出す
+  function capNote(e){ if(!e || e.code!=="spend_cap") return; var o=$("capNote"); if(o) o.remove();
+    var n=el("div","nudge micnote"), t=el("div","t"); n.id="capNote"; t.appendChild(el("b",null,"今月の上限です")); t.appendChild(el("span",null,"Google AI Studio で決めた月の金額に届いたため、AIが止まっています。上限を上げるか、来月になると使えます(変えてから効くまで10分ほど)")); n.appendChild(t);
+    var r=el("div","row"); r.appendChild(capLink("上限を変える")); var g=el("button","sub","今月の費用"); g.addEventListener("click", function(){ setOpen("ai"); }); r.appendChild(g); n.appendChild(r); logEl.appendChild(n); scrollDown(); }
+  function capLink(t){ var a=el("a","btn ghost caplink",t); a.href="https://aistudio.google.com/spend"; a.target="_blank"; a.rel="noopener"; return a; }
   // 失敗したときの「もう一度」ボタン
   function addRetry(text){
     if(session.turns.length && session.turns[session.turns.length-1].role==="user") session.turns.pop();
@@ -5448,7 +5566,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
   function veilOn(){ return appState.prefs.veil===true && appState.prefs.autoSpeak!==false; }
   function veil(l){ l.txt.classList.add("veil"); l.txt.addEventListener("click", function(){ l.txt.classList.remove("veil"); }, {once:true}); if(!appState.prefs.veilTold){ appState.prefs.veilTold=true; saveStore(); toast("返事の文字は、聞き取れなかったら押すと出ます"); } }
   function runReply(text, producer){
-    setPhase("think"); ttsReset(); streamDone=false;
+    setPhase("think"); thinkDots(true); scrollDown(); ttsReset(); streamDone=false;
     var gen=convGen, l=null, committed=false; aiCtl=new AbortController(); var myCtl=aiCtl;
     var meLine=lastMeLine();
     clearTimeout(thinkTimer);
@@ -5503,7 +5621,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
       }
       setPhase("idle");
       if(AI.mode==="mock" && !getKey() && !gmWanted()){ toast(msg); runReply(text); return; }
-      addRetry(text); toast(msg);
+      addRetry(text); if(e && e.code==="spend_cap") capNote(e); else toast(msg);
     });
   }
   $("orb").addEventListener("click", function(){
@@ -5536,7 +5654,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
       try{ kbLift(kb, h, Math.max(0, Math.round(vv.offsetTop))); }catch(e){}
       if(kb){
         if(window.scrollY||window.scrollX) window.scrollTo(0,0);
-        app.style.height=h+"px"; app.style.transform="translate3d(0,"+Math.max(0,Math.round(vv.offsetTop))+"px,0)";
+        var fr0=0; try{ fr0=Math.round(-kbFixRef().top); }catch(e){} app.style.height=h+"px"; app.style.transform="translate3d(0,"+Math.max(0,Math.round(vv.offsetTop)+fr0)+"px,0)";
         requestAnimationFrame(scrollDown);
       } else {
         app.style.height=""; app.style.transform="";
@@ -5545,27 +5663,36 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     }
     function later(){ if(!pend) pend=requestAnimationFrame(fit); }
     if(vv){ vv.addEventListener("resize", later); vv.addEventListener("scroll", later); }
+    window.addEventListener("scroll", function(){ if(document.documentElement.classList.contains("kbon")) later(); }, {passive:true});
+    window.addEventListener("resize", later);
     window.addEventListener("orientationchange", function(){ base=0; setTimeout(fit, 400); });
     // キーボードが出きるまでの間にも合わせ直す(Safariは resize を遅れて出すことがある)
-    document.addEventListener("focusin", function(){ [60, 300, 650].forEach(function(t){ setTimeout(fit, t); }); });
+    document.addEventListener("focusin", function(){ [60, 300, 650, 1000, 1600].forEach(function(t){ setTimeout(fit, t); }); });
     document.addEventListener("focusout", function(){ setTimeout(fit, 250); });
   })();
   // ---- キーボード対応(全部の入力欄):重なる画面をキーボードの上に収め、打っている所が見えるよう動かし、複数行の欄は書くほど伸ばす ----
   var kbL={el:null}, kbProbe=null;
   function kbLayH(){ if(!kbProbe){ kbProbe=document.createElement("div"); kbProbe.setAttribute("aria-hidden","true"); kbProbe.style.cssText="position:fixed;top:0;bottom:0;left:0;width:0;visibility:hidden;pointer-events:none"; document.body.appendChild(kbProbe); } return kbProbe.offsetHeight||window.innerHeight||0; }
   function kbLayerOf(a){ for(var n=a&&a.parentElement; n && n!==document.body; n=n.parentElement){ if(n.classList.contains("app")) return null; if(getComputedStyle(n).position==="fixed") return n; } return null; }
+  function kbFixRef(){ kbLayH(); var r=kbProbe.getBoundingClientRect(); return {top:r.top, bottom:r.bottom}; }
   function kbUndo(){ var n=kbL.el; if(n){ n.style.top=kbL.o.top; n.style.bottom=kbL.o.bottom; n.style.height=kbL.o.height; n.style.maxHeight=kbL.o.maxHeight; } kbL={el:null}; }
   function kbLift(kb, h, vt){
     var de=document.documentElement, lay=kb?kbLayerOf(document.activeElement):null;
     de.classList.toggle("kbon", !!kb);
     if(kbL.el && kbL.el!==lay) kbUndo();
     if(!kb) return;
-    var L=kbLayH(), gap=Math.max(0, L-vt-h);
+    var L=kbLayH(), pr=kbFixRef(), gap=Math.max(0, Math.round(pr.bottom-vt-h)), top0=Math.round(vt-pr.top);
     de.style.setProperty("--kbb", gap+"px"); de.style.setProperty("--kbt", vt+"px"); de.style.setProperty("--kbh", h+"px");
     if(lay){
-      if(kbL.el!==lay){ var r=lay.getBoundingClientRect(); kbL={el:lay, o:{top:lay.style.top, bottom:lay.style.bottom, height:lay.style.height, maxHeight:lay.style.maxHeight}, full:r.top<=2 && r.bottom>=L-2, b0:Math.max(0, Math.round(L-r.bottom))}; }
-      if(kbL.full){ lay.style.top=vt+"px"; lay.style.bottom=gap+"px"; lay.style.height="auto"; }
-      else { lay.style.bottom=(kbL.b0+gap)+"px"; lay.style.maxHeight=Math.max(160, h-kbL.b0-8)+"px"; }
+      // 位置は物差し(画面いっぱいの fixed)からの相対で測る。iOSがキーボード中に fixed をずらして描いても二重に持ち上げない
+      if(kbL.el!==lay){ var r=lay.getBoundingClientRect(), moving=getComputedStyle(lay).transform!=="none"; kbL={el:lay, o:{top:lay.style.top, bottom:lay.style.bottom, height:lay.style.height, maxHeight:lay.style.maxHeight}, full:r.top-pr.top<=2 && r.bottom>=pr.bottom-2, b0:moving||lay.id==="sheet"?0:Math.max(0, Math.round(pr.bottom-r.bottom))}; }
+      if(kbL.full){ lay.style.top=Math.max(0, top0)+"px"; lay.style.bottom=gap+"px"; lay.style.height="auto"; }
+      else {
+        lay.style.bottom=(kbL.b0+gap)+"px"; lay.style.maxHeight=Math.max(160, h-kbL.b0-8)+"px";
+        // 確かめ:画面の下端が「見えている範囲の下端」に来ているか。ずれていれば1回だけ合わせる(動きの途中は見ない)
+        try{ if(getComputedStyle(lay).transform==="none"){ var rb=lay.getBoundingClientRect().bottom, want=vt+h-kbL.b0, d=Math.round(rb-want);
+          if(Math.abs(d)>24){ var nb=Math.max(0, (parseFloat(lay.style.bottom)||0)+d); lay.style.bottom=nb+"px"; } } }catch(e){}
+      }
     }
     [40, 320].forEach(function(t){ setTimeout(kbKeep, t); });
   }
@@ -5910,11 +6037,34 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     else if(fast && /^gemini-2\.5/.test(m)) g.thinkingConfig={thinkingBudget:0};
     return body;
   }
+  // ---- 今月の費用の目安 ----
+  //  Geminiの答えに付いてくる「使った量」に公式の値段を掛けて足す。この端末の中だけに、記録とは別に保存(「最初から始める」やバックアップで変わらない)。
+  //  途中で取り消した呼び出しなど、量が届かない分は入らないので、正しい額は Google のページで見る
+  var USE_KEY="starhop.aiUse", USE_YEN=160;
+  function usePrice(m){ var half=new Date()<new Date(2027,0,1)?0.5:1; // 3.8 の型は 2026年12月末まで半額
+    m=String(m||""); if(/tts/.test(m)) return {i:0.5, a:0.5, o:(/lite/.test(m)?12:18)*half}; if(/image/.test(m)) return {i:0.25, a:0.5, o:1.5, pic:/lite/.test(m)?0.0336:0.067};
+    if(m===GM_JUDGE) return {i:1.5*half, a:1.5*half, o:7.5*half}; if(/2\.5-flash-lite/.test(m)) return {i:0.1, a:0.3, o:0.4}; if(/2\.5-flash/.test(m)) return {i:0.3, a:1, o:2.5}; return {i:0.25, a:0.5, o:1.5}; }
+  function useRead(){ var o=null; try{ o=JSON.parse(localStorage.getItem(USE_KEY)||"null"); }catch(e){} return o && typeof o==="object" && !Array.isArray(o) ? o : {}; }
+  function useMonth(){ var u=useRead(), m=u[todayKey().slice(0,7)]; return {yen:m && isFinite(+m.y) ? +m.y : 0, n:m ? +m.n||0 : 0, from:isDay(u.from)?u.from:null}; }
+  function useAdd(usd){ if(!(usd>0) || !isFinite(usd)) return; try{ var u=useRead(), k=todayKey().slice(0,7), m=u[k]||{y:0,n:0}; if(!u.from) u.from=todayKey(); m.y=Math.round(((+m.y||0)+usd*USE_YEN)*1000)/1000; m.n=(+m.n||0)+1; u[k]=m; Object.keys(u).filter(isYm).sort().slice(0,-6).forEach(function(x){ delete u[x]; }); localStorage.setItem(USE_KEY, JSON.stringify(u)); }catch(e){} }
+  function isYm(x){ return /^\d{4}-\d{2}$/.test(x); }
+  // generateContent の usageMetadata
+  function useGen(model, u, d){ try{ if(!u) return; var p=usePrice(model), usd=0, tot=+u.promptTokenCount||0, aud=0; (u.promptTokensDetails||[]).forEach(function(x){ if(x && x.modality==="AUDIO") aud+=+x.tokenCount||0; }); aud=Math.min(aud, tot);
+    var ca=Math.min(+u.cachedContentTokenCount||0, tot-aud); usd+=((tot-aud-ca*0.9)*p.i+aud*p.a)/1e6; usd+=(+u.toolUsePromptTokenCount||0)*p.i/1e6; // くり返しの文は1割の値段
+    var out=+u.candidatesTokenCount||0, pics=0; if(p.pic && d){ ((((d.candidates||[])[0]||{}).content||{}).parts||[]).forEach(function(x){ if(x && (x.inlineData||x.inline_data)) pics++; }); if(pics) out=0; }
+    usd+=(out+(+u.thoughtsTokenCount||0))*p.o/1e6+pics*(p.pic||0); useAdd(usd); }catch(e){} }
+  // AIの声:出てきた音の長さから(1秒=25トークン、24kHz・16bit)
+  function useTts(model, blob, txt){ try{ var p=usePrice(model); useAdd((Math.max(0, blob.size-44)/48000*25*p.o+(String(txt).length/4+60)*p.i)/1e6); }catch(e){} }
+  function useCard(){ var m=useMonth(), c=el("div","card stack usec"), d=new Date(), t=el("div","uset"); t.appendChild(el("span",null,(d.getMonth()+1)+"月の費用(目安)")); t.appendChild(el("b",null, !getGKey() ? "—" : m.n && m.yen<1 ? "1円より少し" : "約"+Math.round(m.yen).toLocaleString("ja-JP")+"円")); c.appendChild(t);
+    var part=m.from && m.from.slice(0,7)===todayKey().slice(0,7) && m.from.slice(8)!=="01";
+    c.appendChild(el("div","sub",(!m.n?"この版から数え始めます。":part?(+m.from.slice(5,7))+"/"+(+m.from.slice(8))+"から数えた分です。":"")+"このiPhoneで使った量に公式の値段を掛けた目安で、正しい額はGoogleのページで見られます。"));
+    c.appendChild(capLink("Googleで正しい額を見る・上限を変える")); return c; }
   function gmHttpErr(r){
     return r.text().then(function(t){
       // 402=前払いの残高が0。404や「モデルが無い・使えない」=選んだAIの種類がこのアカウントでは使えない
       var badModel = r.status===404 || ((r.status===400||r.status===403) && /model/i.test(t) && /not found|not available|not supported|no longer|deprecat|unavailable/i.test(t));
-      var code = r.status===429 ? "rate_limited" : r.status===402 ? "no_credit" : badModel ? "bad_model" : (/API key|API_KEY|permission|PERMISSION_DENIED/i.test(t) || r.status===401 || r.status===403) ? "bad_gkey" : "upstream_error";
+      // 429 には3つある:Google AI Studio で決めた月の上限/前払いの残高なし/短い間に呼びすぎ(混雑)
+      var code = r.status===429 ? (/spend(ing)?[ _-]*(cap|limit)/i.test(t) ? "spend_cap" : /credits? (are|is|have been) depleted|prepay/i.test(t) ? "no_credit" : "rate_limited") : r.status===402 ? "no_credit" : badModel ? "bad_model" : (/API key|API_KEY|permission|PERMISSION_DENIED/i.test(t) || r.status===401 || r.status===403) ? "bad_gkey" : "upstream_error";
       throw {code:code, status:r.status};
     });
   }
@@ -5923,17 +6073,20 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
   function gmFetch(body, signal, model){
     return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+(model||gmModel())+":generateContent", {method:"POST", signal:signal,
       headers:{"x-goog-api-key":getGKey(), "Content-Type":"application/json"}, body:JSON.stringify(gmTune(body,false,model))})
-      .then(function(r){ gm.ok=true; if(r.ok) return r.json(); return gmHttpErr(r); }, gmNetErr);
+      .then(function(r){ gm.ok=true; if(r.ok) return r.json(); return gmHttpErr(r); }, gmNetErr)
+      .then(function(d){ useGen(model||gmModel(), d && d.usageMetadata, d); return d; });
   }
   // 少しずつ受け取る呼び方(ストリーミング)。でき上がった部分が届くたびに onText(ここまでの全文) を呼ぶ
   function gmStream(body, signal, onText){
-    var full="", buf="", blocked=false;
+    var full="", buf="", blocked=false, um=null, mdl=gmModel(), counted=false;
+    function count(){ if(counted || !um) return; counted=true; useGen(mdl, um); } // 使った量は受け取るたびに増えていくので、最後に届いた分だけを数える
     function eat(chunk, last){
       buf+=chunk; var lines=buf.split(/\r?\n/); buf=last?"":lines.pop();
       lines.forEach(function(ln){
         if(ln.indexOf("data:")!==0) return;
         var d; try{ d=JSON.parse(ln.slice(5)); }catch(e){ return; }
         if(d.promptFeedback && d.promptFeedback.blockReason) blocked=true;
+        if(d.usageMetadata) um=d.usageMetadata;
         var t=gmText(d); if(t){ full+=t; onText(full); }
       });
     }
@@ -5947,7 +6100,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
         function pump(){ return rd.read().then(function(x){ if(x.done){ eat(dec.decode()+"\n", true); return full; } eat(dec.decode(x.value,{stream:true}), false); return pump(); }); }
         return pump();
       }, gmNetErr)
-      .then(function(t){ if(blocked && !t) throw {code:"refused"}; return t; }, function(e){ if(e && e.name==="AbortError") throw {code:"cancelled"}; if(e && e.code) throw e; throw {code:"stream_cut"}; }); // 受け取り中に通信が切れた
+      .then(function(t){ count(); if(blocked && !t) throw {code:"refused"}; return t; }, function(e){ count(); if(e && e.name==="AbortError") throw {code:"cancelled"}; if(e && e.code) throw e; throw {code:"stream_cut"}; }); // 受け取り中に通信が切れた
   }
   function gmText(d){ try{ return d.candidates[0].content.parts.map(function(p){ return p.text||""; }).join(""); }catch(e){ return ""; } }
   function gmParseJson(t){
@@ -6026,20 +6179,23 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
   function gmVoiceTurn(audio, signal, hooks, opt){
     var contents = session.turns.slice(-20).map(function(t){ return {role:t.role==="assistant"?"model":"user", parts:[{text:t.content}]}; });
     if(contents.length && contents[0].role!=="user") contents.unshift({role:"user", parts:[{text:"(start)"}]}); tpxAttach(contents);
+    if(audio.parts && !audio.parts.length) opt=Object.assign({}, opt, {heardTxt:audio.known}); // もう全部文字になっている(送り直しのとき)
     if(opt && opt.heardTxt) contents.push({role:"user", parts:[{text:"(The learner's spoken turn, already transcribed: \""+opt.heardTxt+"\". They have finished this turn: reply now, do not write [WAIT]. Copy this transcript exactly into <heard>.)"}]});
+    else if(audio.parts){ var np=audio.parts.length; contents.push({role:"user", parts:[{text:"("+(audio.known ? "The learner's spoken turn. Its beginning is already transcribed: \""+audio.known.replace(/"/g,"'")+"\". The attached audio is the REST of the same turn, spoken right after that. In <heard> write ONLY the words in this audio and do not repeat the earlier words. Understand, correct and answer the WHOLE turn." : "The learner's spoken turn is attached as audio.")+(np>1?" The audio is in "+np+" consecutive parts of one turn: write one <heard> for all of them, in order.":"")+(opt && opt.forced ? " They have finished this turn: reply now, do not write [WAIT]." : "")+")"}].concat(audio.parts.map(function(x){ return {inline_data:{mime_type:x.mime, data:x.b64}}; }))}); }
     else contents.push({role:"user", parts:[{text:"(The learner's spoken turn is attached as audio."+(opt && opt.forced ? " They have finished this turn: reply now, do not write [WAIT]." : "")+")"},{inline_data:{mime_type:audio.mime, data:audio.b64}}]});
     var heardSent=false, lastReply="";
     function step(t){
       var p=gmVoiceParse(t);
-      if(opt && opt.heardTxt) p.heard=opt.heardTxt;
+      if(opt && opt.heardTxt) p.heard=opt.heardTxt; else if(p.heardDone && !heardSent){ gmSegMark(audio.cover, p.heard); }
+      if(audio.known && !(opt && opt.heardTxt) && p.heard!=null) p.heard=gmGlue(audio.known, p.heard);
       if(!heardSent && p.heardDone){ heardSent=true; hooks.heard(p.heard); }
       if(heardSent && p.reply!=null && (p.reply!==lastReply || p.replyDone)){ lastReply=p.reply; hooks.reply(p.replyDone?p.reply.trim():p.reply, p.replyDone); }
     }
     return gmStream({system_instruction:{parts:[{text:gmVoiceRules()+(opt && opt.wait ? "\n"+GM_WAIT_RULE : "")}]}, contents:contents, generationConfig:{temperature:0.7, maxOutputTokens:4096}}, signal, step)
       .then(function(t){
         var p=gmVoiceParse(t);
-        if(!p.tagged){ var j=gmParseJson(t); return gmVoiceResult(j, j.heard, j.reply); } // 形式を守らなかったとき(前のJSON形式)
-        if(opt && opt.heardTxt) p.heard=opt.heardTxt;
+        if(!p.tagged){ var j=gmParseJson(t); return gmVoiceResult(j, audio.known?gmGlue(audio.known, j.heard):j.heard, j.reply); } // 形式を守らなかったとき(前のJSON形式)
+        if(opt && opt.heardTxt) p.heard=opt.heardTxt; else if(audio.known) p.heard=gmGlue(audio.known, p.heard);
         var j2=null; if(p.extra){ try{ j2=gmParseJson(p.extra); }catch(e){} }
         return gmVoiceResult(j2, p.heard, p.reply||"");
       });
@@ -6064,7 +6220,15 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
   // 2026-12-21 先読み:静かになって少し(0.6秒〜)で先に送っておき、返事は「いつもの待ち」が過ぎるまで出さない。
   //  そのあいだに話し始めたら、今と同じく送った分を取り消して続きとつなぐ(割り込みは増えない)。設定でオフにできる
   function gmPreOn(){ return appState.prefs.gmPre!=="off"; }
-  function gmPreMs(em){ if(!gmPreOn() || !gmTailOK() || gmManual() || recd.manualTurn) return em; return Math.min(em, Math.max(600, em-1500)); }
+  function gmPreMs(em){ if(!gmPreOn() || !gmTailOK() || gmManual() || recd.manualTurn) return em; return vbOn() || gm.rawBad ? Math.min(em, Math.max(600, em-1500)) : Math.min(em, Math.max(400, Math.min(1200, em-1500))); }
+  // 話の途中の間(ま)で送った分は、続きを話し始めても聞き取りだけは受け取って、録音のかたまりごとに文字を付けておく(_txt)。
+  //  最後に送るのは「文字になった前の分」+「まだ文字になっていない最後の録音」だけ。AIが聞く録音が短くなり、長く話したあとの返事が早くなる
+  function gmSegMark(cov, h){ if(!cov || !cov.length || !h || cov[cov.length-1]._txt!=null) return; cov.forEach(function(b, i){ b._txt=i?"":h; }); }
+  function gmGlue(a, b){ a=String(a||"").trim(); b=String(b||"").trim(); if(!a) return b; if(!b) return a;
+    var n=function(t){ return t.toLowerCase().replace(/[^a-z0-9\u3040-\u30ff\u3400-\u9fff]+/g," ").trim(); }, na=n(a); if(na.length>24 && n(b).indexOf(na)===0) return b; // 前の分まで書いてきたとき
+    if(/(\.\.\.|…)$/.test(a)) a=a.replace(/\s*(\.\.\.|…)$/,""); else if(/\.$/.test(a) && /^[a-z]/.test(b)) a=a.slice(0,-1);
+    return a+" "+b; }
+  function gmKnown(segs){ var t="", i=0; for(; segs && i<segs.length && segs[i]._txt!=null; i++) t=gmGlue(t, segs[i]._txt); return {txt:t, n:i}; }
   // つなぎの温め:話し始めたときに、Googleへの通信路と許可の確認を先に済ませておく(中身のない呼び出しで、料金はかからない)
   function gmWarm(){ try{ if(!getGKey() || IN_PREVIEW || gm.blocked || Date.now()-(gm.warmAt||0)<240000) return; gm.warmAt=Date.now();
     fetch("https://generativelanguage.googleapis.com/v1beta/models/"+gmModel()+":streamGenerateContent?alt=sse", {method:"POST", headers:{"x-goog-api-key":getGKey(), "Content-Type":"application/json"}, body:"{}"}).then(function(r){ try{ r.body && r.body.cancel && r.body.cancel(); }catch(e){} }, function(){}); }catch(e){} }
@@ -6098,6 +6262,11 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     recd.chunks=[]; gmCleanupRec();
     if(g.pre && !g.dead) gmPreEnd(g);
   }
+  // 短い返事(おまかせで2秒待つ所):AIが文の終わりまで聞き取れたと分かったら、待ちを1.2秒に縮める。文が途中([WAIT]・「...」・つなぎ言葉で終わる)なら縮めない
+  function gmSmartOn(){ return appState.prefs.gmSmart!=="off"; }
+  function gmSmartEnd(g){ if(g.smart || !gmSmartOn() || !(g.endMs>1200) || gmQuietPref()!==0 || longTurn()) return; var h=String(g.heardTxt||"").trim(), w=h.replace(/[.!?。！？"'”)\s]+$/,"");
+    if(!/[.!?。！？]["'”)]*$/.test(h) || /(\.\.\.|…)["'”)]*$/.test(h) || /\b(and|but|so|because|or|the|a|an|to|of|in|with|for|i|my|is|um+|uh+|er+|well|like|if|when|that)$/i.test(w)) return;
+    g.smart=1; g.endMs=1200; var t=g.line && g.line._tm; if(!g.blip && t) g.okAt=Math.min(g.okAt, t.end+1200); }
   // 先読みの待ちが終わった(または「送る」を押した):ここから先は今までと同じ
   function gmPreEnd(g){
     if(!g || !g.pre || g.dead) return; g.pre=false;
@@ -6113,7 +6282,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     if(!g || g.gen!==convGen){ gmTailEnd(); return; }
     g.run = loud ? g.run+1 : 0;
     if(g.run>=3){ gmTailResume(g); return; } // 0.3秒続けて声 → 続きを話している
-    if(g.pre){ if(loud) g.okAt=Math.max(g.okAt, now+g.endMs); if(now>=g.okAt || now-g.since>8000) gmPreEnd(g); return; }
+    if(g.pre){ if(loud) g.blip=1; if(loud) g.okAt=Math.max(g.okAt, now+g.endMs); if(now>=g.okAt || now-g.since>8000) gmPreEnd(g); return; }
     if(g.mode==="wait"){
       var left=GM_WAIT_MORE-(now-g.waitAt);
       if(left<=0) gmTailForce(g); else g.line.txt.textContent=(g.heardTxt?g.heardTxt+" ":"")+"(続きをどうぞ… "+Math.ceil(left/1000)+")";
@@ -6122,7 +6291,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
   // AIの返事が出る前にまた話し始めた:送った分を取り消し、同じ吹き出しで録り続ける(録音は送った直後から続いている)
   function gmTailResume(g){
     g.dead=true; recd.tail=null; clearTimeout(thinkTimer);
-    if(g.ctl){ try{ g.ctl.abort(); }catch(e){} if(aiCtl===g.ctl) aiCtl=null; }
+    if(g.ctl){ var hc=g.ctl; if(aiCtl===hc) aiCtl=null; if(g.heardTxt || gm.rawBad) try{ hc.abort(); }catch(e){} else setTimeout(function(){ try{ hc.abort(); }catch(e){} }, 6000); } // 聞き取りだけは受け取ってから止める
     var line=g.line, rb=line.body.querySelector(".voice-retry"); if(rb) rb.remove();
     g.pre=false; recd.preOk=0; recd.segs=g.segs; recd.waits=g.waits||0; recd.heard=true; recd.quietAt=0; recd.voiced=Math.max(recd.voiced, 2000); recd.cancelled=false; recd.autoStop=false; recd.manualTurn=false; recd.mode="rec";
     interim=line; listenVia="gm"; line.txt.classList.add("interim"); line.txt.textContent="(録音中… 続けてどうぞ)";
@@ -6146,13 +6315,15 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
   function gmShowEarly(line, h){ if(!line || !h) return; line.txt.textContent=h; line.txt.classList.remove("interim"); var t=line._tm; if(t && !t.shown) t.shown=Date.now(); }
   // かかった時間(話し終わり→文字が出るまで/→返事の出だしまで)。設定「かかった時間」で消せる
   function gmTimeOn(){ return appState.prefs.gmTime!=="off"; }
+  function gmVoiceAt(){ try{ var l=gm.vLine, t=l && l._tm; if(!t || phase!=="speak" || aiv.role==="buddy") return; gm.vLine=null; t.voice=Date.now(); if(t.row){ t.row[7]=t.voice-t.end; gmTimeShow(l); } }catch(e){} }
   function gmTimeShow(line){ try{
     var t=line && line._tm; if(!t || !gmTimeOn() || !t.shown) return;
     var s=function(ms){ return (Math.max(0, ms)/1000).toFixed(1); }, b=line.body, old=b.querySelector(".gm-time"); if(old) old.remove();
-    var parts=["文字まで "+s(t.shown-t.end)+"秒", "返事 "+s((t.rep||Date.now())-t.end)+"秒"], why=["待ち"+s(t.quiet), "AI "+s((t.heard||t.shown)-t.send)];
+    var parts=["文字まで "+s(t.shown-t.end)+"秒", "返事 "+s((t.rep||Date.now())-t.end)+"秒"].concat(t.voice?["声 "+s(t.voice-t.end)+"秒"]:[]), why=["待ち"+s(t.quiet), "AI "+s((t.heard||t.shown)-t.send)];
     if(t.pre) why.push("先読み"); if(t.waits) why.push("続き待ち"+t.waits); if(t.joins) why.push("つなぎ直し"+t.joins);
     b.appendChild(el("div","gm-time","⏱ "+parts.join("・")+"("+why.join("・")+")"));
-    var L=appState.gmTimes||(appState.gmTimes=[]); L.push([Date.now(), t.shown-t.end, (t.rep||0)-t.end, t.quiet, (t.heard||t.shown)-t.send, t.waits||0, t.joins||0]); if(L.length>60) appState.gmTimes=L.slice(-60);
+    if(t.row) return;
+    var L=appState.gmTimes||(appState.gmTimes=[]); t.row=[Date.now(), t.shown-t.end, (t.rep||0)-t.end, t.quiet, (t.heard||t.shown)-t.send, t.waits||0, t.joins||0, t.voice?t.voice-t.end:0]; L.push(t.row); if(L.length>60) appState.gmTimes=L.slice(-60);
   }catch(e){} }
   function gmIsWait(s){ return /^\s*\[WAIT\]\s*$/i.test(String(s||"")); }
   function gmGate(g, hk){
@@ -6162,7 +6333,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     g.gateRelease=release;
     return {
       heard:function(h){ if(g.dead) return; if(open){ hk.heard(h); return; } held.hd=true; held.h=h; if(!h){ g.pre=false; release(); return; } g.heardTxt=h; if(!g.pre) gmShowEarly(g.line, h); },
-      reply:function(v, d){ if(g.dead) return; if(open){ hk.reply(v, d); return; } held.r={v:v, d:d}; var s=String(v||"").trim().toUpperCase(); if(!s) return; if(gmIsWait(s) || (!d && "[WAIT]".indexOf(s)===0)) return; want(); },
+      reply:function(v, d){ if(g.dead) return; if(open){ hk.reply(v, d); return; } held.r={v:v, d:d}; var s=String(v||"").trim().toUpperCase(); if(!s) return; if(gmIsWait(s) || (!d && "[WAIT]".indexOf(s)===0)) return; if(g.pre){ gmSmartEnd(g); if(!g.ahead && (d || /[.!?。！？]["'”)]*\s/.test(v))){ g.ahead=1; aivAhead(String(v), d); } } want(); },
       isOpen:function(){ return open; }, release:release,
       ready:function(){ if(open) return Promise.resolve(); return new Promise(function(res){ onRel=res; want(); }); }
     };
@@ -6216,7 +6387,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
           if(loud){ recd.heard=true; recd.quietAt=0; recd.voiced+=100; }
           else if(still && recd.heard){ if(!recd.quietAt) recd.quietAt=now; else if(!threeOn()){ var em=gmEndMs(), pm=gmPreMs(em); if(now-recd.quietAt>pm){ recd.preOk=pm<em ? recd.quietAt+em : 0; recd.preEnd=em; recd.autoStop=true; gmStopRecording(); return; } } }
           if(!threeOn() && now-recd.startAt>(gmManual()||recd.manualTurn?180000:longTurn()?150000:60000)){ gmStopRecording(); return; } // 1回は60秒まで(Part 2 は2分半、押して送るは3分まで)
-          if(interim && listenVia==="gm") interim.txt.textContent = !recd.heard ? "(録音中…)" : (gmManual()||recd.manualTurn) ? "(録音中… 話し終えたら下の「送る」を押してください)" : (recd.quietAt && now-recd.quietAt>600) ? "(録音中… 続けて話せば待ちます)" : "(録音中… 話し終えると自動で送ります)";
+          if(interim && listenVia==="gm") interim.txt.textContent = (recd.segs ? gmKnown(recd.segs).txt+" " : "").replace(/^ $/,"") + (!recd.heard ? "(録音中…)" : (gmManual()||recd.manualTurn) ? "(録音中… 話し終えたら下の「送る」を押してください)" : (recd.quietAt && now-recd.quietAt>600) ? "(録音中… 続けて話せば待ちます)" : "(録音中… 話し終えると自動で送ります)");
         }, 100);
       }catch(e){}
     }, function(e){
@@ -6257,9 +6428,14 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
   // Geminiが読めなかったときだけ、前と同じWAV(16kHz)に作り直して送り直す
   function gmRawMime(t){ t=String(t||"").toLowerCase(); if(/mp4|m4a|aac/.test(t)) return "audio/m4a"; if(/webm/.test(t)) return "audio/webm"; if(/ogg/.test(t)) return "audio/ogg"; if(/wav/.test(t)) return "audio/wav"; return ""; }
   function gmAudio(src){
+    if(src.segs && src.segs.length>1){ // 間(ま)で分かれた録音:つないで作り直さず、小さい形のまま、まだ文字になっていない分だけ渡す
+      if(!gm.rawBad && !src.useWav){ var k=gmKnown(src.segs), cov=src.segs.slice(k.n);
+        return Promise.all(cov.map(function(b){ return b._b64 ? b._b64 : (b._b64=blobToB64(b)); })).then(function(l){ return {parts:l.map(function(x, i){ return {mime:gmRawMime(cov[i].type), b64:x}; }), known:k.txt, cover:cov, raw:true}; }); }
+      return src.join().then(function(b){ return blobToB64(b); }).then(function(b64){ return {mime:"audio/wav", b64:b64, raw:false}; });
+    }
     var mime=gmRawMime(src.raw.type);
     if(mime && !gm.rawBad && !src.useWav){
-      if(!src.rawP) src.rawP=blobToB64(src.raw).then(function(b64){ return {mime:mime, b64:b64, raw:true}; });
+      if(!src.rawP) src.rawP=blobToB64(src.raw).then(function(b64){ return {mime:mime, b64:b64, raw:true, cover:src.segs}; });
       return src.rawP;
     }
     if(!src.wavP) src.wavP=toWav16k(src.raw).then(function(w){ return blobToB64(w.wav); }).then(function(b64){ return {mime:"audio/wav", b64:b64, raw:false}; });
@@ -6282,10 +6458,14 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     }
     try{ var tn=Date.now(), tq=recd.quietAt ? tn-recd.quietAt : 0, t0=line._tm; line._tm={end:recd.quietAt||tn, quiet:tq, joins:(t0?(t0.joins||0)+1:0), waits:0}; var oldT=line.body.querySelector(".gm-time"); if(oldT) oldT.remove(); }catch(e){}
     recd.preOk=0; line.txt.textContent=tail && tail.pre ? "(録音中… 続けて話せば待ちます)" : "(聞き取っています…)"; line.txt.classList.add("interim"); setPhase("think");
+    if(segs.length>1 && !vbOn() && !gm.rawBad && segs.every(function(b){ return gmRawMime(b.type); })){
+      var hold={u:null}, sj={raw:segs[0], segs:segs, join:function(){ return sj.joinP || (sj.joinP=gmJoinSegs(segs).then(function(b){ try{ hold.u=URL.createObjectURL(b); }catch(e){} return b; })); }};
+      gmSendVoice(line, sj, hold); return;
+    }
     (segs.length>1 ? gmJoinSegs(segs).catch(function(){ return new Blob(segs, {type:segs[0].type}); }) : Promise.resolve(segs[0])).then(function(b){
       if(tail && tail.dead) return;
       var playUrl=null; try{ playUrl=URL.createObjectURL(b); }catch(e){}
-      gmSendVoice(line, {raw:b}, playUrl);
+      gmSendVoice(line, {raw:b, segs:segs.length===1?segs:null}, playUrl);
     });
   }
   function gmSendVoice(line, src, playUrl, opt){
@@ -6316,7 +6496,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
       if(gen!==convGen){ ctl.abort(); if(line.txt.classList.contains("interim")) line.wrap.remove(); return; }
       if(!h){ ctl.abort(); line.wrap.remove(); setPhase("idle"); toast("聞き取れませんでした。もう一度どうぞ"); return; }
       line.txt.textContent=h; line.txt.setAttribute("lang", langOf(h)); line.txt.classList.remove("interim"); if(!TM.shown) TM.shown=Date.now();
-      addMeTools(line, h, playUrl);
+      addMeTools(line, h, playUrl); if(src.join) setTimeout(function(){ src.join().catch(function(){}); }, 1200); // 聞き直し用につなぐのは返事のあと
       lastUserLang=langOf(h); checkMissions(h); logLine("me", h);
       var tUser={role:"user", content:h}; session.turns.push(tUser); try{ vbTake(tUser, src, audioP); }catch(e){} newsTick(); tpxOnTurn(); try{ azcOnTurn(h); }catch(e){} dmkOnTurn(h);
       runReply(h, function(text, onPartial, signal){
@@ -6327,8 +6507,8 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     }
     function onReply(v, done){ if(!v) return; lastReply={v:v, done:done}; if(replyCb && gen===convGen) replyCb(v, done); }
     var hk={heard:onHeard, reply:onReply}, gk=gate ? gmGate(gate, hk) : null, TM=line._tm||(line._tm={end:Date.now(), quiet:0, joins:0, waits:0});
-    if(!TM.send) TM.send=Date.now(); if(forced) TM.waits=(TM.waits||0)+1; TM.lite=!!(opt && opt.heardTxt);
-    var hT={heard:function(h){ if(!TM.heard) TM.heard=Date.now(); (gk||hk).heard(h); }, reply:function(v, d){ if(v && !TM.rep && !gmIsWait(String(v).trim()) && "[WAIT]".indexOf(String(v).trim().toUpperCase())!==0) TM.rep=Date.now(); (gk||hk).reply(v, d); }};
+    gm.vLine=line; if(!TM.send) TM.send=Date.now(); if(forced) TM.waits=(TM.waits||0)+1; TM.lite=!!(opt && opt.heardTxt);
+    var hT={heard:function(h){ if(gate && gate.dead){ ctl.abort(); return; } if(!TM.heard) TM.heard=Date.now(); (gk||hk).heard(h); }, reply:function(v, d){ if(v && !TM.rep && !gmIsWait(String(v).trim()) && "[WAIT]".indexOf(String(v).trim().toUpperCase())!==0) TM.rep=Date.now(); (gk||hk).reply(v, d); }};
     audioP.then(function(au){
       if(ctl.signal.aborted) throw {code:"cancelled"};
       return gmVoiceTurn(au, ctl.signal, hT, {wait:!!gate && !forced && (gate.waits||0)<2, forced:forced, heardTxt:forced && opt && opt.heardTxt || ""}).then(function(r){
@@ -6360,7 +6540,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
         // 声は残しておき、言い直さずに同じ録音をもう一度送れるようにする
         line.txt.textContent="(送れませんでした)"; line.txt.classList.remove("interim");
         var rb=el("button","pill voice-retry","同じ録音をもう一度送る"); rb.addEventListener("click", function(){ if(phase!=="idle") return; gmSendVoice(line, src, playUrl); });
-        line.body.appendChild(rb); scrollDown();
+        line.body.appendChild(rb); scrollDown(); if(e && e.code==="spend_cap"){ capNote(e); return; }
         toast(timedOut ? "返事が来ませんでした。もう一度送れます" : (e && e.code==="invalid_json") ? "AIの答えをうまく読めませんでした。もう一度送れます" : (e && e.code==="stream_cut") ? "通信が途中で切れました。同じ録音をもう一度送れます" : aiError(e));
       });
   }
@@ -6496,10 +6676,10 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
   }
   // 会話を終える:まとめを見て、表現帳に入れる表現を選ぶ
   function endConversation(){
-    var userTurns=session.turns.filter(function(t){ return t.role==="user"; }).length;
+    var userTurns=session.turns.filter(function(t){ return t.role==="user"; }).length; session.cvEnd=true;
     openSheet(function(s, tok){ stMark("talk", tok); 
       s.appendChild(el("h3",null,"会話のまとめ"));
-      s.appendChild(el("div","sub",modeLabel()+" ・ "+userTurns+"回話しました ・ +"+session.xp+"XP"));
+      s.appendChild(el("div","sub",modeLabel()+" ・ "+userTurns+"回話しました ・ "+(cv.ms>=1000?cvText(cv.ms)+" ・ ":"")+"+"+session.xp+"XP"));
       if(mockOn()){ s.appendChild(el("p","h2",session.place?"会話テストの結果":"模擬テストの結果")); var mbx=el("div","stack"); s.appendChild(mbx); scoreMock(mbx, tok, userTurns); } else { try{ tjEndCard(s, tok); }catch(e){} }
       var lt=session.later; if(lt && (lt.b.length || lt.c.length)){
         s.appendChild(el("p","h2","会話中のヒント(自分で言い直してから、ぼかしを押す)")); var lc=el("div","card");
@@ -6560,9 +6740,9 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     $("dueN").textContent=due.length; $("tabBadge").textContent=due.length; $("tabBadge").hidden=!due.length;
     var q=$("revSearch").value.trim().toLowerCase(), list=$("revList"); list.textContent="";
     var dt=$("dueTop"); if(dt) dt.hidden = revFilter!=="due";
-    if(revFilter!=="gram" && (sayScene || hasJa(q))){ if(dt) dt.hidden=true; if(sayScene && !q) renderSayScene(list); else renderSay(list, $("revSearch").value.trim()); return; }
+    if(revFilter!=="gram" && revFilter!=="log" && (sayScene || hasJa(q))){ if(dt) dt.hidden=true; if(sayScene && !q) renderSayScene(list); else renderSay(list, $("revSearch").value.trim()); return; }
     if(q && revFilter==="due"){ revFilter="all"; document.querySelectorAll("#revSeg button").forEach(function(x){ x.setAttribute("aria-pressed", String(x.dataset.f==="all")); }); if(dt) dt.hidden=true; }
-    if(revFilter==="log"){ renderLogs(list); return; }
+    if(revFilter==="log"){ renderLogs(list, $("revSearch").value.trim()); return; }
     if(revFilter==="words"){ renderWords(list); return; }
     if(revFilter==="gram"){ renderGram(list); return; }
     normSt();
@@ -6606,22 +6786,41 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     });
   }
   document.querySelectorAll("#revSeg button").forEach(function(b){ b.addEventListener("click", function(){ if(revFilter!==b.dataset.f) $("revSearch").value=""; revFilter=b.dataset.f;
-    document.querySelectorAll("#revSeg button").forEach(function(x){ x.setAttribute("aria-pressed", String(x===b)); }); sayScene=null; $("revSearch").placeholder = revFilter==="gram" ? "文法をさがす(例:仮定法、might、比較)" : "言いたいこと(日本語)・表現をさがす"; renderReview(); }); });
+    document.querySelectorAll("#revSeg button").forEach(function(x){ x.setAttribute("aria-pressed", String(x===b)); }); sayScene=null; $("revSearch").placeholder = revFilter==="gram" ? "文法をさがす(例:仮定法、might、比較)" : revFilter==="log" ? "会話の言葉・日付でさがす(例:12/20)" : "言いたいこと(日本語)・表現をさがす"; renderReview(); }); });
   $("revSearch").addEventListener("input", function(){ sayScene=null; showSayChips(); renderReview(); });
-  function renderLogs(list){
-    if(!appState.logs.length){ list.appendChild(el("div","empty","まだ会話の記録がありません")); return; }
-    appState.logs.forEach(function(d, i){
-      var det=el("details","card day"); if(i===0) det.open=true;
+  // 会話の記録。30件ずつ出し、言葉か日付でさがせる(古い会話の置き場所の分も)
+  var logShow=30, logQ="";
+  function logNorm(t){ t=String(t||""); try{ t=t.normalize("NFKC"); }catch(e){} return t.toLowerCase().replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"'); }
+  function logDates(d){ var k=tjLogDay(d); if(!k) return [String(d.date||"")]; var y=k.slice(0,4), m=+k.slice(5,7), n=+k.slice(8,10), z=function(x){ return ("0"+x).slice(-2); }; return [m+"/"+n, z(m)+"/"+z(n), m+"月"+n+"日", y+"/"+m+"/"+n, y+"/"+z(m)+"/"+z(n), k, y+"年"+m+"月"+n+"日"]; }
+  function logDateHit(d, w){ if(!/^\d{1,4}([\/\-年月]\d{0,2}([\/\-月日]\d{0,2}日?)?)$/.test(w)) return false;
+    var L=logDates(d); return L.some(function(x){ return x===w; }) || (/[月年]$/.test(w) && L.some(function(x){ return x.indexOf(w)===0; })) || (/^\d{4}[\/\-]\d{1,2}$/.test(w) && L.some(function(x){ return x.indexOf(w+w.charAt(4))===0; })); }
+  // さがす言葉がすべて入っている会話だけ。lines=言葉が入っている発言
+  function logHit(d, ws){ var tx=d.lines.map(function(l){ return logNorm(l.text); }), md=logNorm(d.mode), on={};
+    for(var i=0;i<ws.length;i++){ var w=ws[i], ok=false; if(logDateHit(d,w)) continue; tx.forEach(function(t, j){ if(t.indexOf(w)>=0){ ok=true; on[j]=1; } }); if(!ok && md.indexOf(w)<0) return null; }
+    return {lines:Object.keys(on).map(Number)}; }
+  function logMark(node, text, ws){ var low=logNorm(text); if(!ws.length || low.length!==text.length){ node.textContent=text; return; } // 長さが変わる字がまじるときは印を付けない
+    var i=0; while(i<text.length){ var p=-1, n=0; ws.forEach(function(w){ var q=low.indexOf(w, i); if(q>=0 && (p<0 || q<p || (q===p && w.length>n))){ p=q; n=w.length; } }); if(p<0) break; if(p>i) node.appendChild(document.createTextNode(text.slice(i,p))); node.appendChild(el("mark","lgm",text.slice(p,p+n))); i=p+n; }
+    if(i<text.length) node.appendChild(document.createTextNode(text.slice(i))); }
+  function logRow(l, ws){ var r=el("div","hl "+l.who); r.appendChild(el("div","bar")); var b=el("div","body");
+    var t=el("div"); logMark(t, String(l.text||""), ws); t.setAttribute("lang",langOf(l.text)); b.appendChild(t);
+    if(l.who!=="me"){ var sp=el("button","pill"); sp.innerHTML=ICON_SPEAK+"聞く"; sp.addEventListener("click", function(){ speak(l.text); }); b.appendChild(sp); }
+    r.appendChild(b); return r; }
+  function renderLogs(list, q){
+    var all=appState.logs.concat(arcPast("log")), ws=logNorm(q).split(/\s+/).filter(Boolean); if(logQ!==ws.join(" ")){ logQ=ws.join(" "); logShow=30; }
+    if(!all.length){ list.appendChild(el("div","empty","まだ会話の記録がありません")); return; }
+    var L=[]; all.forEach(function(d){ var h=ws.length?logHit(d, ws):{lines:[]}; if(h) L.push({d:d, h:h}); });
+    if(ws.length) list.appendChild(el("div","sub lgn", L.length ? L.length+"件の会話が見つかりました" : "「"+q+"」が入った会話はありません"));
+    L.slice(0,logShow).forEach(function(x, i){
+      var d=x.d, det=el("details","card day"), body=el("div","lgb");
       var sm=el("summary"); sm.appendChild(document.createTextNode(d.date+" ・ "+d.mode)); var sc=tjForLog(d); sm.appendChild(el("span",null,(sc?"点 "+avg1(sc.v)+" ・ ":"")+d.lines.length+"発話")); det.appendChild(sm);
-      d.lines.forEach(function(l){
-        var r=el("div","hl "+l.who); r.appendChild(el("div","bar")); var b=el("div","body");
-        var t=el("div",null,l.text); t.setAttribute("lang",langOf(l.text)); b.appendChild(t);
-        if(l.who==="me"){ var rec=document.createElement("span"); rec.hidden=true; b.appendChild(rec); }
-        else { var sp=el("button","pill"); sp.innerHTML=ICON_SPEAK+"聞く"; sp.addEventListener("click", function(){ speak(l.text); }); b.appendChild(sp); }
-        r.appendChild(b); det.appendChild(r);
-      });
-      list.appendChild(det);
+      function full(){ body.textContent=""; d.lines.forEach(function(l){ body.appendChild(logRow(l, ws)); }); }
+      function fill(){ if(body.firstChild) return; if(!x.h.lines.length || x.h.lines.length>=d.lines.length){ full(); return; }
+        x.h.lines.slice(0,3).forEach(function(j){ body.appendChild(logRow(d.lines[j], ws)); });
+        var ab=el("button","btn ghost lgall", "この会話を全部見る"+(x.h.lines.length>3?"(ほかに"+(x.h.lines.length-3)+"か所)":"")); ab.addEventListener("click", full); body.appendChild(ab); }
+      det.addEventListener("toggle", function(){ if(det.open) fill(); }); if(ws.length ? i<5 && x.h.lines.length : i===0){ fill(); det.open=true; }
+      det.appendChild(body); list.appendChild(det);
     });
+    if(L.length>logShow){ var mr=el("button","btn ghost","前の会話も見る(あと"+(L.length-logShow)+"件)"); mr.addEventListener("click", function(){ logShow+=30; renderReview(); }); list.appendChild(mr); }
   }
   function practiceWith(phrases){ confirmNew("復習ロールプレイ", function(){ practiceWithNow(phrases); }); }
   function practiceWithNow(phrases){
@@ -7219,7 +7418,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
   function gptLink(){ var v=""; try{ v=localStorage.getItem(GPT_LINK_KEY)||""; }catch(e){} return gptLinkOk(v)?v:""; }
   function gptHref(){ return gptLink()||"https://chatgpt.com/"; }
   // 設定の「ChatGPTの続きの会話」まで送る
-  function gptLinkGo(){ $("setBtn").click(); setTimeout(function(){ var h=Array.prototype.filter.call(document.querySelectorAll("#sheet p.h2"), function(x){ return x.textContent.indexOf("ChatGPTの続きの会話")===0; })[0]; if(h) h.scrollIntoView({block:"start"}); }, 0); }
+  function gptLinkGo(){ setOpen("talk", "ChatGPTの続きの会話"); }
   function gptOpenBtn(label){ var a=el("a","btn ghost",label||(gptLink()?"ChatGPTの続きへ":"ChatGPTを開く")); a.href=gptHref(); a.target="_blank"; a.rel="noopener"; a.style.textAlign="center"; return a; }
   // ================= 会話を広げる3つ:写真で話す・自由に頼む・お手本の会話(12-17) =================
   // 写真で話す:絵を見て、写っている物を60秒で英語で言う(打つ)→ 同じ絵を声で説明し、AIと話を広げる。
@@ -8239,17 +8438,20 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     });
     renderImports();
   }
+  var impShow=20;
   function renderImports(){
     var h=$("impList"); h.textContent="";
-    if(!appState.imports.length){ h.appendChild(el("div","empty","まだ取り込んだ会話はありません")); return; }
-    appState.imports.slice(0,20).forEach(function(im, i){
+    var L=appState.imports.concat(arcPast("imp"));
+    if(!L.length){ h.appendChild(el("div","empty","まだ取り込んだ会話はありません")); return; }
+    L.slice(0,impShow).forEach(function(im, i){
       var det=el("details","card day"); if(i===0) det.open=false;
       var sm=el("summary"); sm.appendChild(document.createTextNode(im.date+" ・ "+(im.title||"ChatGPTの会話")));
       var cnt=(im.hits||[]).length ? (im.hits.length+"個使えた") : ((im.used||[]).length+"個使えた");
       sm.appendChild(el("span",null,(im.ev && im.ev.band && !im.ev.thin ? "目安 "+im.ev.band+" ・ " : "")+cnt)); det.appendChild(sm);
-      var body=el("div","stack"); body.style.marginTop="10px"; renderImportResult(body, im, true); det.appendChild(body);
+      var body=el("div","stack"); body.style.marginTop="10px"; det.addEventListener("toggle", function(){ if(det.open && !body.firstChild) renderImportResult(body, im, true); }); det.appendChild(body);
       h.appendChild(det);
     });
+    if(L.length>impShow){ var mr=el("button","btn ghost","前の取り込みも見る(あと"+(L.length-impShow)+"件)"); mr.addEventListener("click", function(){ impShow+=20; renderImports(); }); h.appendChild(mr); }
   }
   // ---- 会話の総合評価(発音は文字から分からないので除く。レベルには入れず、会話ごとに見せる) ----
   var CEFR_OK=/^(A1|A2|B1|B2|C1|C2)\+?$/;
@@ -8457,21 +8659,21 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
       }
       go.addEventListener("click", ask);
       mic.addEventListener("click", function(){ lsyMic(mic, ta, ask, tok); });
-      function drawChk(){ chk.textContent=""; var D=lsyDue(); if(!D.length) return; var c=el("div","card lsychk"), h=el("div","lsych"); h.appendChild(el("b",null,"前に言えなかったこと、言える?")); h.appendChild(el("span","sub",D.length+"つ")); c.appendChild(h);
+      function drawChk(){ chk.textContent=""; try{ sldStat(chk); }catch(e){} var D=lsyDue(); if(!D.length) return; var c=el("div","card lsychk"), h=el("div","lsych"); h.appendChild(el("b",null,"前に言えなかったこと、言える?")); h.appendChild(el("span","sub",D.length+"つ")); c.appendChild(h);
         var b=el("button","btn","確かめる"); b.addEventListener("click", function(){ lsyCheck(c, D, function(){ drawChk(); drawPast(); }, tok); }); c.appendChild(b); chk.appendChild(c); }
-      function drawPast(){ past.textContent=""; var L=lsyLog().slice(0,40); if(!L.length) return;
-        var d=el("details","card lsypast"); d.appendChild(el("summary",null,"これまで("+lsyLog().length+")")); if(opt.openPast) d.open=true;
+      function drawPast(){ past.textContent=""; var L0=lsyLog(); if(!L0.length) return; var LF=sldList(L0), L=LF.slice(0,sldN);
+        var d=el("details","card lsypast"); d.appendChild(el("summary",null,"これまで("+lsyLog().length+")")); if(opt.openPast || sldOpenPast()) d.open=true; sldChips(d, drawPast); if(!L.length) d.appendChild(el("div","sldnote","ここにはまだありません"));
         L.forEach(function(o){ var w=el("div","saypast"), top=el("div","lsyrow"); top.appendChild(el("div","sayja",o.ja+({gpt:"(ChatGPTの会話から)",buddy:"(モチとの相談から)"}[o.src]||""))); w.appendChild(top);
           var p=lsyPhrase(o), en=o.opts&&o.opts[0]&&o.opts[0].en;
           if(en){ var e=el("b","lsyen",p?p.phrase:en); e.setAttribute("lang","en"); w.appendChild(e); }
           var st=el("div","lsyst");
           if(p && p.cnt && p.cnt.ok) st.appendChild(el("span","lsytag ok","言えた ✓ "+lsyMd(p.cnt.ok)));
           else if(p && p.cnt) st.appendChild(el("span","lsytag","練習中 ・ 次は "+(p.cnt.due<=todayKey()?"今日":lsyMd(p.cnt.due))));
-          else if(en){ var tb=el("button","lnk","練習に入れる"); tb.addEventListener("click", function(){ var r=lsyTake(o, en); if(r) toast(lsyDoneMsg(r)); drawPast(); }); st.appendChild(tb); }
+          else if(en){ var tb=el("button","lnk","練習に入れる"); tb.addEventListener("click", function(){ var r=lsyTake(o, en); if(r) toast(lsyDoneMsg(r)+sldNagTxt()); sldKeep=true; drawPast(); }); st.appendChild(tb); }
           if(!o.t && aiLive()){ var ab=el("button","lnk",en?"くわしく教えて":"言い方を教えて"); ab.addEventListener("click", function(){ cmpSet(ta, o.ja); ask(); }); st.appendChild(ab); }
           else if(o.t){ var vb=el("button","lnk","説明を見る"); vb.addEventListener("click", function(){ out.textContent=""; lsyCard(out, o, o.ja); try{ out.scrollIntoView({block:"start", behavior:"smooth"}); }catch(e){} }); st.appendChild(vb); }
           if(st.childNodes.length) w.appendChild(st); d.appendChild(w); });
-        past.appendChild(d); }
+        sldMoreBtn(d, LF.length, drawPast); past.appendChild(d); }
       drawChk(); drawPast();
       if(opt.id){ var o0=lsyById(opt.id); if(o0 && o0.t) lsyCard(out, o0, o0.ja); }
       s.appendChild(dock);
@@ -8513,8 +8715,8 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     var act=el("div","lsyact"), tk=el("button","btn hot");
     function lsyTakeTxt(){ var p=lsyPhrase(o); return p && p.cnt && !p.cnt.ok && p.phrase===sel ? "練習に入っています ✓" : sel!==T.best.en ? "この言い方を練習に入れる" : "練習に入れる"; }
     tk.textContent=lsyTakeTxt();
-    tk.addEventListener("click", function(){ var p0=lsyPhrase(o); if(p0 && p0.cnt && !p0.cnt.ok && p0.phrase===sel){ toast("もう練習に入っています"); return; } var r=lsyTake(o, sel); if(!r) return; tk.textContent="練習に入っています ✓"; done.hidden=false; done.textContent=lsyDoneTxt(r); toast("練習に入れました"); });
-    act.appendChild(tk); c.appendChild(act);
+    tk.addEventListener("click", function(){ var p0=lsyPhrase(o); if(p0 && p0.cnt && !p0.cnt.ok && p0.phrase===sel){ toast("もう練習に入っています"); return; } var r=lsyTake(o, sel); if(!r) return; tk.textContent="練習に入っています ✓"; done.hidden=false; done.textContent=lsyDoneTxt(r); toast("練習に入れました"); try{ Array.prototype.forEach.call(act.querySelectorAll(".sldmo"), function(x){ x.remove(); }); sldAfter(done, r); }catch(e){} });
+    act.appendChild(tk); try{ sldPre(act, o); }catch(e){} c.appendChild(act);
     var done=el("div","lsydone"); done.hidden=true; c.appendChild(done);
     var p1=lsyPhrase(o); if(p1 && p1.cnt){ done.hidden=false; done.textContent=lsyDoneTxt({p:p1, wait:stOf(p1)==="wait"}); }
     box.appendChild(c); }
@@ -8538,7 +8740,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     if(ih){ if(ih.nextSibling!==b) ih.parentNode.insertBefore(b, ih.nextSibling); } else if(b.parentNode!==w) w.appendChild(b); lsyEntryDraw(); } // 高さの小さい画面では最初の画面(ランク確認まで)を押し下げないよう、下の段へ
   function lsyEntryDraw(){ var b=$("lsyQ"); if(!b) return; b.textContent=""; var D=lsyDue();
     var o=el("span","o"); o.innerHTML=lsyIc(); b.appendChild(o); var t=el("span","t"); t.appendChild(el("b",null,"言えなかった・言いたいこと"));
-    t.appendChild(el("span",null, D.length ? "前に言えなかった「"+lsyCut(D[0].cnt.ja,14)+"」"+(D.length>1?"ほか"+(D.length-1)+"つ":"")+"、言える?" : "日本語で一言 → 言い方を教えて練習に")); b.appendChild(t);
+    t.appendChild(el("span",null, D.length ? "前に言えなかった「"+lsyCut(D[0].cnt.ja,14)+"」"+(D.length>1?"ほか"+(D.length-1)+"つ":"")+"、言える?" : (sldIdle()||"日本語で一言 → 言い方を教えて練習に"))); b.appendChild(t);
     if(D.length) b.appendChild(el("span","n",String(D.length))); b.appendChild(el("span","go","›")); b.classList.toggle("due", !!D.length);
     b.setAttribute("aria-label", D.length ? "前に言えなかったことを確かめる("+D.length+"つ)" : "言えなかったことの言い方を教えてもらう"); }
   // 会話タブ:練習の選び方の下に横いっぱい
@@ -8549,6 +8751,55 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     var p=lsyPhrase(o); if(p && p.cnt){ w.appendChild(el("div","pmbasis","練習に入っています(「言える?」は "+(p.cnt.ok?"卒業":lsyMd(p.cnt.due))+")")); return; }
     var b=el("button","pmtodo","＋ 練習に入れる:"+lsyCut(en,40)); b.addEventListener("click", function(){ var r=lsyTake(o, en); if(!r) return; b.classList.add("done"); b.textContent="✓ 練習に入れました(明日の10問で「言える?」)"; });
     w.appendChild(b); }
+  // ================= 言えなかったことが増えても回る仕組み(12-21):たまり数の見える化・入れすぎの一言・「あとで」を消さない・待機の入れ替え =================
+  // 1日に練習へ入れるおすすめは3つまで。止めはせず、4つめからモチが一言かける
+  var sldF="all", sldN=40, sldKeep=false;
+  function sldMax(){ return 3; }
+  function sldTodayN(){ var t=todayKey(); return lsyLog().filter(function(o){ return o && o.tk===t; }).length; }
+  // 今日タブの入口:「言える?」がない日は、練習中の数と明日の数
+  function sldIdle(){ var A=lsyActive(); if(!A.length) return ""; var tm=keyAdd(todayKey(),1), n=A.filter(function(p){ return p.cnt.due<=tm; }).length;
+    return "練習中 "+A.length+"個"+(n?" ・ 明日「言える?」"+n+"個":"")+" ・ 新しく言いたいことも"; }
+  // 画面の上:練習中・今日・たまり・今日入れた数と、この先7日に出る数
+  function sldStat(box){ var A=lsyActive(); if(!A.length) return; var t=todayKey(), now=0, old=0, bars=[0,0,0,0,0,0,0];
+    A.forEach(function(p){ var d=p.cnt.due; if(d<=t && p.cnt.last!==t){ now++; if(d<t) old++; bars[0]++; return; } for(var i=1;i<7;i++){ if(d===keyAdd(t,i)){ bars[i]++; return; } } });
+    var c=el("div","sldst"), row=el("div","sldnum");
+    function cell(v, l, hot){ var x=el("span","sldc"+(hot?" hot":"")); x.appendChild(el("b",null,String(v))); x.appendChild(el("small",null,l)); row.appendChild(x); }
+    cell(A.length,"練習中"); cell(now,"今日の言える?"); cell(old,"たまり",old>0); cell(sldTodayN()+"/"+sldMax(),"今日入れた",sldTodayN()>sldMax()); c.appendChild(row);
+    var mx=Math.max.apply(null, bars)||1, g=el("div","sldbar"); g.setAttribute("aria-label","この先7日の「言える?」の数:"+bars.join("・"));
+    bars.forEach(function(v, i){ var col=el("span","sldcol"+(i===0?" now":"")), bb=el("i"); bb.style.height=Math.max(v?4:1, Math.round(22*v/mx))+"px"; col.appendChild(el("em",null,v?String(v):"")); col.appendChild(bb); col.appendChild(el("small",null,i===0?"今日":i===1?"明日":lsyMd(keyAdd(t,i)))); g.appendChild(col); });
+    c.appendChild(g); if(old>=10) c.appendChild(el("div","sldnote","たまった分は10個ずつでOK。残りは明日も出ます")); box.appendChild(c); }
+  // 練習に入れる前:もう3つ入れた日は「あとで」でもいいよ、と一言
+  function sldPre(act, o){ var p=lsyPhrase(o); if(p && p.cnt && !p.cnt.ok) return; var n=sldTodayN(); if(n<sldMax()) return;
+    act.appendChild(sldMochi("今日はもう"+n+"つ入れたよ。これは教えてもらうだけにして「あとで」に置いておいてもOK(下の「これまで」に残るよ)")); }
+  // 練習に入れた後:4つめからの一言と、待機に入ったときの入れ替え
+  function sldAfter(done, r){ if(!r || !r.p) return; var n=sldTodayN();
+    if(n>sldMax()) done.appendChild(sldMochi("今日は"+n+"つめ。毎日回すなら1日3つまでがちょうどいいよ。ほかは「あとで」に置いて、週末に見返そう"));
+    if(r.wait) sldSwap(done, r.p); }
+  function sldNagTxt(){ var n=sldTodayN(); return n>sldMax() ? "(今日は"+n+"つめ。おすすめは1日3つまで)" : ""; }
+  function sldMochi(txt){ var w=el("div","sldmo"); try{ var av=el("span","o"); av.appendChild(bdyAv()); w.appendChild(av); }catch(e){} w.appendChild(el("span","t",txt)); return w; }
+  // 待機に入った表現を、取り組み中のあまり使っていない表現と入れ替える(前からある入れ替えの画面を使う)
+  function sldLow(){ return appState.savedPhrases.filter(function(p){ return p.st==="on" && !p.cnt; }).map(function(p){ return {p:p, st:pimStarOf(p), u:p.uses||0, age:daysSince(dayOfSaved(p))||0}; })
+      .filter(function(x){ return x.st<=1 || (x.st===2 && x.u<3 && x.age>=21 && sinceUsed(x.p)>=14); })
+      .sort(function(a,b){ return (a.st-b.st)||(a.u-b.u)||(b.age-a.age); }).map(function(x){ return x.p; }); }
+  function sldSwap(box, p){ var lo=sldLow()[0], w=el("div","sldsw");
+    if(!lo){ w.appendChild(el("span",null,"今は入れ替えにすすめる表現がありません。待機のままでも「言える?」は予定どおり出ます")); box.appendChild(w); return; }
+    var b=el("button","btn ghost","入れ替える:"+lsyCut(lo.phrase,24)+" → 待機"); b.type="button";
+    b.addEventListener("click", function(){ var pr=[{out:lo, inn:p}]; try{ pimSwapPick().forEach(function(x){ if(pr.length<5 && x.out!==lo && x.inn!==p && pr.every(function(y){ return y.out!==x.out && y.inn!==x.inn; })) pr.push(x); }); }catch(e){} pimSwapSheet(pr); });
+    w.appendChild(el("span",null,"あまり使っていない表現と入れ替えると、会話や瞬間英作文にも出ます")); w.appendChild(b); box.appendChild(w); }
+  // 「これまで」:あとで/練習中/卒業 で切り替え、40件ずつ
+  function sldKind(o){ var p=lsyPhrase(o); return !(p && p.cnt) ? "later" : p.cnt.ok ? "done" : "on"; }
+  function sldList(L){ return sldF==="all" ? L : L.filter(function(o){ return sldKind(o)===sldF; }); }
+  function sldOpenPast(){ var k=sldKeep; sldKeep=false; return k; }
+  function sldChips(d, redraw){ var L=lsyLog(), n={all:L.length, later:0, on:0, done:0}; L.forEach(function(o){ n[sldKind(o)]++; });
+    var row=el("div","sldchips"); [["all","すべて"],["later","あとで"],["on","練習中"],["done","卒業"]].forEach(function(z){ var b=el("button","sldchip"+(sldF===z[0]?" on":""), z[1]+" "+n[z[0]]); b.type="button"; b.setAttribute("aria-pressed", String(sldF===z[0]));
+      b.addEventListener("click", function(){ sldF=z[0]; sldN=40; sldKeep=true; redraw(); }); row.appendChild(b); }); d.appendChild(row);
+    if(sldF==="later" && n.later) d.appendChild(el("div","sldnote","教えてもらうだけで、まだ練習に入れていないもの。週に1回見返して、まだ言えないものだけ練習へ")); }
+  function sldMoreBtn(d, total, redraw){ if(total<=sldN) return; var b=el("button","lnk sldmore","もっと見る(あと"+(total-sldN)+")"); b.type="button"; b.addEventListener("click", function(){ sldN+=40; sldKeep=true; redraw(); }); d.appendChild(b); }
+  // 記録の上限:練習に入れていないメモ(「あとで」)と練習中のものは残す。100件をこえたら、もう言えるようになった(卒業)分から古い順に外す。
+  // 新しい150件より古いものは、くわしい説明だけ外して英語は残す(保存の場所を使いすぎないように)。全部で300件まで
+  function sldTrim(L){ if(L.length>100){ for(var i=L.length-1;i>=0 && L.length>100;i--){ var o=L[i]; if(o && o.pid){ var p=lsyPhrase(o); if(!p || (p.cnt && p.cnt.ok)) L.splice(i,1); } } }
+    for(var j=150;j<L.length;j++){ if(L[j] && L[j].t) delete L[j].t; }
+    if(L.length>300) L.length=300; }
   // ================= 話す前・書く前のアドバイス(押したときだけ出す) =================
   // これまでの記録(本番カード・集中して使う表現・今日の表現・直された文・ミスのクセ・最近の採点のことば)から、
   // 「今回使う表現」「気をつける点」「ひとこと目標」を短く出す。ふだんは出さない。手元にメモしやすいよう「メモ用にコピー」。
@@ -8912,7 +9163,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
   function iecImportMount(par, im, sp, text, src){ if(im.iec || !iecImportIs(im, text, src)) return; var c=im.ev.c;
     var tr=(sp&&Array.isArray(sp.turns)?sp.turns:[]).filter(function(x){ return !x.old; }).map(function(x){ return (x.who==="me"?"Candidate: ":x.who==="ai"?"Examiner: ":"")+String(x.t||""); }).join("\n"); if(tr.length<200) tr=String(text||"");
     var C={kind:"talk", label:"IELTS Speaking practice with ChatGPT voice", tr:tr.slice(-12000), band:String(im.ev.band||avg1((c.FC+c.LR+c.GRA)/3)), crit:iecSpkCrit(c)};
-    iecMount(par, C, {get:function(){ return im.iec; }, set:function(o){ im.iec=o; iecTrim((appState.imports||[]).slice().reverse(), function(x){ return x.iec; }, function(x){ delete x.iec; }); }}, "i"+(im.hash||"")); }
+    iecMount(par, C, {get:function(){ return im.iec; }, set:function(o){ im.iec=o; iecTrim((appState.imports||[]).slice().reverse(), function(x){ return x.iec; }, function(x){ delete x.iec; }); arcTouch(im); }}, "i"+(im.hash||"")); }
   function iecImportShow(par, im){ if(im && im.iec) iecDraw(par.appendChild(el("div","card iec")), im.iec, {kind:"talk"}); }
   // 会話ごとの点の一覧から開く
   function iecOpenSaved(o, C, title){ openSheet(function(s){ s.appendChild(el("h3",null,title||"IELTSコンサルの助言")); iecDraw(s.appendChild(el("div","card iec")), o, C); closeBtn(s); }); }
@@ -8922,7 +9173,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
   appState.sayLog=appState.sayLog.filter(function(x){ return x && typeof x==="object" && x.ja; });
   function sayAdd(ja, opts, src){ ja=String(ja||"").trim().slice(0,200); if(!ja) return null; var k=ja.replace(/\s+/g,""), L=appState.sayLog, o=L.filter(function(x){ return String(x.ja).replace(/\s+/g,"")===k; })[0];
     if(o){ L.splice(L.indexOf(o),1); } else o={id:"s"+Date.now()+Math.floor(Math.random()*1000), d:todayKey(), ja:ja, opts:[], src:src||"memo"};
-    if(opts && opts.length) o.opts=opts; L.unshift(o); if(L.length>100) L.length=100; saveStore(); return o; }
+    if(opts && opts.length) o.opts=opts; L.unshift(o); try{ sldTrim(L); }catch(e){ if(L.length>100) L.length=100; } saveStore(); return o; }
   function sayAsked(){ var n=0; (appState.sayLog||[]).forEach(function(x){ if(!(x.opts&&x.opts.length) && !x.asked && n<3){ x.asked=todayKey(); n++; } }); if(n) saveStore(); }
   function cleanSay(a){ return (Array.isArray(a)?a:[]).filter(function(x){ return x && sTxt(x.en||x.better) && /[A-Za-z]/.test(sTxt(x.en||x.better)); }).slice(0,2).map(function(x){ return {en:sTxt(x.en||x.better,160), ja:sTxt(x.ja,80), why:sTxt(x.why||x.note,160)}; }).filter(function(x){ return x.en && /[A-Za-z]/.test(x.en); }); }
   function sayPrompt(ja){ var mine=appState.savedPhrases.slice(0,80).map(function(p){ return p.phrase; });
@@ -9199,7 +9450,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     im.subMin=impSub; im.fromStart=impFromStart; im.k0=impRootK||(im.keys||[])[0]||"";
     if(sp.labeled) sp.turns.forEach(function(x){ if(x && !x.old && x.who==="me") c1hGramSeen(x.t); });
     if(sp.labeled){ var pwkL=pwkForImport(sp.turns.filter(function(x){ return !x.old && x.who==="me"; }).map(function(x){ return x.t; }).join("\n")); if(pwkL.length) im.pw=pwkL; }
-    appState.imports.unshift(im); if(appState.imports.length>30) appState.imports.length=30;
+    appState.imports.unshift(im); if(appState.imports.length>ARC_MAX.imp) setTimeout(arcMove, 0);
     // 取り込みの評価は「総合評価」で使う(そのまま書き出す指示にしてからの分=vb)。assessments には入れない
     if(sp.labeled){ var fd=disfl(scoreMine(sp).map(function(x){ return x.t; }).join("\n")); if(fd) im.flu=fd; }
     if(sp.marked){ im.marked=1; im.pracN=sp.pracN; if(sp.pracOnly) im.pracOnly=1; }
@@ -10263,14 +10514,14 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
   var sayScene=null, sayCache={};
   function hasJa(t){ return /[぀-ヿ㐀-鿿]/.test(t||""); }
   function showSayChips(){
-    var b=$("sayChips"); var show=document.activeElement===$("revSearch") && !$("revSearch").value.trim() && revFilter!=="gram";
+    var b=$("sayChips"); var show=document.activeElement===$("revSearch") && !$("revSearch").value.trim() && revFilter!=="gram" && revFilter!=="log";
     b.hidden=!show; if(!show || b.childNodes.length) return;
     b.appendChild(el("span","sub","場面から:"));
     SAYS.scenes.forEach(function(sc){ var c=el("button","chip",sc.ja); c.addEventListener("mousedown", function(e){ e.preventDefault(); }); c.addEventListener("click", function(){ sayScene=sc.k; $("sayChips").hidden=true; $("revSearch").blur(); renderReview(); }); b.appendChild(c); });
   }
   $("revSearch").addEventListener("focus", showSayChips);
   $("revSearch").addEventListener("blur", function(){ setTimeout(function(){ $("sayChips").hidden=true; }, 150); });
-  $("revSearch").addEventListener("keydown", function(e){ if(e.key==="Enter"){ var v=$("revSearch").value.trim(); if(hasJa(v) && revFilter!=="gram"){ e.preventDefault(); $("revSearch").blur(); askSay(v); } } });
+  $("revSearch").addEventListener("keydown", function(e){ if(e.key==="Enter"){ var v=$("revSearch").value.trim(); if(revFilter==="log"){ e.preventDefault(); $("revSearch").blur(); return; } if(hasJa(v) && revFilter!=="gram"){ e.preventDefault(); $("revSearch").blur(); askSay(v); } } });
   function sayRow(en, sub, usedPh){
     var r=el("div","line"), t=el("div","t"); var b=el("b",null,en); b.setAttribute("lang","en"); t.appendChild(b);
     var sp=el("span"); if(usedPh){ sp.appendChild(el("em",null,"表現帳:"+usedPh+" ")); } sp.appendChild(document.createTextNode(sub||"")); t.appendChild(sp); r.appendChild(t);
@@ -10343,7 +10594,18 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     var P=(appState.savedPhrases||[]).filter(function(p){ return p && !isSeedPhrase(p); }), me=0; (appState.logs||[]).forEach(function(d){ if(!d || !Array.isArray(d.lines) || isSeedLog(d)) return; d.lines.forEach(function(l){ if(l && l.who==="me") me++; }); });
     [[String(P.length),"ためた表現"],[String(P.filter(function(p){ return levelOf(p)===3; }).length),"身についた表現"],[streakDays()+"日","連続で練習"],[String(me),"会話での自分の発言"]]
       .forEach(function(st){ var d=el("div","stat"); d.appendChild(el("b",null,st[0])); d.appendChild(el("span",null,st[1])); box.appendChild(d); }); }
-  function renderGrowth(){ try{ rdgGrowth(); }catch(e){} try{ renderGStats(); }catch(e){} try{ pmRenderGrow(); }catch(e){}
+  // 成長タブの中を4つに分ける。data-g が付いた所から次の data-g までが1つの組(あとから足す部品は、前の部品と同じ組に入る)
+  var gtCur="now";
+  function gtBox(){ var v=$("view-growth"); return v && v.querySelector(".stack"); }
+  function gtOf(n){ var bx=gtBox(); while(n && n.parentNode!==bx) n=n.parentNode; while(n && !n.dataset.g) n=n.previousElementSibling; return n && n.id!=="gtSeg" ? n.dataset.g : null; }
+  function gtSplit(){ var bx=gtBox(); if(!bx) return; var g="now"; Array.prototype.forEach.call(bx.children, function(n){ if(n.id==="gtSeg") return; if(n.dataset.g) g=n.dataset.g; n.classList.toggle("gtoff", g!==gtCur); });
+    $("gtSeg").querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.g===gtCur)); }); }
+  function gtPick(g){ if(!g || g===gtCur) return; gtCur=g; renderGrowth(); }
+  // 成長タブのこの部品の所へ(組も合わせて開く)
+  function gtGo(id, block){ var n=$(id); if(!n) return; gtPick(gtOf(n)); n=$(id); if(n) try{ n.scrollIntoView({block:block||"start"}); }catch(e){} }
+  $("gtSeg").querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ gtPick(b.dataset.g); var v=$("view-growth"); if(v) v.scrollTop=0; }); });
+  function renderGrowth(){ gtSplit(); try{ renderGrowthIn(); }finally{ gtSplit(); } }
+  function renderGrowthIn(){ try{ rdgGrowth(); }catch(e){} try{ renderGStats(); }catch(e){} try{ pmRenderGrow(); }catch(e){}
     var g=levelGates(), lv=g.lv, nx=g.nx;
     var band = g.avg!=null ? avg1(g.avg) : "—";
     $("gCefr").textContent=lv.cefr; $("gNext").textContent=g.top?"最上位":nx.cefr; $("gBand").textContent=band;
@@ -11566,7 +11828,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
       if(bk.fu && bk.fx>Date.now()+30*60e3) return;
       shfPrep.t="PDFをGeminiに送っています…("+shfMB(file.size)+")"; shfPaint();
       return shfUpload(file).then(function(f){ bk.fu=f.uri; bk.fid=f.name; bk.fx=f.exp; },
-        function(e){ if(e && /^(bad_gkey|no_credit|rate_limited|bad_model|gblocked)$/.test(e.code)) throw e; if(file.size>SHF_INLINE) throw (e&&e.code==="pdf_failed"?e:{code:"upload_error"}); // 小さいPDFは、毎回そのまま渡す
+        function(e){ if(e && /^(bad_gkey|no_credit|spend_cap|rate_limited|bad_model|gblocked)$/.test(e.code)) throw e; if(file.size>SHF_INLINE) throw (e&&e.code==="pdf_failed"?e:{code:"upload_error"}); // 小さいPDFは、毎回そのまま渡す
           return shfB64(file).then(function(b64){ shfMem[bk.id]={b64:b64}; }); });
     }).then(function(){ shfPrep=null; saveStore(); shfRun(bk); }, function(e){ shfPrep=null; shfLast={bk:bk, err:e}; saveStore(); shfPaint(); });
   }
@@ -12365,6 +12627,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
       lr.appendChild(lsv); lr.appendChild(ldl); lc.appendChild(lr); s.appendChild(lc);
       s.appendChild(el("p","h2","ホーム画面とSiri"));
       var qc=el("div","card stack"); qc.appendChild(el("div",null,"ホーム画面のボタンやSiriの声から、すぐ測る・すぐ記録する入口を作れます")); var qb=el("button","btn","作り方とアドレス"); qb.addEventListener("click", qkGuide); qc.appendChild(qb); s.appendChild(qc);
+      s.appendChild(el("p","h2","今月の費用")); s.appendChild(useCard());
       s.appendChild(el("p","h2","会話のAI(Gemini)"));
       var gc=el("div","card stack");
       var gs=el("div",null, getGKey() ? "APIキー:入っています(この端末の中だけに保存。バックアップには入りません)" : "APIキー:まだありません。入れると、録音した声をGeminiが聞き取って返事をします(日本語と英語は自動で見分けます)");
@@ -12382,8 +12645,10 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
       gc.appendChild(el("div",null,"高性能のAIは採点が厳しく安定します。1回数円で、月およそ600〜1,200円の上乗せ。使えないときは自動でふつうのAIになります"));
       gc.appendChild(el("div",null,"話し終わりの判定。「おまかせ」(おすすめ)は静かになって約1秒で送りますが、AIの返事が出る前にまた話せば、続きとしてつないでから返事をします。文が途中で止まっているときもAIが続きを待ちます。「押して送る」は自動では送らず、真ん中をもう一度押すと送ります(30秒だまっていると送ります)。費用はほとんど変わりません"));
       (function(){ var cb=el("div","chips"), cur=gmQuietPref(); GM_QUIET.forEach(function(o){ var b=el("button","chip"+(cur===o[0]?" on":""), o[1]); b.type="button"; b.addEventListener("click", function(){ appState.prefs.gmQuiet=o[0]; saveStore(); cb.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x===b); }); }); cb.appendChild(b); }); gc.appendChild(cb); })(); // 6つなので折り返せる形に
-      gc.appendChild(el("div",null,"先読み(静かになったらすぐ裏で送り始め、返事を早く出す。話を続ければ今までどおり待ちます。料金は月30〜100円ほど増えます)"));
+      gc.appendChild(el("div",null,"先読み(静かになったらすぐ裏で送り始め、返事を早く出す。話を続ければ今までどおり待ちます。料金は月100〜300円ほど増えます)"));
       gc.appendChild(segRow([["on","使う"],["off","使わない"]], gmPreOn()?"on":"off", function(v){ appState.prefs.gmPre=v; saveStore(); }));
+      gc.appendChild(el("div",null,"短い返事のあとの待ち(「おまかせ」のとき)。文を言い切ったとAIが分かったら1.2秒で返事をします。途中なら2秒待ちます"));
+      gc.appendChild(segRow([["on","言い切ったら1.2秒"],["off","いつも2秒"]], gmSmartOn()?"on":"off", function(v){ appState.prefs.gmSmart=v; saveStore(); }));
       gc.appendChild(el("div",null,"かかった時間(話し終わりから文字・返事が出るまでの秒数を、自分の吹き出しの下に小さく出す)"));
       gc.appendChild(segRow([["on","出す"],["off","出さない"]], gmTimeOn()?"on":"off", function(v){ appState.prefs.gmTime=v; saveStore(); }));
       gc.appendChild(el("div",null,"目安:「新しい・かしこい」で1日1時間話して月およそ1,000円(「安い」は約3分の1ですが、前から使っているGoogleアカウントだけ)。返事は届いた文から読み上げるので、話し始めまで1〜2秒ほどの見込みです。Google AI Studioで支払い(カード)を登録して使ってください(無料のままだと会話がGoogleのAIの学習に使われます)。予算の上限も設定しておくと安心です。"+(IN_PREVIEW?"チャット内のプレビューでは外への通信が止められているため、公開サイトで使えます。":"")));
@@ -12409,9 +12674,21 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
       odet.appendChild(kc);
       s.appendChild(el("p","h2","AIについて"));
       s.appendChild(el("div","card", IN_PREVIEW ? "チャット内のプレビューでは、claude.aiのAIで会話・解説・添削が動きます。公開サイトでGeminiのキーを入れると、会話の声と、解説・添削などの文字の仕事がGeminiに切り替わります。" : "Geminiのキーを入れると、会話の声と、解説・添削などの文字の仕事がGeminiで動きます。"));
+      setSplit(s);
       closeBtn(s);
     });
   });
+  // 設定の中を4つに分ける。見出し(p.h2)ごとに、どの組かを決める
+  var SET_G=[["talk","声と会話"],["look","見た目"],["ai","AIと費用"],["data","記録の保存"]], setCur="talk";
+  var SET_OF=[["look",/^(デザイン|ホーム画面とSiri)/],["ai",/^(今月の費用|会話のAI|AIについて)/],["data",/^(データの保存|わたしのこと|クリアの条件)/]];
+  function setSplit(s){ var g=null, seg=el("div","seg setseg"); seg.setAttribute("role","group"); seg.setAttribute("aria-label","設定の中の切り替え");
+    Array.prototype.forEach.call(s.children, function(n){ if(n.matches("p.h2")){ var hit=SET_OF.filter(function(x){ return x[1].test(n.textContent); })[0]; g=hit?hit[0]:"talk"; } if(g) n.dataset.sg=g; });
+    SET_G.forEach(function(x){ var b=el("button",null,x[1]); b.type="button"; b.dataset.to=x[0]; b.addEventListener("click", function(){ setShow(x[0]); s.scrollTop=0; }); seg.appendChild(b); });
+    s.insertBefore(seg, s.querySelector("h3").nextSibling); setShow(setCur, s); }
+  function setShow(g, s){ s=s||$("sheet"); if(!s.querySelector(".setseg")) return; setCur=g; s.querySelectorAll("[data-sg]").forEach(function(n){ if(n.parentNode===s) n.classList.toggle("gtoff", n.dataset.sg!==g); }); s.querySelectorAll(".setseg button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.to===g)); }); }
+  // 設定を開き、組を選んで見出しまで送る
+  function setOpen(g, head){ setCur=g; $("setBtn").click(); if(head) setTimeout(function(){ setHead(head); }, 0); }
+  function setHead(head){ var h=Array.prototype.filter.call(document.querySelectorAll("#sheet p.h2"), function(x){ return x.textContent.indexOf(head)===0; })[0]; if(!h) return; if(h.dataset.sg) setShow(h.dataset.sg); h.scrollIntoView({block:"start"}); }
   applyTheme();
   function openRestore(){
     openSheet(function(s){
@@ -12425,7 +12702,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
       function show(txt){
         out.textContent=""; var x=checkBackup(txt);
         if(x.err){ out.appendChild(el("div","card empty",x.err)); return; }
-        var cur={n:appState.savedPhrases.length, logs:(appState.logs||[]).length, imps:(appState.imports||[]).length, last:Object.keys(appState.days||{}).sort().pop()||null};
+        var cur={n:appState.savedPhrases.length, logs:(appState.logs||[]).length+arcPast("log").length, imps:(appState.imports||[]).length+arcPast("imp").length, last:Object.keys(appState.days||{}).sort().pop()||null};
         var cc=el("div","card bkcmp");
         cc.appendChild(el("div",null,"読み込むもの:"+bkSummary(x)));
         cc.appendChild(el("div",null,"今の記録:"+bkSummary(cur)));
@@ -12852,12 +13129,14 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     c.appendChild(el("div","stsub","残り時間の変化(目標 "+tg.toFixed(1)+" まで・週ごと)"));
     var box=el("div","stwk");
     if(!w){ var eN=etaFor(tg); box.appendChild(el("div","sub",(eN.done?"目標に届いています。":"いまは あと"+hrR(eN)+"時間。")+"今日から記録しています。勉強すると、ここに1週間でどれだけ・なぜ減ったかが出ます")); c.appendChild(box); return; }
-    var topV=el("div","wtop"); topV.appendChild(el("span",null,"今週"));  topV.appendChild(el("em",w.d<0?"dn":w.d>0?"up":"", sgn(w.d)+"時間")); box.appendChild(topV);
+    var topV=el("div","wtop"); topV.appendChild(el("span",null,"今週"));  var up=!w.goal && w.d>=0.5; topV.appendChild(el("em",w.d<0||up?"dn":"", up?"勉強した分 "+sgn(w.study)+"時間":sgn(w.d)+"時間")); box.appendChild(topV);
     if(w.goal) box.appendChild(el("div","sub","今週、目標を変えたため内訳は出していません"));
-    else { [["勉強した分",w.study],["会話の点数(起点)が変わった分",w.score],[w.sw?"あなたの伸び方での計算に切りかわった分":"あなたの伸び方での計算による分",w.calc]].forEach(function(r){ if(Math.abs(r[1])<0.5) return; var rw=el("div","wr"); rw.appendChild(el("span",null,r[0])); rw.appendChild(el("em",r[1]<0?"dn":"up",sgn(r[1])+"時間")); box.appendChild(rw); });
+    else { var wb=box; if(up){ wb=el("details","wkf"); wb.appendChild(el("summary",null,"点の見直しぶん "+sgn(w.score+w.calc)+"時間")); box.appendChild(wb); }
+      [["勉強した分",w.study],["会話の点数(起点)が変わった分",w.score],[w.sw?"あなたの伸び方での計算に切りかわった分":"あなたの伸び方での計算による分",w.calc]].forEach(function(r){ if(Math.abs(r[1])<0.5) return; var rw=el("div","wr"); rw.appendChild(el("span",null,r[0])); rw.appendChild(el("em",r[1]<0?"dn":"",sgn(r[1])+"時間")); wb.appendChild(rw); });
+      if(up){ var wt=el("div","wr"); wt.appendChild(el("span",null,"合わせて")); wt.appendChild(el("em","",sgn(w.d)+"時間")); wb.appendChild(wt); wb.appendChild(el("div","sub","点は毎回の採点で上下します。勉強した時間が消えたわけではありません")); }
       if(Math.abs(w.study)<0.5 && Math.abs(w.score)<0.5 && Math.abs(w.calc)<0.5) box.appendChild(el("div","sub","今週はまだ変化がありません")); }
     // 前の4週
-    var hist=el("div","whist"), any=false; for(var i=1;i<=4;i++){ var d=new Date(ws); d.setDate(d.getDate()-7*i); var x=weekDelta(d); if(!x) continue; any=true; var r=el("div","wr"); r.appendChild(el("span",null,(d.getMonth()+1)+"/"+d.getDate()+"の週")); r.appendChild(el("em",x.d<0?"dn":x.d>0?"up":"",sgn(x.d)+"時間"+(x.goal?"(目標を変更)":""))); hist.appendChild(r); }
+    var hist=el("div","whist"), any=false; for(var i=1;i<=4;i++){ var d=new Date(ws); d.setDate(d.getDate()-7*i); var x=weekDelta(d); if(!x) continue; any=true; var r=el("div","wr"); r.appendChild(el("span",null,(d.getMonth()+1)+"/"+d.getDate()+"の週")); var xu=!x.goal && x.d>=0.5; r.appendChild(el("em",x.d<0||xu?"dn":"",xu?"勉強した分 "+sgn(x.study)+"時間":sgn(x.d)+"時間"+(x.goal?"(目標を変更)":""))); hist.appendChild(r); }
     if(any) box.appendChild(hist);
     c.appendChild(box);
   }
@@ -12881,7 +13160,8 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     return {sky:[sf,sf,sf],glowAt:[".8",".2"],glow:sf,glowOp:"0",glow2:sf,glow2Op:"0",scrim:sf,go:[me,me],halo:[me,me],dash:mu,star:me,node:sf,tagBg:sf,tagLine:ln,tagTx:fg,tagDt:mu,ok:ok,next:me,far:mu,lNext:fg,lOk:ok,lFar:mu,dNext:fg,me:me}; }
   function heroScene(N){
     // 星雲の空と、奥へ続く光の床(ネビュラ)。道は B1→C2 の節目(光の門)を通る。進んだ分だけ道が光り、今の位置は光る点。目標は「目標 6.5」の小さな札。位置と数字の計算は前と同じ。
-    var W=340,H=132, X=function(b){ return 34+(b-5)/3.5*272; }, wob={"5":0,"5.5":-3,"7":4,"8.5":-2};
+    var hw0=($("studyLine")||{}).clientWidth||0, FS=Math.round(Math.max(9.4, Math.min(13.1, 10.4*340/(hw0>200?hw0:360)))*10)/10, FK=FS/8; // 字の大きさ(絵の中の単位)。実際の画面で10pxになる
+    var W=340,H=Math.round(132+Math.max(0,FS-8)*1.9), X=function(b){ return 34+(b-5)/3.5*272; }, wob={"5":0,"5.5":-3,"7":4,"8.5":-2};
     var Y=function(b){ return 112-(b-5)/3.5*34+(wob[String(b)]||0); };
     var lv=seed.levels.map(function(L){ return {c:L.cefr, b:parseFloat(L.band)}; });
     var P=[[-10,Y(5)+6]].concat(lv.map(function(L){ return [X(L.b),Y(L.b)]; })).concat([[W+10,Y(8.5)-8]]);
@@ -12967,14 +13247,14 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
         (function(){ var e=etaFor(tg), dl=e.done?"届いています":e.soon?"もうすぐ":ymdR(etaRange(e.h, studyPace().m, e.mine), true);
           // 1行の札。前後の節目(丸・文字・年月)にかからないよう横にずらす
           var pX=-1e9, nX=1e9; lv.forEach(function(L){ var x=X(L.b); if(x<tx && x>pX) pX=x; if(x>tx && x<nX) nX=x; }); [6.5,7.5].forEach(function(b){ if(Math.abs(b-tg)<0.01) return; var x=X(b); if(x<tx && x>pX) pX=x; if(x>tx && x<nX) nX=x; });
-          var tw=function(t){ var w=0; for(var q=0;q<t.length;q++) w+=/[\u3000-\u9fff]/.test(t[q])?7.6:4.4; return w; }, lab=function(x0){ var hw=0; lv.forEach(function(L,i){ if(Math.abs(X(L.b)-x0)>0.01) return; var t=L.c; if(i>appState.lvIdx){ var e=etaFor(L.b); t=e.done?"時間は達成":e.soon?"もうすぐ":ymdR(etaRange(e.h, studyPace().m, e.mine), true); } hw=Math.max(tw(L.c), tw(t)*7.5/8)/2; }); [6.5,7.5].forEach(function(b){ if(Math.abs(X(b)-x0)<0.01) hw=Math.max(hw, tw("IELTS "+b.toFixed(1))*6.8/8/2); }); return hw; }, lo=pX+33, hi=Math.min(nX-22, W-4), fs=8;
-          var l1="目標 "+tg.toFixed(1), PW=Math.ceil(Math.max(tw(l1)*1.07, tw(dl))+12), PH=22, lx, py;
+          var tw=function(t){ var w=0; for(var q=0;q<t.length;q++) w+=(/[\u3000-\u9fff]/.test(t[q])?7.6:4.4)*FK; return w; }, lab=function(x0){ var hw=0; lv.forEach(function(L,i){ if(Math.abs(X(L.b)-x0)>0.01) return; var t=L.c; if(i>appState.lvIdx){ var e=etaFor(L.b); t=e.done?"時間は達成":e.soon?"もうすぐ":ymdR(etaRange(e.h, studyPace().m, e.mine), true); } hw=Math.max(tw(L.c), tw(t))/2; }); [6.5,7.5].forEach(function(b){ if(Math.abs(X(b)-x0)<0.01 && Math.abs(b-tg)>0.5+1e-9) hw=Math.max(hw, tw(b.toFixed(1))/2); }); return hw; }, lo=pX+33, hi=Math.min(nX-22, W-4), fs=FS;
+          var l1="目標 "+tg.toFixed(1), PW=Math.ceil(Math.max(tw(l1)*1.07, tw(dl))+12), PH=Math.round(22*FK), lx, py;
           if(ty+11+PH<=H-1 && PW<=hi-lo){ py=ty+11; lx=Math.min(Math.max(tx-PW/2, lo), hi-PW); } // 星の下
           else if(tx+9+PW<=nX-14){ py=ty-11; lx=tx+9; } // 下に入らないときは星の右
-          else { dl=""; PH=13; PW=Math.ceil(tw(l1)+12); py=ty+8; lx=Math.min(Math.max(tx-PW/2, lo), hi-PW);
-            var a0=pX+lab(pX)+2, b0=nX-lab(nX)-2; if(lx<a0 || lx+PW>b0){ var pw2=Math.ceil(tw(l1)*7/8+8); if(pw2<=b0-a0){ fs=7; PH=12; PW=pw2; lx=Math.min(Math.max(tx-PW/2, a0), b0-PW); } } } // 1行の札が左右の星の下の字にかかるときは、小さめの札で間に収める
+          else { dl=""; PH=Math.round(13*FK); PW=Math.ceil(tw(l1)+12); py=ty+8; lx=Math.min(Math.max(tx-PW/2, lo), hi-PW);
+            var a0=pX+lab(pX)+2, b0=nX-lab(nX)-2; if(lx<a0 || lx+PW>b0){ l1=b0-a0<tw(l1)+4?tg.toFixed(1):l1; var pw2=Math.ceil(tw(l1)+5); { PW=pw2; lx=Math.min(Math.max(tx-PW/2, a0), b0-PW); } } } // 1行の札が左右の星の下の字にかかるときは、小さめの札で間に収める
           var cx=(lx+PW/2).toFixed(1);
-          return '<g class="htgt"><rect x="'+lx.toFixed(1)+'" y="'+py.toFixed(1)+'" width="'+PW+'" height="'+PH+'" rx="7" fill="'+T.tagBg+'" stroke="'+T.tagLine+'" stroke-width=".8"/><text x="'+cx+'" y="'+(py+(dl?9.6:fs<8?8.6:9.3)).toFixed(1)+'" font-size="'+fs+'" font-weight="800" fill="'+T.tagTx+'" text-anchor="middle">'+l1+'</text>'+(dl?'<text x="'+cx+'" y="'+(py+18.6).toFixed(1)+'" font-size="7.5" font-weight="600" fill="'+T.tagDt+'" text-anchor="middle">'+dl+'</text>':'')+'</g></g>'; })(); }
+          return '<g class="htgt"><rect x="'+lx.toFixed(1)+'" y="'+py.toFixed(1)+'" width="'+PW+'" height="'+PH+'" rx="7" fill="'+T.tagBg+'" stroke="'+T.tagLine+'" stroke-width=".8"/><text x="'+cx+'" y="'+(py+(dl?9.6:9.3)*FK).toFixed(1)+'" font-size="'+fs+'" font-weight="800" fill="'+T.tagTx+'" text-anchor="middle">'+l1+'</text>'+(dl?'<text x="'+cx+'" y="'+(py+18.6*FK).toFixed(1)+'" font-size="'+FS+'" font-weight="600" fill="'+T.tagDt+'" text-anchor="middle">'+dl+'</text>':'')+'</g></g>'; })(); }
     // 到達点=太陽系の惑星。左から恒星の光が当たり、右側に影。B1青・B2緑・C1ピンク(輪つき)・C2すみれ(輪つき)。タンクと同じ色の決まり
     var PL={B1:["#f0a184","#c4502b","#4a1a0c",5.0,0,"98,180,255"], B2:["#bfe6ff","#2f7fd8","#0b2a5c",6.3,0,"60,240,160"], C1:["#a08aa0","#43263d","#150810",8.5,0,"255,70,125"], C2:["#ffffff","#c6d6ff","#6a82ea",10.6,0,"175,200,255"]}; // 先へ行くほど大きい
     var flat=th==="flat", sunL=!flat;
@@ -13044,9 +13324,9 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     lv.forEach(function(L,i){ var x=X(L.b), y=Y(L.b), ok=i<=appState.lvIdx, nxt=i===appState.lvIdx+1, rr=(PL[L.c]||PL.B2)[3]*(nxt?1.15:1);
       if(nxt && th==="nebula") s+='<ellipse cx="'+x.toFixed(1)+'" cy="'+(y-1).toFixed(1)+'" rx="'+(rr+4).toFixed(1)+'" ry="'+(rr+7).toFixed(1)+'" fill="url(#hgate)"/>';
       s+=planet(L, x, y, ok?"ok":nxt?"next":"far");
-      var ly=y+rr+9;
-      s+='<text x="'+x.toFixed(1)+'" y="'+ly.toFixed(1)+'" font-size="9" font-weight="800" letter-spacing=".3" fill="'+(nxt?T.lNext:ok?T.lOk:T.lFar)+'" text-anchor="middle">'+L.c+'</text>';
-      if(!ok){ var e=etaFor(L.b), dl=e.done?"時間は達成":e.soon?"もうすぐ":ymdR(etaRange(e.h, studyPace().m, e.mine), true); s+='<text x="'+x.toFixed(1)+'" y="'+(ly+10).toFixed(1)+'" font-size="7.5" font-weight="600" fill="'+(nxt?T.dNext:T.lFar)+'" text-anchor="middle">'+dl+'</text>'; } });
+      var ly=y+rr+FS*0.95;
+      s+='<text x="'+x.toFixed(1)+'" y="'+ly.toFixed(1)+'" font-size="'+FS+'" font-weight="800" letter-spacing=".3" fill="'+(nxt?T.lNext:ok?T.lOk:T.lFar)+'" text-anchor="middle">'+L.c+'</text>';
+      if(!ok){ var e=etaFor(L.b), dl=e.done?"時間は達成":e.soon?"もうすぐ":ymdR(etaRange(e.h, studyPace().m, e.mine), true); s+='<text x="'+x.toFixed(1)+'" y="'+(ly+FS).toFixed(1)+'" font-size="'+FS+'" font-weight="600" fill="'+(nxt?T.dNext:T.lFar)+'" text-anchor="middle">'+dl+'</text>'; } });
     // シャトル(今の位置)。白い機体・三角の翼・黒い機首・3つのエンジン。今日勉強した分だけ噴射が長くなる。道の少し上を飛ぶ(星の名前に重ならない)
     // IELTSの点数=リアルな惑星。6.5=細い輪の青緑の氷の巨大惑星、7.5=オーロラの光る氷の星、ほかの点=すみれ色の嵐の惑星。目標の点は少し大きく、大気が脈打ち、「目標」の札
     (function(){ var tgB=targetBand(), bs=[6.5,7.5]; if(tgB>5 && tgB<8.5 && bs.indexOf(tgB)<0) bs.push(tgB);
@@ -13065,7 +13345,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
         if(kind==="frost" && !flat) o+='<ellipse class="haur" cx="'+X1+'" cy="'+f(y-r*.78)+'" rx="'+f(r*.6)+'" ry="'+f(r*.2)+'" fill="none" stroke="'+C[3]+'" stroke-width="1" opacity=".9"/><ellipse class="haur" cx="'+X1+'" cy="'+f(y-r*.86)+'" rx="'+f(r*.42)+'" ry="'+f(r*.13)+'" fill="none" stroke="#9ff5d0" stroke-width=".7" opacity=".8" style="animation-delay:-1.6s"/><ellipse class="haur" cx="'+X1+'" cy="'+f(y+r*.8)+'" rx="'+f(r*.5)+'" ry="'+f(r*.16)+'" fill="none" stroke="#9ff5d0" stroke-width=".8" opacity=".75" style="animation-delay:-.8s"/>';
         if(kind==="ice") o+='<path d="M'+f(x-r*1.9)+' '+Y1+'A'+f(r*1.9)+' '+f(r*.42)+' 0 0 0 '+f(x+r*1.9)+' '+Y1+'" fill="none" stroke="'+C[3]+'" stroke-opacity=".75" stroke-width="1" transform="rotate(22 '+X1+' '+Y1+')"/><g transform="rotate(22 '+X1+' '+Y1+')">'+hRun('M'+f(x-r*1.9)+' '+Y1+'A'+f(r*1.9)+' '+f(r*.42)+' 0 0 0 '+f(x+r*1.9)+' '+Y1, "#e8feff", 6.5)+'</g>'+hMoon(x,y,r,r*2.2,r*.5,-8,1.1,"#dff8ff",16,.2);
         if(kind==="frost") o+=hMoon(x,y,r,r*1.9,r*.5,-18,.9,"#e9eeff",12,.55);
-        s+=o+'</g>'; if(!isT && !(tgB>b && tgB-b<=0.5+1e-9 && tgB<8.5)) s+='<text x="'+X1+'" y="'+f(y+r+8.5)+'" font-size="6.8" font-weight="700" fill="'+T.lFar+'" text-anchor="middle">IELTS '+b.toFixed(1)+'</text>'; }); })();
+        s+=o+'</g>'; if(!isT && !(Math.abs(tgB-b)<=0.5+1e-9 && tgB<8.5 && (tgB>b || !lv.some(function(L){ return Math.abs(L.b-tgB)<0.01; })))) s+='<text x="'+X1+'" y="'+f(y+r+FS)+'" font-size="'+FS+'" font-weight="700" fill="'+T.lFar+'" text-anchor="middle">'+b.toFixed(1)+'</text>'; }); })();
     var t0=0; try{ t0=Math.round(studyDays(1)[0].s/60); }catch(e){} var fl=(.6+Math.min(1, t0/Math.max(1,dayGoal()))*.9).toFixed(2);
     var hull=flat?"#eef1f6":"url(#hhull)", edge=flat?T.me:"#1b2030", tile=flat?T.me:"#2a3040";
     // シャトルは今のレベルで進化する(見た目だけ):B1=白いシャトル、B2=後退翼の迎撃機、C1=大きなデルタ翼の宇宙戦闘機、C2=エネルギーリングの先進艇
@@ -13347,8 +13627,8 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     var D=studyDays(7), t=Math.round(D[6].s/60), w=0, g=dayGoal(); D.forEach(function(x){ w+=x.s; });
     snapTake(); var N=heroNext(), sc=el("div","sc"); sc.innerHTML=heroScene(N); b.appendChild(sc); heroPlace(sc); if(heroTheme()==="neuron"||heroTheme()==="flat"){ var nc=document.createElement("canvas"); nc.className="nc"; sc.insertBefore(nc, sc.firstChild); neuroHero(nc); }
     var wk=weekDelta(weekStart()), tdH=D[6].r/3600; // 今日の勉強で残りが減った分(目安の計算のとき)。なければ今週の分
-    if(!N.top && !N.e.done && !N.e.mine && tdH>=0.1){ var wc0=el("span","wkchip","今日 −"+(Math.round(tdH*10)/10).toFixed(1)+"時間"); wc0.title="今日の勉強で、残りの時間がこれだけ減りました"; sc.appendChild(wc0); }
-    else if(wk && !wk.goal && Math.round(wk.d)<0) sc.appendChild(el("span","wkchip","今週 "+Math.abs(Math.round(wk.d))+"時間ちかづいた"));
+    if(!N.top && !N.e.done && !N.e.mine && tdH>=0.1){ var wc0=el("span","wkchip","今日 "+(Math.round(tdH*10)/10).toFixed(1)+"時間 近づいた"); wc0.title="今日の勉強で、残りの時間がこれだけ減りました"; sc.appendChild(wc0); }
+    else if(wk && !wk.goal && Math.round(wk.d)<0) sc.appendChild(el("span","wkchip","今週 "+Math.abs(Math.round(wk.d))+"時間 近づいた"));
     var tx=el("div","tx"), big, sub;
     if(N.top){ tx.appendChild(el("span","hk","いちばん上のレベル")); big=el("b",null,N.nx.cefr+" 到達"); sub=""; }
     else if(N.e.done){ var lg=levelGates(), cz=composite(); var hk=el("span","hk",N.nx.cefr+"(IELTS "+N.nx.band+")へ"); hk.appendChild(el("span","hkt"," ・ 時間は達成")); tx.appendChild(hk); big=el("b"); big.appendChild(document.createTextNode("総合 ")); big.appendChild(el("i",null, cz?avg1(cz.v):"—"));
@@ -13377,7 +13657,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     var wc=sc.querySelector(".wkchip"); if(wc && /^(orbit|station|neuron|flat)$/.test(heroTheme())) row.appendChild(wc);
     b.setAttribute("aria-label",(N.top?"":N.nx.cefr+"まで "+(N.e.done?"判定待ち":N.e.soon?"もうすぐ":"あと"+hrR(N.e)+"時間")+"。")+"今日の勉強 "+t+"分、目標"+g+"分"+(t<g?"まで あと"+(g-t)+"分":"")+"。この7日 "+hm(w/60)+"。これまで "+totS+(nl?"。"+nl.c+"まで "+(nl.e.soon?"もうすぐ":"あと"+nl.e.h+"時間"):""));
   }
-  (function(){ var b=$("studyLine"); if(b) b.addEventListener("click", function(e){ var sk=b.querySelector(".skrow"); if(sk && e && e.clientY){ var rr=sk.getBoundingClientRect(); if(e.clientY>=rr.top-4 && e.clientY<=rr.bottom+4){ openSkillSheet(); return; } } var gr=b.querySelector(".row"); if(gr && e && e.clientY){ var r2=gr.getBoundingClientRect(); if(e.clientY>=r2.top && e.clientY<=r2.bottom){ openGoalMeter(); return; } } showView("growth"); renderStudy(); setTimeout(function(){ var c=$("studyCard"); if(c) try{ c.scrollIntoView({block:"start"}); }catch(e){} }, 30); }); })();
+  (function(){ var b=$("studyLine"); if(b) b.addEventListener("click", function(e){ var sk=b.querySelector(".skrow"); if(sk && e && e.clientY){ var rr=sk.getBoundingClientRect(); if(e.clientY>=rr.top-4 && e.clientY<=rr.bottom+4){ openSkillSheet(); return; } } var gr=b.querySelector(".row"); if(gr && e && e.clientY){ var r2=gr.getBoundingClientRect(); if(e.clientY>=r2.top && e.clientY<=r2.bottom){ openGoalMeter(); return; } } showView("growth"); renderStudy(); setTimeout(function(){ gtGo("studyCard"); }, 30); }); })();
 
   // ---- 成長タブ:勉強時間のカード ----
   function studyChart(D, goal){
@@ -13509,11 +13789,11 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     snapTake(); renderWeekChange(c);
     // 記録から自動で調整していること(案B・C)
     var rl=recLine(), tt=topTag(), e1=errLine(tt), e0=tt?errLine(null):""; if(e0 && e1 && e0.replace(/^.*のミス|^ミス全体/,"")===e1.replace(/^.*のミス|^ミス全体/,"")) e0="";
-    c.appendChild(el("div","stsub","覚え方とミス(記録から自動で調整)"));
+    var adf=el("details","wkf stadf"); adf.appendChild(el("summary",null,"覚え方とミス(記録から自動で調整)"));
     var ad=el("div","stwk stadj"); ad.appendChild(el("div","wr2",rl.t)); ad.appendChild(el("div","wr2","すぐ言える表現 "+quickCount()+"個(今日の10問で最後に「すぐ言えた」)")); ad.appendChild(el("div","wr2",lexLine())); try{ ad.appendChild(el("div","wr2",vocLine())); }catch(e){}
     ad.appendChild(el("div","wr2", e1 ? e1+(e0?" ・ "+e0:"") : "ミスの率:話した・書いた英語が150語をこえると、100語あたりの回数が出ます"));
     if(tt) ad.appendChild(el("div","wr2 sub","いま集中して直すクセ:"+TAG_JA[tt]+"(ChatGPTの練習・言い直しチャレンジで優先)"));
-    c.appendChild(ad);
+    adf.appendChild(ad); adf.open=!!renderStudy.adOpen; adf.addEventListener("toggle", function(){ renderStudy.adOpen=adf.open; }); c.appendChild(adf);
     c.appendChild(el("div","stpace", (stPaceSel==="goal"?"1日の目標 "+gLab(pm)+"を毎日続けた場合の日付":p.real?"この"+p.n+"日の1日平均 "+p.m+"分のペースで計算":p.n<3?"記録が3日分たまるまでは、1日 "+gLab(p.m)+"(目標)を続けた場合で計算":"まだ記録がないため、1日 "+gLab(p.m)+"(目標)を続けた場合で計算")+" ・ いまの点数の起点 "+A.b.toFixed(1)+(A.src==="self"?"(仮の起点)":A.src==="test"?"(会話テスト)":A.src==="judge"?"(総合評価を0.5刻みで切り下げた値)":"(会話の点を0.5刻みで切り下げた値)")));
     // 操作:目標・手入力
     var ops=el("div","studrow");
@@ -15131,7 +15411,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
         .catch(function(e){ all.disabled=false; all.textContent="全文の訳を見る"; toast(aiError(e)); }); });
     R.appendChild(all);
     var mo=el("div","rdgmo"); try{ mo.appendChild(bdyAv()); }catch(e){} mo.appendChild(el("div","rdgbub", rdgAdvice(P, ty, wpm, ok))); R.appendChild(mo);
-    var nx=el("div","rdgnx"), again=el("button","btn","もう1本読む"); again.addEventListener("click", function(){ rdgOpen(); }); var gr=el("button","btn ghost","成長タブで見る"); gr.addEventListener("click", function(){ closeSheet(); showView("growth"); setTimeout(function(){ var g=$("rdgGrow"); if(g) try{ g.scrollIntoView({block:"center"}); }catch(e){} }, 300); }); nx.appendChild(again); nx.appendChild(gr); R.appendChild(nx);
+    var nx=el("div","rdgnx"), again=el("button","btn","もう1本読む"); again.addEventListener("click", function(){ rdgOpen(); }); var gr=el("button","btn ghost","成長タブで見る"); gr.addEventListener("click", function(){ closeSheet(); showView("growth"); setTimeout(function(){ gtGo("rdgGrow", "center"); }, 300); }); nx.appendChild(again); nx.appendChild(gr); R.appendChild(nx);
     area.insertBefore(R, qc); try{ R.scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){}
     try{ rdgGrowth(); }catch(e){}
   }
@@ -15235,7 +15515,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     var body={model:aivModel(), input:[{type:"user_input", content:[{type:"text", text:txt, annotations:[{type:"speech_metadata", style:"A recorded English listening test: natural, clear conversational speech at a normal pace, as a real person speaking, not reading aloud."}]}]}], response_format:{type:"audio"}, generation_config:{speech_config:[{voice:voice}]}};
     return fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {method:"POST", signal:sig, headers:{"x-goog-api-key":getGKey(), "Content-Type":"application/json"}, body:JSON.stringify(body)})
       .then(function(r){ if(r.ok) return r.json(); return gmHttpErr(r); }, gmNetErr)
-      .then(function(d){ var f=aivFind(d); if(!f) throw {code:"no_audio"}; var b=aivBlob(f.b64, f.mime); aiv.cache[key]=b; aiv.keys.push(key); if(aiv.keys.length>80) delete aiv.cache[aiv.keys.shift()]; return b; }); }
+      .then(function(d){ var f=aivFind(d); if(!f) throw {code:"no_audio"}; var b=aivBlob(f.b64, f.mime); useTts(aivModel(), b, txt); aiv.cache[key]=b; aiv.keys.push(key); if(aiv.keys.length>80) delete aiv.cache[aiv.keys.shift()]; return b; }); }
   var LSN_I={play:svg('<path d="M7 5v14l12-7z" fill="currentColor"/>'), pause:svg('<path d="M8 5v14M16 5v14" stroke-width="3"/>'), back:svg('<path d="M11 6l-6 6 6 6"/><path d="M19 6l-6 6 6 6"/>'), fwd:svg('<path d="M13 6l6 6-6 6"/><path d="M5 6l6 6-6 6"/>')};
   function lsnFmt(s){ s=Math.max(0, Math.round(s)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
   // P:問題(script・cast・intro)。tok:シートの番号(閉じたら止める)。onPlay:最初から再生したとき
@@ -15253,7 +15533,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     // AIの声:3本ずつ並べて作る(失敗した行はiPhoneの声で)
     var ready=0, q=0, act=0;
     function load(it, tries){ return lsnFetch(aivClean(it.t), voiceOf(it), ac?ac.signal:undefined).then(function(b){ it.b=b; it.d=Math.max(0.3, (b.size-44)/48000)/(+appState.prefs.rate||1); },
-      function(e){ if(e && e.code==="cancelled") throw e; if(tries<1 && !/^(bad_model|bad_gkey|no_credit)$/.test((e&&e.code)||"")) return new Promise(function(r){ setTimeout(r, 1500); }).then(function(){ return load(it, tries+1); }); it.bad=true; if(!told){ told=true; try{ toast("一部の文はiPhoneの声で読みます"); }catch(x){} } }); }
+      function(e){ if(e && e.code==="cancelled") throw e; if(tries<1 && !/^(bad_model|bad_gkey|no_credit|spend_cap)$/.test((e&&e.code)||"")) return new Promise(function(r){ setTimeout(r, 1500); }).then(function(){ return load(it, tries+1); }); it.bad=true; if(!told){ told=true; try{ toast("一部の文はiPhoneの声で読みます"); }catch(x){} } }); }
     function need(it){ if(it.p || it.done) return; act++; it.p=load(it, 0).catch(function(){}).then(function(){ act--; it.done=true; ready++; paint(); pump(); }); }
     function pump(){ if(tok!==sheetToken || !useAi) return; while(q<items.length && act<3){ var it=items[q++]; if(it.b || it.p) continue; need(it); } }
     if(useAi) pump(); else items.forEach(function(it){ it.done=true; });
@@ -16564,7 +16844,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
   function pmApplyChat(P, q){ var Q=P.pm; if(!Q) return null; var S=pmbS(), d=todayKey();
     S.talks.push({d:d, q:pmCut(q,300), a:pmCut(P.t,300), b:Q.basis||""}); if(S.talks.length>400) S.talks=S.talks.slice(-400);
     if(Q.notes.length) pmAddNotes(Q.notes, d, "相談");
-    var cn=0; if(Q.cant){ try{ if(!Array.isArray(appState.sayLog)) appState.sayLog=[]; if(!appState.sayLog.some(function(x){ return x && x.ja && pmSim(x.ja, Q.cant.ja)>0.8; })){ appState.sayLog.unshift({id:"s"+Date.now(), d:d, ja:Q.cant.ja, opts:[{en:Q.cant.en, ja:"", why:"相棒との相談から"}], src:"buddy"}); if(appState.sayLog.length>100) appState.sayLog.length=100; cn=appState.sayLog[0].id||1; } }catch(e){} }
+    var cn=0; if(Q.cant){ try{ if(!Array.isArray(appState.sayLog)) appState.sayLog=[]; if(!appState.sayLog.some(function(x){ return x && x.ja && pmSim(x.ja, Q.cant.ja)>0.8; })){ appState.sayLog.unshift({id:"s"+Date.now(), d:d, ja:Q.cant.ja, opts:[{en:Q.cant.en, ja:"", why:"相棒との相談から"}], src:"buddy"}); try{ sldTrim(appState.sayLog); }catch(e){ if(appState.sayLog.length>100) appState.sayLog.length=100; } cn=appState.sayLog[0].id||1; } }catch(e){} }
     var td=null; if(Q.todo){ var same=S.todo.filter(function(x){ return !x.done && pmSim(x.t, Q.todo.t)>0.7; })[0]; if(same){ td=same.id; } else { td="t"+Date.now(); S.todo.push({id:td, d:d, t:Q.todo.t, min:Q.todo.min, b:Q.basis||"", done:0}); var open=S.todo.filter(function(x){ return !x.done; }); if(open.length>3){ open[0].done=-1; } if(S.todo.length>80) S.todo=S.todo.slice(-80); } }
     pmpAt=0; saveStore(); try{ renderMenu(); }catch(e){} return {b:Q.basis||"", td:td, n:Q.notes.length, cn:cn, kb:Q.kb||[]}; }
   function pmChatMsg(m){ var Q=m && m.pm; if(!Q || (!Q.b && !Q.td && !Q.n && !Q.cn && !(Q.kb&&Q.kb.length))) return null; var w=el("div","pmcm");
@@ -17475,7 +17755,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
   if(appState.prefs.lastOpenDay!==todayKey()){ appState.prefs.lastOpenDay=todayKey(); saveStore(); var hr=new Date().getHours(); if(!bdyOn()) toast((hr<11?"おはようございます。":hr<18?"こんにちは。":"こんばんは。")+"今日の表現とメニューです"); }
   else if(wasLive) toast("話していた会話は、会話タブで続けられます");
   window.__appOk=true;
-  abkPersist(); setTimeout(function(){ abkRun("start"); }, 2500);
+  abkPersist(); setTimeout(function(){ abkRun("start"); }, 2500); setTimeout(arcStart, 300);
   document.addEventListener("visibilitychange", function(){ if(document.hidden) abkRun("hide"); });
   window.addEventListener("pagehide", function(){ abkRun("hide"); });
 })();
