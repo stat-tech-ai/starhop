@@ -434,7 +434,7 @@ details.tips[open] summary::before{content:"▾ "}
 .send svg{width:19px;height:19px}
 
 /* Tabs */
-.tabs{flex-shrink:0;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--surface);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs{flex-shrink:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line);background:var(--surface);padding-bottom:env(safe-area-inset-bottom,0px)}
 .tabs button{padding:8px 0 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted);font-weight:600;position:relative}
 .tabs svg{width:22px;height:22px}
 .tabs button[aria-selected="true"]{color:var(--fg)}
@@ -2829,6 +2829,18 @@ html.calm .tmtank .tmwave{animation:none}
 .rdlnext{margin:0;display:grid;gap:8px;border-color:var(--gold)}.rdlnext .rdlsb{margin-top:-4px}.rdlc0{text-align:center}.rdlc0:empty{display:none}
 .rdgs>*{flex-shrink:0}
 .rdgs .rdltp{align-self:flex-start;min-height:36px;padding:6px 14px;border:1px solid var(--line)}.rdltp[hidden]{display:none}
+.rgmlb{margin-bottom:-4px}
+.rgmtl{margin:0;text-align:left;display:grid;gap:4px;color:var(--fg);font:inherit;min-height:68px;padding:12px 14px}.rgmtl b{font-size:17px}.rgmtl span{font-size:12.5px;color:var(--muted)}.rgmtl.on span{color:var(--gold);font-weight:700}
+.rgwr{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 0;border-bottom:1px solid var(--line)}.rgwr .t{flex:1;min-width:0;display:grid;gap:2px;text-align:left;padding:4px 0;border:0;background:none;color:var(--fg);font:inherit}.rgwr b{font-size:14.5px;line-height:1.4;overflow-wrap:anywhere}.rgwr .t span{font-size:12px;color:var(--muted);line-height:1.5}.rgwr .chip{flex:none;min-height:36px}
+.rgmc{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-family:var(--en)}
+.rgmcd{margin:0;display:grid;gap:10px}.rgms{font-family:var(--en);font-size:17px;line-height:1.6;overflow-wrap:anywhere}.rgms b{color:var(--gold)}.rgmj{font-size:15px;line-height:1.6}.rgmt{font-size:15px}.rgmr{font-weight:700}
+.rgmcd .lnk{justify-self:start;min-height:32px}
+.rgmo{display:grid;gap:8px}.rgmop{text-align:left;font:inherit;font-size:14px;line-height:1.55;color:var(--fg);background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-height:48px}.rgmop:disabled{opacity:.6}.rgmop.ok{opacity:1;border-color:var(--gold);background:var(--gold-soft)}.rgmop.ng{opacity:1;border-style:dashed;border-color:var(--muted)}
+.rgmb{justify-self:start;min-height:34px;margin-top:4px}
+.rdthero{display:grid;gap:10px;margin:0}
+.rdtti{font-size:17px;line-height:1.4;overflow-wrap:anywhere}
+#rdtBox .rdltl,#rdtBox .rnw{margin:0}
+.rdlmiss{font-size:12px;color:var(--muted);margin-top:4px}
 /* 読んだ量と、次の点まで */
 .rglh{font-size:14.5px}
 .rglv{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px}.rglv div{display:grid;gap:1px;min-width:0}.rglv span{font-size:11.5px;color:var(--muted)}.rglv b{font-size:16px;font-variant-numeric:tabular-nums}.rglv .m b{font-size:22px;line-height:1.1;color:var(--gold)}.rglv{align-items:end}
@@ -3254,6 +3266,7 @@ html.kbon .lsyhd .sub{display:none}
       </div>
     </section>
 
+    <section class="view pad" id="view-read" hidden><div class="stack" id="rdtBox"></div></section>
     <section class="view pad" id="view-write" hidden>
       <div class="stack">
         <div class="seg" id="wType"><button data-t="email" aria-pressed="true">メール</button><button data-t="diary" aria-pressed="false">日記</button><button data-t="ielts1" aria-pressed="false">Task 1</button><button data-t="ielts2" aria-pressed="false">Task 2</button></div>
@@ -3318,6 +3331,7 @@ html.kbon .lsyhd .sub{display:none}
     <button role="tab" data-view="review" aria-selected="false"><span class="badge" id="tabBadge">3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/></svg>表現帳</button>
     <button role="tab" data-view="growth" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M6 15l4-4 3 3 6-7"/></svg>成長</button>
     <button role="tab" data-view="write" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>書く</button>
+    <button role="tab" data-view="read" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg>読む</button>
   </nav>
 </div>
 
@@ -6253,11 +6267,13 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
       }, gmNetErr)
       .then(function(t){ count(); if(blocked && !t) throw {code:"refused"}; return t; }, function(e){ count(); if(e && e.name==="AbortError") throw {code:"cancelled"}; if(e && e.code) throw e; throw {code:"stream_cut"}; }); // 受け取り中に通信が切れた
   }
-  function gmText(d){ try{ return d.candidates[0].content.parts.map(function(p){ return p.text||""; }).join(""); }catch(e){ return ""; } }
+  function gmText(d){ try{ return d.candidates[0].content.parts.map(function(p){ return p.thought ? "" : p.text||""; }).join(""); }catch(e){ return ""; } }
   function gmParseJson(t){
     try{ return JSON.parse(t); }catch(e){}
     var a=t.indexOf("{"), b=t.lastIndexOf("}");
     if(a>=0 && b>a){ try{ return JSON.parse(t.slice(a,b+1)); }catch(e){} }
+    var c=t.replace(/"(?:[^"\\]|\\[\s\S])*"|,(?=\s*[}\]])/g, function(m){ return m==="," ? "" : m.replace(/\n/g,"\\n").replace(/[\u0000-\u001f]/g," "); }); // 文の中の改行と、余分なカンマだけ直す
+    a=c.indexOf("{"); b=c.lastIndexOf("}"); if(a>=0 && b>a){ try{ return JSON.parse(c.slice(a,b+1)); }catch(e){} }
     throw {code:"invalid_json"};
   }
   // 文字の仕事(解説・添削・取り込みなど)
@@ -6730,7 +6746,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
   function sheetGhost(){ try{ var s=$("sheet"), bg=$("sheetBg"); if(s.hidden || !s.firstChild) return; var r=s.getBoundingClientRect(), g=s.cloneNode(true), gb=bg.cloneNode(false); g.removeAttribute("id"); gb.removeAttribute("id"); g.querySelectorAll("[id]").forEach(function(x){ x.removeAttribute("id"); }); g.classList.remove("sh-in","sh-drag","sh-back"); g.setAttribute("aria-hidden","true"); g.scrollTop=0;
       var off=parseFloat((s.style.transform.match(/translateY\(([-\d.]+)px\)/)||[0,0])[1])||0; g.style.top=(r.top-off)+"px"; g.style.bottom="auto"; g.style.height=r.height+"px"; g.style.transform=off?"translateY("+off+"px)":""; gb.classList.remove("sh-in");
       document.body.appendChild(gb); document.body.appendChild(g); var st=s.scrollTop; g.scrollTop=st; gb.classList.add("sh-ghost"); g.classList.add("sh-ghost"); setTimeout(function(){ g.remove(); gb.remove(); }, 300); }catch(e){} }
-  function closeSheet(){ sheetToken++; sheetGhost(); $("sheet").style.transform=""; $("sheet").hidden=true; $("sheetBg").hidden=true; }
+  function closeSheet(){ sheetToken++; sheetGhost(); $("sheet").style.transform=""; $("sheet").hidden=true; $("sheetBg").hidden=true; try{ rdtRender(); }catch(e){} }
   $("sheetBg").addEventListener("click", closeSheet);
   (function(){ var s=$("sheet"), y0=0, x0=0, t0=0, dy=0, on=false, maybe=false, lastY=0, lastT=0, v=0;
     function typed(){ return Array.prototype.some.call(s.querySelectorAll("textarea,input[type=text],input:not([type])"), function(x){ return x.value && x.value.trim(); }); }
@@ -13039,7 +13055,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
   }
 
   // ================= タブ =================
-  var heads={talk:["Talk","話すほど、表現がたまる"], note:["Today",""], review:["Phrasebook","表現帳:ためた表現と、思い出す復習"], growth:["Growth","ためた表現がレベルになる"], write:["Write",""]};
+  var heads={talk:["Talk","話すほど、表現がたまる"], note:["Today",""], review:["Phrasebook","表現帳:ためた表現と、思い出す復習"], growth:["Growth","ためた表現がレベルになる"], write:["Write",""], read:["Read",""]};
   var navOn=false;
   try{ window.history.replaceState({v:"note"}, ""); navOn=true; }catch(e){}
   window.addEventListener("popstate", function(e){
@@ -13049,7 +13065,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     if(v!=="talk" && gmHoldCancel()) toast("会話タブを離れたので、録音を止めました");
     if(v!=="talk" && phase==="listen"){ cancelListening(); toast("会話タブを離れたので、録音を止めました"); }
     if(navOn && !fromBack){ var cur=document.querySelector('.tabs button[aria-selected="true"]'); if(!cur || cur.dataset.view!==v){ try{ window.history.pushState({v:v}, ""); }catch(e){} } }
-    ["talk","note","review","growth","write"].forEach(function(k){ $("view-"+k).hidden = k!==v; });
+    ["talk","note","review","growth","write","read"].forEach(function(k){ $("view-"+k).hidden = k!==v; }); if(v==="read") rdtRender();
     $("selBar").hidden=true; try{ window.getSelection().removeAllRanges(); }catch(e){}
     if(v==="note"){ renderNote(); setTimeout(function(){ try{ bdyRender(true); bdyAiMaybe(); }catch(e){} }, 80); }
     if(v==="write") setTimeout(function(){ try{ wGrowAll(); }catch(e){} }, 0);
@@ -15541,7 +15557,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
     if(!gmJudgeOn()) return gmJson(promptTxt);
     var ac=window.AbortController ? new AbortController() : null, slow=false, tm=ac ? setTimeout(function(){ slow=true; ac.abort(); }, 150000) : 0;
     return gmFetch({contents:[{role:"user", parts:[{text:promptTxt+"\n\nReply with one JSON object only."}]}], generationConfig:{responseMimeType:"application/json", thinkingConfig:{thinkingLevel:think||"medium"}}}, ac?ac.signal:undefined, GM_JUDGE)
-      .then(function(d){ clearTimeout(tm); return gmParseJson(gmText(d)); }, function(e){ clearTimeout(tm); var code=slow ? "judge_slow" : (e && e.code);
+      .then(function(d){ clearTimeout(tm); try{ return gmParseJson(gmText(d)); }catch(e){ return gmJson(promptTxt); } }, function(e){ clearTimeout(tm); var code=slow ? "judge_slow" : (e && e.code);
         if(!/^(bad_model|no_credit|rate_limited|upstream_error|judge_slow)$/.test(code||"")) throw e; if(code==="bad_model") gm.judgeDown=true;
         toast("高性能のAIが使えなかったので、ふつうのAIで作ります"); return gmJson(promptTxt); });
   }
@@ -15743,9 +15759,9 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
   // ---- 成長タブ:読んだ本数・語数・正答率・速さ ----
   function rdgTotals(){ var S=rdgSt(), o={n:S.tot.n, w:S.tot.w, q:0, ok:0, by:{work:[0,0,0], ielts:[0,0,0], news:[0,0,0]}}; S.log.forEach(function(x){ if(!x) return; o.n++; o.w+=x.w||0; o.q+=x.n||0; o.ok+=x.ok||0; var b=o.by[x.m]||o.by.ielts; b[0]++; b[1]+=x.n||0; b[2]+=x.ok||0; }); return o; }
   function rdgReadSec(){ var s=0, T=(appState.study&&appState.study.t)||{}; Object.keys(T).forEach(function(k){ s+=(T[k]&&T[k].read)||0; }); try{ s+=stAcc.read||0; }catch(e){} return s; }
-  function rdgGrowth(){ var c=$("rdgGrow"); if(!c) return; c.textContent=""; var S=rdgSt(), T=rdgTotals();
+  function rdgGrowth(){ try{ rdtRender(); }catch(e){} var c=$("rdgGrow"); if(!c) return; c.textContent=""; var S=rdgSt(), T=rdgTotals();
     var hd=el("div","rdggh"); hd.appendChild(el("b",null,"長文読解")); var gb=el("button","lnk","長文を読む"); gb.type="button"; gb.addEventListener("click", rdgOpen); hd.appendChild(gb); c.appendChild(hd);
-    if(!T.n){ c.appendChild(el("div","sub","まだ読んでいません。モチの「長文を読む」か、今日のメニューの「長文読解」から始められます。読み終えて答え合わせをした長文の本数と語数がここにたまります。")); return; }
+    if(!T.n){ c.appendChild(el("div","sub","まだ読んでいません。下の「読む」タブから始められます。読み終えて答え合わせをした長文の本数と語数がここにたまります。")); return; }
     var g3=el("div","rdg3"); [[String(T.n),"本","読んだ長文"],[T.w.toLocaleString("en-US"),"","読んだ語数"],[T.q?String(Math.round(T.ok/T.q*100)):"—","%","正答率"]].forEach(function(x){ var d=el("div","card"), b=el("b","rdgbig",x[0]); if(x[1]) b.appendChild(el("small",null,x[1])); d.appendChild(b); d.appendChild(el("span",null,x[2])); g3.appendChild(d); }); c.appendChild(g3); c.appendChild(rnwCard(true)); c.appendChild(rglCard());
     var D=[], mx=1; for(var i=6;i>=0;i--){ var k=dateAdd(-i), w=0; S.log.forEach(function(x){ if(x && x.d===k) w+=x.w||0; }); D.push({k:k, w:w}); if(w>mx) mx=w; }
     c.appendChild(el("div","rdglb","この7日の語数"));
@@ -15896,15 +15912,9 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
   function rdlFit(s, ch){ var N=s.replace(/\s+/g," ").trim(), low=rdlNorm(N), at=0, out=[]; if(low.length!==N.length) return null; for(var i=0;i<ch.length;i++){ var c=rdlNorm(ch[i][0]).replace(/^\/\s*|\s*\/$/g,""); if(!c) continue; while(low.charAt(at)===" ") at++; if(low.substr(at, c.length)!==c) return null; out.push([N.substr(at, c.length), ch[i][1]]); at+=c.length; } return low.slice(at).trim()==="" && out.length ? out : null; }
   // AIの区切りが合わないときの簡単な区切り(コンマ・接続詞・関係詞・前置詞の前)
   function rdlCut(s){ var W=s.split(" "), out=[], c=[]; W.forEach(function(w, i){ if(c.length>=3 && W.length-i>=2 && (/[,;:]$/.test(W[i-1]||"") || /^(and|but|or|because|although|though|while|when|if|that|which|who|whose|where|after|before|since|unless|in|on|at|by|with|from|for|to|into|between|during|through|without|as|than)$/i.test(w))){ out.push([c.join(" "),""]); c=[]; } c.push(w); }); if(c.length) out.push([c.join(" "),""]); return out; }
-  function rdlAnPrompt(S){ return "You are an expert English teacher. Analyse these sentences from a reading passage for a Japanese adult learner (about CEFR "+lvCefr()+", target IELTS "+targetBand()+") who practises slash reading (reading from left to right in sense groups).\n"+S.map(function(t, i){ return (i+1)+". "+t; }).join("\n")
-      +"\nFor EVERY sentence: ch = split it into sense groups of about 2-7 words, breaking before prepositional phrases, conjunctions, relative clauses and to-infinitives and after long subjects. Never split fixed phrases or phrasal verbs. Copy every character of the sentence, including punctuation, so that joining the groups with spaces gives exactly the sentence. Give each group a short Japanese meaning in the English order. s / v = the core subject and main verb of the main clause, copied from the sentence. ja = natural Japanese translation. g = 1 to 3 grammar points that really decide the meaning of this sentence (no trivial ones): t = 文法名(日本語), q = the exact words, x = 日本語1〜2文。なぜその形で、どう読むか, gl = the matching name from the list below or \"\". tip = 前から読むコツを日本語1文(不要なら\"\"). Be accurate; if a structure is ambiguous, say so.\nGrammar list: "+glListTxt()
-      +"\nReply with only JSON: {\"r\":[{\"n\":1,\"ch\":[[\"sense group\",\"意味\"]],\"s\":\"\",\"v\":\"\",\"ja\":\"\",\"g\":[{\"t\":\"\",\"q\":\"\",\"x\":\"\",\"gl\":\"\"}],\"tip\":\"\"}]}"; }
   var rdlAnRun={};
-  function rdlAn(x, i){ if(x.an[i]) return Promise.resolve(x.an[i]); var key=x.k+"#"+i; if(rdlAnRun[key]) return rdlAnRun[key]; var S=rdlSents(x.P.paras[i]);
-    return rdlAnRun[key]=rdgGen(rdlAnPrompt(S), "low").then(function(d){ var R=d && Array.isArray(d.r) ? d.r : []; if(!R.length) throw {code:"invalid_json"};
-      var A=S.map(function(t, n){ var r=R.filter(function(z){ return z && +z.n===n+1; })[0]||{}, ch=(Array.isArray(r.ch)?r.ch:[]).filter(Array.isArray).map(function(c){ return [String(c[0]||""), sTxt(c[1],80)]; }), f=rdlFit(t, ch);
-        return {t:t, ch:f||rdlCut(t), s:sTxt(r.s,160), v:sTxt(r.v,80), ja:sTxt(r.ja,500), tip:sTxt(r.tip,200), g:(Array.isArray(r.g)?r.g:[]).filter(function(z){ return z && z.t && z.x; }).slice(0,3).map(function(z){ var gl=""; try{ gl=z.gl && glFind(z.gl) ? glFind(z.gl).t : ""; }catch(e){} return {t:sTxt(z.t,60), q:sTxt(z.q,160), x:sTxt(z.x,400), gl:gl}; })}; });
-      if(A.filter(function(a){ return a.ja || a.g.length; }).length*2<A.length) throw {code:"invalid_json"}; x.an[i]=A; rdlTouch(x); return A; }).then(function(v){ delete rdlAnRun[key]; return v; }, function(e){ delete rdlAnRun[key]; throw e; }); }
+  function rdlAn(x, i){ if(x.an[i] && !rdxPart(x.an[i])) return Promise.resolve(x.an[i]); var key=x.k+"#"+i; if(rdlAnRun[key]) return rdlAnRun[key];
+    return rdlAnRun[key]=rdxMake(rdlSents(x.P.paras[i]), x.an[i]).then(function(A){ delete rdlAnRun[key]; x.an[i]=A; rdlTouch(x); return A; }, function(e){ delete rdlAnRun[key]; throw e; }); }
   function rdlSlash(x){ var S=rdgSt(), pf=S.pref; if(!rdlObj(pf.sl)) pf.sl={s:1, j:1, g:0};
     openSheet(function(s, tok){ stMark("read", tok); s.classList.add("rdgs"); rdlHead(s, x, "しくみを読む"); var bar=el("div","rdlbar"), tx=el("div","rdgtx rdlsl"); [["s","スラッシュ"],["j","かたまりの訳"],["g","文法"]].forEach(function(o){ var c=el("button","chip"+(pf.sl[o[0]]?" on":""),o[1]); c.type="button"; c.setAttribute("aria-pressed", String(!!pf.sl[o[0]])); c.addEventListener("click", function(){ pf.sl[o[0]]=pf.sl[o[0]]?0:1; saveStore(); c.classList.toggle("on", !!pf.sl[o[0]]); c.setAttribute("aria-pressed", String(!!pf.sl[o[0]])); cls(); if(o[0]==="g") tx.querySelectorAll(".rdlgx").forEach(function(g){ g.hidden=!pf.sl.g; }); }); bar.appendChild(c); }); s.appendChild(bar);
       function cls(){ tx.classList.toggle("sl", !!pf.sl.s); tx.classList.toggle("jj", !!pf.sl.j); } cls();
@@ -15913,13 +15923,13 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
       function plain(b, i, m){ b.textContent=""; b.appendChild(rdgPara(x.P.paras[i], i, x.P, {})); if(m) b.appendChild(el("div","sub rdlwt",m)); }
       function fill(b, A){ b.textContent=""; A.forEach(function(a){ var q=el("div","rdlsn"); q.dataset.rs=a.t; var l=el("div","rdgp rdlen2"); l.setAttribute("lang","en"); a.ch.forEach(function(c, k){ var sp=el("span","rdlc"), e=el("span","e"); rdgWordsInto(e, c[0]); if(k<a.ch.length-1){ var sl=el("span","rdlx"," ／"), nb=el("span","rdlnb"), lw=e.querySelectorAll(".rdgwd"), z=lw[lw.length-1]||e.lastChild; sl.setAttribute("aria-hidden","true"); while(z){ var zn=z.nextSibling; nb.appendChild(z); z=zn; } nb.appendChild(sl); e.appendChild(nb); } sp.appendChild(e); if(c[1]){ var j=el("span","j",c[1]); j.setAttribute("lang","ja"); sp.appendChild(j); } l.appendChild(sp); l.appendChild(document.createTextNode(" ")); }); q.appendChild(l);
           var gx=el("div","rdlgx"); gx.hidden=!pf.sl.g; if(a.s||a.v){ var sv=el("div","rdlsv"); [["主語",a.s],["動詞",a.v]].forEach(function(z){ if(!z[1]) return; var d=el("div",null); d.appendChild(el("i",null,z[0])); var t=el("b",null,z[1]); t.setAttribute("lang","en"); d.appendChild(t); sv.appendChild(d); }); gx.appendChild(sv); }
-          a.g.forEach(function(g){ var d=el("div","rdlg"); d.appendChild(el("b",null,g.t)); if(g.q){ var qq=el("span","q",g.q); qq.setAttribute("lang","en"); d.appendChild(qq); } d.appendChild(el("p",null,g.x)); if(g.gl){ var gb=el("button","lnk","この文法を練習する ›"); gb.type="button"; gb.addEventListener("click", function(){ glOpen(g.gl); }); d.appendChild(gb); } gx.appendChild(d); });
-          if(a.tip) gx.appendChild(el("div","rdltip","読むコツ:"+a.tip)); if(a.ja) gx.appendChild(el("div","rdlsj",a.ja));
+          a.g.forEach(function(g){ var d=el("div","rdlg"); d.appendChild(el("b",null,g.t)); if(g.q){ var qq=el("span","q",g.q); qq.setAttribute("lang","en"); d.appendChild(qq); } d.appendChild(el("p",null,g.x)); if(g.gl){ var gb=el("button","lnk","この文法を練習する ›"); gb.type="button"; gb.addEventListener("click", function(){ glOpen(g.gl); }); d.appendChild(gb); } d.appendChild(rgmBtn(x, a, g)); gx.appendChild(d); });
+          if(a.m) q.appendChild(el("div","rdlmiss","この文の解説はまだ作れていません")); if(a.tip) gx.appendChild(el("div","rdltip","読むコツ:"+a.tip)); if(a.ja) gx.appendChild(el("div","rdlsj",a.ja));
           var tl=el("div","rdlst2"), gb2=el("button","lnk","文法と訳"); gb2.type="button"; gb2.addEventListener("click", function(){ gx.hidden=!gx.hidden; }); tl.appendChild(gb2); var sp2=el("button","mini"); sp2.type="button"; sp2.innerHTML=ICON_SPEAK; sp2.setAttribute("aria-label","この文を読み上げ"); sp2.addEventListener("click", function(){ unlockTts(); speak(a.t); }); tl.appendChild(sp2); if(gx.childNodes.length) q.appendChild(tl); q.appendChild(gx); b.appendChild(q); }); }
       var ft=el("div","stack"); s.appendChild(ft); var need=x.P.paras.map(function(p, i){ return i; }).filter(function(i){ return !x.an[i]; });
-      function finish(){ ft.textContent=""; if(tok!==sheetToken) return; if(need.some(function(i){ return !x.an[i]; })){ var r=el("button","btn ghost","残りの段落をもう一度作る"); r.type="button"; r.addEventListener("click", function(){ need=need.filter(function(i){ return !x.an[i]; }); run(); }); ft.appendChild(r); } rdlDoneBtn(ft, x, "slash", "読めた"); }
+      function finish(){ ft.textContent=""; if(tok!==sheetToken) return; var bad=x.P.paras.map(function(p, i){ return i; }).filter(function(i){ return !x.an[i] || rdxPart(x.an[i]); }); if(bad.length && aiLive()){ var r=el("button","btn ghost","足りない所をもう一度作る"); r.type="button"; r.addEventListener("click", function(){ need=bad; run(); }); ft.appendChild(r); } rdlDoneBtn(ft, x, "slash", "読めた"); }
       function run(){ ft.textContent=""; if(!aiLive()){ ft.appendChild(el("div","card empty",NOAI()+"、スラッシュと文法を作れません。")); return; } var q=need.slice(), n=need.length, dn=0, live=0, pg=el("div","sub rdgsm","全文を調べています(0/"+n+" 段落)。できた段落から読めます"); ft.appendChild(pg);
-        function one(){ if(tok!==sheetToken) return; if(!q.length){ if(!live) finish(); return; } var i=q.shift(); live++; plain(slots[i], i, "スラッシュと文法を作っています…"); rdlAn(x, i).then(function(A){ if(tok===sheetToken) fill(slots[i], A); }, function(e){ if(tok===sheetToken) plain(slots[i], i, "作れませんでした("+(e&&e.code==="invalid_json"?"形が崩れていました":aiError(e))+")"); }).then(function(){ live--; dn++; pg.textContent="全文を調べています("+dn+"/"+n+" 段落)。できた段落から読めます"; one(); }); }
+        function one(){ if(tok!==sheetToken) return; if(!q.length){ if(!live) finish(); return; } var i=q.shift(); live++; if(!x.an[i]) plain(slots[i], i, "スラッシュと文法を作っています…"); rdlAn(x, i).then(function(A){ if(tok===sheetToken) fill(slots[i], A); }, function(e){ if(tok===sheetToken && !x.an[i]) plain(slots[i], i, "作れませんでした("+rdxWhy(e)+")"); }).then(function(){ live--; dn++; pg.textContent="全文を調べています("+dn+"/"+n+" 段落)。できた段落から読めます"; one(); }); }
         one(); one(); }
       if(need.length) run(); else finish(); closeBtn(s); }); }
   // ---- 速く読む ----
@@ -16030,10 +16040,133 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
       var P=rglPace(), box=el("div","rglt"); T.forEach(function(x){ var r=rglNeed(c, x), d=el("div","r"), t=el("div","t"); d.appendChild(el("b",null,b1f(x))); t.appendChild(el("span","q","あと"+rglR(r))); var s=[]; if(x===nl) s.push(rglCefr(x)+"に届く点"); if(x===tg) s.push("目標"); s.push("5回ずつ読むと "+rglBooks(r, W*5)); if(P>50){ var m=[r[0]/P/30, r[1]/P/30]; s.push(m[1]>=60?"今のペースで "+(m[0]<12?Math.max(1,Math.round(m[0]))+"か月":Math.round(m[0]/12)+"年")+"以上":"今のペースで "+Math.max(1,Math.round(m[0]))+"〜"+Math.max(2,Math.round(m[1]))+"か月"); } t.appendChild(el("span",null,s.join(" ・ "))); d.appendChild(t); box.appendChild(d); }); b.appendChild(box);
       if(!T.length) b.appendChild(el("div","rnws","目標の点に届いています。")); }
     var nb=c.v==null?5:Math.min(9, c.v+0.5), f=el("div","rglf"); f.appendChild(el("span","h","50本読むと(1本 約"+W+"語)")); [[1,"1回ずつ"],[5,"5回ずつ"]].forEach(function(z){ var d=el("div"); d.appendChild(el("span",null,z[1]+"("+rglN(W*50*z[0])+"語)")); d.appendChild(el("b",null,rglUp(W*50*z[0], nb))); f.appendChild(d); }); b.appendChild(f);
-    var O=rglOwn(); if(O) b.appendChild(el("div","rnws","あなたの記録:はじめの40問 "+b1f(O.a)+" → 今 "+b1f(O.b)+"(読んだ量 "+rglN(O.w)+"語)"));
+    var O=rglOwn(); if(O) b.appendChild(el("div","rnws","あなたの記録:はじめの40問 "+b1f(O.a)+" → 今 "+b1f(O.b)+"(読んだ量 "+rglN(O.w)+"語)"+(O.w<100000?"。まだ±0.5ほどゆれます":"")));
     var de=document.createElement("details"); de.className="rdlde"; de.appendChild(el("summary",null,"この数字の根拠")); ["語数の見込みは、アプリで計算した幅の広い目安です。読んだ語数とIELTSの読解の点を直接くらべた研究は見つかっていません。","少ない方は、設問・文法・読み直しまでやる読み方で、このアプリの到達時間の目安(0.5上がるのに150時間〜)の4分の1を読解にあてた計算です。","多い方は、読むだけの場合です。やさしい本を読み続けた日本の学生30人では、約30万語から差がはっきりし、伸びは10万語でTOEIC 9〜18点ほどでした(Nishizawa ほか 2009)。","速さは先に変わります。26本を5回ずつ読んだ13人は、初めての文でも1分に45語速くなりました(1回ずつの13人は7語。Chang & Millett 2013)。"].forEach(function(t){ de.appendChild(el("p",null,t)); }); b.appendChild(de); return b; }
   // 六角形の図の「長文読解」:その日までの、はじめて解いた40問分(20問から)
   function rglAt(asOf){ if(!asOf) return rnwNow(); return rnwCalc(rdgSt().log.filter(function(x){ return x && isDay(x.d) && x.n>0 && !x.nos && x.d<=asOf && keyDiff(asOf, x.d)<=RNW_DAYS; })); }
+
+  // ================= スラッシュと文法の作り方(rdx)=================
+  // AIの返事の形が少しちがっても読み取る。足りない文だけ、別の頼み方で作り直す。
+  //   1 高性能のAIに、形を決めて(JSONの型つき)頼む → 2 足りない文だけ、3文ずつ、行で書く形で頼む → 3 それでも足りなければ、ふつうのAIに行の形で頼む
+  // 1文でもできたら残す。できなかった文は m=1 を付け、英文だけを見せる(あとで、その文だけ作り直せる)
+  var RDX_SCHEMA=(function(){ var s={type:"string"}, a=function(p){ return {type:"array", items:{type:"object", properties:p, required:Object.keys(p)}}; };
+    return {type:"object", properties:{r:a({n:{type:"integer"}, ch:a({e:s, j:s}), s:s, v:s, ja:s, g:a({t:s, q:s, x:s, gl:s}), tip:s})}, required:["r"]}; })(), rdxPlain=false;
+  function rdxHead(S){ return "You are an expert English teacher. Analyse these sentences from a reading passage for a Japanese adult learner (about CEFR "+lvCefr()+", target IELTS "+targetBand()+") who practises slash reading (reading from left to right in sense groups).\n"+S.map(function(t, i){ return (i+1)+". "+t; }).join("\n")
+      +"\nFor EVERY sentence: split it into sense groups of about 2-7 words, breaking before prepositional phrases, conjunctions, relative clauses and to-infinitives and after long subjects. Never split fixed phrases or phrasal verbs. Copy every character of the sentence, including punctuation, so that joining the groups with spaces gives exactly the sentence. Give each group a short Japanese meaning in the English order. Also give the core subject and main verb of the main clause (copied from the sentence), a natural Japanese translation, 1 to 3 grammar points that really decide the meaning of this sentence (no trivial ones; 日本語1〜2文で、なぜその形で、どう読むか), and one tip in Japanese for reading it from the front (empty if not needed). Be accurate; if a structure is ambiguous, say so.\nGrammar list: "+glListTxt()+"\n"; }
+  function rdxJsonPrompt(S){ return rdxHead(S)+"Keys: n = sentence number, ch = sense groups (e = English, j = 日本語), s = subject, v = verb, ja = translation, g = grammar points (t = 文法名(日本語), q = the exact words, x = 説明, gl = the matching name from the grammar list or \"\"), tip.\nReply with only JSON: {\"r\":[{\"n\":1,\"ch\":[{\"e\":\"sense group\",\"j\":\"意味\"}],\"s\":\"\",\"v\":\"\",\"ja\":\"\",\"g\":[{\"t\":\"\",\"q\":\"\",\"x\":\"\",\"gl\":\"\"}],\"tip\":\"\"}]}"; }
+  function rdxLinePrompt(S){ return rdxHead(S)+"Reply in plain text only, no JSON, no Markdown. Write one block for each sentence, exactly in this form (one item per line, parts separated by \" | \"):\n#1\nC: sense group | 意味\nC: next sense group | 意味\nS: subject\nV: verb\nJA: 自然な日本語訳\nG: 文法名(日本語) | the exact words | 説明 | matching name from the grammar list\nTIP: 読むコツ\n#2\n..."; }
+  function rdxStr(v){ return typeof v==="string" ? v : typeof v==="number" ? String(v) : ""; }
+  function rdxPair(c){ if(Array.isArray(c)) return [rdxStr(c[0]), rdxStr(c[1])]; if(rdlObj(c)){ var v=Object.keys(c).map(function(k){ return rdxStr(c[k]); }).filter(Boolean), e=rdxStr(c.e)||v.filter(function(t){ return !hasJapanese(t); })[0]||"", j=rdxStr(c.j)||v.filter(hasJapanese)[0]||""; return [e, j]; } return [rdxStr(c), ""]; }
+  // 返事(読めたJSON)から、文ごとの行を取り出す
+  function rdxRows(d){ var R=null; if(Array.isArray(d)) R=d.length===1 && rdlObj(d[0]) && Array.isArray(d[0].r) ? d[0].r : d; else if(rdlObj(d)){ if(Array.isArray(d.r)) R=d.r; else if(d.ch || d.ja) R=[d]; else Object.keys(d).forEach(function(k){ if(!R && Array.isArray(d[k]) && rdlObj(d[k][0])) R=d[k]; }); if(!R && rdlObj(d.r)) R=d.r.ch||d.r.ja ? [d.r] : Object.keys(d.r).map(function(k){ var z=d.r[k]; if(rdlObj(z) && z.n==null) z.n=k; return z; }); }
+    return (R||[]).filter(rdlObj).map(function(r){ var ch=Array.isArray(r.ch)?r.ch:[]; if(ch.length>1 && ch.every(function(c){ return typeof c==="string"; }) && hasJapanese(ch[1])){ var q=[]; for(var i=0;i<ch.length;i+=2) q.push([ch[i], ch[i+1]||""]); ch=q; }
+      return {n:parseInt(r.n,10), ch:ch.map(rdxPair), s:r.s, v:r.v, ja:r.ja, tip:r.tip, g:(Array.isArray(r.g)?r.g:rdlObj(r.g)?[r.g]:[]).filter(rdlObj)}; }); }
+  // JSONとして読めない返事(かっこの抜け・途中で切れた)から、読める所だけ拾う
+  function rdxSalvage(t){ var out=[], P=String(t||"").split(/"n"\s*:\s*"?(?=\d)/).slice(1), STR='"((?:[^"\\\\]|\\\\.|"(?!\\s*[,}\\]:]))*)"';
+    function un(v){ try{ return JSON.parse('"'+v.replace(/\\.|"|[\u0000-\u001f]/g, function(m){ return m==='"' ? '\\"' : m.length===2 ? m : " "; })+'"'); }catch(e){ return v; } }
+    function f(p, k){ var m=p.match(new RegExp('"'+k+'"\\s*:\\s*'+STR+'\\s*(?=[,}\\]])')); return m ? un(m[1]) : ""; }
+    P.forEach(function(p){ var gi=p.search(/"g"\s*:/), g=[], ch=[], a=gi<0?p:p.slice(0, gi), b=gi<0?"":p.slice(gi), m, re=new RegExp('(?:\\[\\s*|"e"\\s*:\\s*)'+STR+'\\s*,\\s*(?:"j"\\s*:\\s*)?'+STR+'\\s*(?=[}\\]])',"g"); while((m=re.exec(a))) ch.push([un(m[1]), un(m[2])]);
+      b.split(/(?="t"\s*:)/).slice(1).forEach(function(z){ var o={t:f(z,"t"), q:f(z,"q"), x:f(z,"x"), gl:f(z,"gl")}; if(o.t && o.x) g.push(o); });
+      out.push({n:parseInt(p,10), ch:ch, s:f(a,"s"), v:f(a,"v"), ja:f(p,"ja"), tip:f(p,"tip"), g:g}); });
+    return out; }
+  // 行で書かれた返事を読む
+  function rdxLines(t){ var out=[], r=null; String(t||"").split(/\r?\n/).forEach(function(l){ l=l.replace(/^[\s>*`-]+/,"").replace(/\*\*/g,"").trim(); var m=l.match(/^#+\s*(\d+)/); if(m){ r={n:+m[1], ch:[], s:"", v:"", ja:"", tip:"", g:[]}; out.push(r); return; }
+      m=l.match(/^(C|SV|S|V|JA|G|TIP)\s*[::]\s*(.*)$/i); if(!m || !r) return; var p=m[2].split(/\s*[||]\s*/), k=m[1].toUpperCase(); if(!m[2].trim()) return;
+      if(k==="C") r.ch.push([p[0], p[1]||""]); else if(k==="G"){ if(p[0] && p[2]) r.g.push({t:p[0], q:p[1], x:p[2], gl:p[3]||""}); else if(p[0] && p[1]) r.g.push({t:p[0], q:"", x:p[1], gl:""}); } else if(k==="S") r.s=m[2]; else if(k==="V") r.v=m[2]; else if(k==="JA") r.ja=m[2]; else if(k==="TIP") r.tip=/^(なし|不要|none|-|\(.*\))$/i.test(m[2])?"":m[2]; });
+    return out; }
+  // 行を文に合わせる。番号が合えば番号で、番号がおかしくて数が同じなら順番で
+  function rdxFit(S, R){ var ns=R.map(function(r){ return r.n; }), z=ns.indexOf(0)>=0?1:0, seen={}, good=R.length>0 && ns.every(function(n){ var k=n+z, y=k>=1 && k<=S.length && !seen[k]; seen[k]=1; return y; });
+    return S.map(function(t, i){ var r=good ? R.filter(function(q){ return q.n+z===i+1; })[0] : R.length===S.length ? R[i] : null; if(!r) return null;
+      var ja=sTxt(r.ja,500), g=r.g.filter(function(q){ return q.t && q.x; }).slice(0,3).map(function(q){ var gl=""; try{ var h=q.gl && glFind(rdxStr(q.gl)); gl=h ? h.t : ""; }catch(e){} return {t:sTxt(q.t,60), q:sTxt(q.q,160), x:sTxt(q.x,400), gl:gl}; }); if(!ja && !g.length) return null;
+      return {t:t, ch:rdlFit(t, r.ch.map(function(c){ return [c[0], sTxt(c[1],80)]; }))||rdlCut(t), s:sTxt(r.s,160), v:sTxt(r.v,80), ja:ja, tip:sTxt(r.tip,200), g:g}; }); }
+  // AIに1回頼む。how: "json"=形を決めて / "line"=行で。返すのは文ごとの行。読めなければ {code:"invalid_json", why}
+  function rdxAsk(S, how, lite){ var pr=how==="json"?rdxJsonPrompt(S):rdxLinePrompt(S); if(!gmWanted() || (AI.mode==="live" && AI.sample)) return rdgGen(rdxJsonPrompt(S), "low").then(rdxRows);
+    var ac=window.AbortController ? new AbortController() : null, slow=false, tm=ac ? setTimeout(function(){ slow=true; ac.abort(); }, 120000) : 0, cf=how==="json" ? {responseMimeType:"application/json", responseJsonSchema:RDX_SCHEMA} : {}; if(!lite) cf.thinkingConfig={thinkingLevel:"low"};
+    return gmFetch({contents:[{role:"user", parts:[{text:pr}]}], generationConfig:cf}, ac?ac.signal:undefined, lite?undefined:GM_JUDGE).then(function(d){ clearTimeout(tm); var t=gmText(d), R=[], c=((d && d.candidates)||[])[0]||{}; if(how==="json"){ try{ R=rdxRows(gmParseJson(t)); }catch(e){ R=rdxSalvage(t); } } else { R=rdxLines(t); if(!R.length && /[{\[]/.test(t)){ try{ R=rdxRows(gmParseJson(t)); }catch(e){ R=rdxSalvage(t); } } }
+        if(!R.length) throw {code:"invalid_json", why:c.finishReason && c.finishReason!=="STOP" ? String(c.finishReason).slice(0,30) : t ? "形" : "空"}; return R; },
+      function(e){ clearTimeout(tm); throw slow ? {code:"judge_slow"} : e; }); }
+  function rdxMake(S, old){ var A=S.map(function(t, i){ var o=old && old[i]; return o && !o.m && o.t===t ? o : null; }), err=null, gm1=gmWanted() && !(AI.mode==="live" && AI.sample), hi=gm1 && gmJudgeOn(), steps=!gm1 ? [["json",0,99],["json",0,3]] : hi ? [["json",0,99],["line",0,3],["line",1,3]] : [["json",1,99],["line",1,3]]; if(gm1 && rdxPlain) steps.shift();
+    function left(){ return S.map(function(t, i){ return i; }).filter(function(i){ return !A[i]; }); }
+    function step(){ var I=left(); if(!I.length || !steps.length) return Promise.resolve(); var q=steps.shift(), G=[]; for(var i=0;i<I.length;i+=q[2]) G.push(I.slice(i, i+q[2]));
+      function grp(){ var g=G.shift(); if(!g) return Promise.resolve(); var T=g.map(function(i){ return S[i]; }); return rdxAsk(T, q[0], q[1]).then(function(R){ rdxFit(T, R).forEach(function(a, k){ if(a) A[g[k]]=a; }); }, function(e){ var c=(e && e.code)||"error"; err=e;
+            if(c==="invalid_json") return; if(gm1 && q[0]==="json" && (e.status===400 || (c==="bad_model" && e.status!==404))){ rdxPlain=true; return; } // 形を決める頼み方が使えないとき
+            if(!/^(bad_model|no_credit|rate_limited|upstream_error|judge_slow)$/.test(c)){ steps=[]; G=[]; return; }
+            if(c==="bad_model" && !q[1]) gm.judgeDown=true; if(!q[1] && gm1){ steps=steps.filter(function(z){ return z[1]; }); G=[]; if(!steps.length) steps=[["line",1,3]]; } }).then(grp); }
+      return grp().then(step); }
+    return step().then(function(){ if(!A.some(Boolean)) throw err||{code:"invalid_json", why:"形"}; return A.map(function(a, i){ return a || {t:S[i], ch:rdlCut(S[i]), s:"", v:"", ja:"", tip:"", g:[], m:1}; }); }); }
+  function rdxPart(A){ return !!A && A.some(function(a){ return a.m; }); }
+  function rdxWhy(e){ return e && e.code==="invalid_json" ? "AIの返事を読み取れませんでした"+(e.why?":"+e.why:"") : aiError(e); }
+  // ================= 読むタブ(rdt)=================
+  function rdtRender(){ var v=$("view-read"), s=$("rdtBox"); if(!v || !s || v.hidden) return; var S=rdgSt(), cur=S.cur, top=v.scrollTop; s.textContent="";
+    var c=el("div","card rdthero"), go=el("button","btn hot"); go.type="button";
+    if(cur && cur.P && !cur.done && isDay(cur.d) && keyDiff(todayKey(), cur.d)<=7){ c.appendChild(el("div","rdglb","読みかけ")); var t=el("b","rdtti",cur.P.title); t.setAttribute("lang","en"); c.appendChild(t); go.textContent="続きから読む"; go.addEventListener("click", function(){ openSheet(function(sh, tok){ stMark("read", tok); rdgRun(cur, sh, tok); }); }); c.appendChild(go); var nb=el("button","btn ghost","新しい長文にする"); nb.type="button"; nb.addEventListener("click", rdgOpen); c.appendChild(nb); }
+    else { var n=rdgToday(); c.appendChild(el("b","rdtti","長文読解")); c.appendChild(el("div","sub",n?"今日 "+n+"本 読みました":"仕事・IELTS・ニュースから選べます")); go.textContent=n?"もう1本読む":"長文を読む"; go.addEventListener("click", rdgOpen); c.appendChild(go); }
+    s.appendChild(c); rgmBox(s); rdlTop(s);
+    var g=el("div","rdltools"); [["必須の単語帳","単語",wdkHome],["聞く練習","IELTS形式",function(){ c1hOpenLr("L"); }]].forEach(function(z){ var b=el("button","card rdltl"); b.type="button"; b.appendChild(el("b",null,z[0])); b.appendChild(el("span",null,z[1])); b.addEventListener("click", function(){ z[2](); }); g.appendChild(b); }); s.appendChild(g);
+    if(S.log.length){ s.appendChild(rnwCard(false)); s.appendChild(rglCard()); } v.scrollTop=top; }
+
+  // ================= 長文で出会った単語と文法をまとめて練習(rgm)=================
+  // 単語:長文で調べた語・長文から表現帳に入れた語を集め、必須の単語帳(wdk)のめくる練習で回す。練習を始めた語は単語帳に入る(長文の印つき)
+  // 文法:「しくみを読む」で「あとで練習」を押したもの。appState.rgm={L:[{k,t,gl,q,x,s(文),ja,p(長文の題),pid,d, st(段0〜6),due,last,ng, qs:[{e,o:[正しい訳,ちがう訳,ちがう訳],w}], qi}]}
+  //   1つにつき「出会った文を読み直す → 同じ文法の新しい文で、意味を選ぶ」。間隔は単語帳と同じ(1・3・7・14・30・60日)。まちがえたら翌日
+  // 費用:文法の問題は最初の1回だけAIが作る(5つで約3円の見積もり)。2回目から0円。レベル・XPには入れない
+  var RGM_MAX=300, RGM_N=5, rgmBusy=null;
+  function rgwList(){ var out=[], seen={}; function put(w, ja, s, own){ var k=wdkBase(w); if(!k || seen[k]) return; seen[k]=1; out.push({w:w, ja:ja||"", s:s||"", x:wdkFind(w), own:own||null}); }
+    rdlList().forEach(function(x){ x.unk.slice().reverse().forEach(function(u){ put(u.w, u.ja, u.s, x); }); }); var c=rdgSt().cur; if(c && c.st && Array.isArray(c.st.unk)) c.st.unk.forEach(function(u){ if(u && u.w) put(u.w, u.ja, u.s); });
+    (appState.savedPhrases||[]).forEach(function(p){ if(p && p.src==="長文読解") put(p.phrase, p.ja===VOC_NOJA?"":p.ja, ""); }); wdkSt().L.forEach(function(x){ if(x.r) put(x.w, x.ja, x.sr); }); return out; }
+  function rgwPlan(more){ var t=todayKey(), L=rgwList(), R=L.filter(function(z){ return z.x && z.x.due && z.x.due<=t; }), N=L.filter(function(z){ return !z.x || !z.x.due; }), room=more?wdkSt().n:Math.max(0, wdkSt().n-wdkDay().nw); return {rv:R.slice(0,WDK_CAP), nw:N.slice(0,room), left:N.length, all:L.length}; }
+  function rgwGo(P){ var Q=[]; P.rv.concat(P.nw).forEach(function(z){ if(!z.x) wdkPut(z.w, {r:1}, {ja:z.ja}); var x=wdkFind(z.w); if(!x) return; x.r=1; if(!x.sr && z.s) x.sr=z.s; Q.push(x); }); saveStore(); if(Q.length) wdkRun(Q); }
+  function rgwHome(){ openSheet(function(s, tok){ stMark("read", tok); s.classList.add("rdgs"); s.appendChild(el("h3",null,"長文の単語")); var top=el("div","stack"), box=el("div","rdllist"), lim=60; s.appendChild(top); s.appendChild(box);
+      function draw(){ top.textContent=""; box.textContent=""; var P=rgwPlan(), n=P.rv.length+P.nw.length, L=rgwList();
+        if(!L.length){ box.appendChild(el("div","card empty","まだありません。長文の中の語を長押しすると、ここに集まります。")); return; }
+        var go=el("button","btn hot",n?"練習する "+n+"語":P.left?"もう"+Math.min(wdkSt().n,P.left)+"語 進める":"今日の分は終わり"); go.type="button"; go.disabled=!n && !P.left; go.addEventListener("click", function(){ rgwGo(n?P:rgwPlan(true)); }); top.appendChild(go); top.appendChild(el("div","sub rdgsm",[P.rv.length?"復習 "+P.rv.length:"", P.nw.length?"新しい語 "+P.nw.length:"", "ぜんぶで "+L.length+"語"].filter(Boolean).join(" ・ ")));
+        L.slice(0,lim).forEach(function(z){ var r=el("div","rgwr"), t=el(z.x?"button":"div","t"), b=el("b",null,z.w); b.setAttribute("lang","en"); t.appendChild(b); t.appendChild(el("span",null,(z.x&&z.x.ja)||z.ja||"意味は練習のときに出ます")); r.appendChild(t); if(z.x){ t.type="button"; t.addEventListener("click", function(){ wdkOne(z.x); }); r.appendChild(wdkDots(z.x)); }
+          else if(z.own){ var d=el("button","mini rdgx","×"); d.type="button"; d.setAttribute("aria-label", z.w+" を外す"); d.addEventListener("click", function(){ var k=wdkBase(z.w); rdlList().forEach(function(o){ var a=o.unk.length; for(var i=a-1;i>=0;i--) if(wdkBase(o.unk[i].w)===k) o.unk.splice(i,1); if(o.unk.length!==a) rdlTouch(o); }); saveStore(); draw(); }); r.appendChild(d); } box.appendChild(r); });
+        if(L.length>lim){ var m=el("button","btn ghost","もっと見る("+(L.length-lim)+")"); m.type="button"; m.addEventListener("click", function(){ lim+=100; draw(); }); box.appendChild(m); } }
+      draw(); closeBtn(s); }); }
+  // ---- 文法 ----
+  function rgmSt(){ var o=appState.rgm; if(!rdlObj(o)) o=appState.rgm={}; if(o._ok) return o; Object.defineProperty(o, "_ok", {value:1, enumerable:false}); o.L=(Array.isArray(o.L)?o.L:[]).filter(function(g){ if(!rdlObj(g) || typeof g.k!=="string" || typeof g.t!=="string" || typeof g.s!=="string") return false; ["q","x","ja","gl","p","pid"].forEach(function(f){ g[f]=g[f]==null?"":String(g[f]); }); g.st=Math.max(0, Math.min(6, Math.round(+g.st||0))); if(g.due && !isDay(g.due)) g.due=todayKey(); g.qs=(Array.isArray(g.qs)?g.qs:[]).filter(rgmQok); return true; }); return o; }
+  function rgmQok(q){ return rdlObj(q) && typeof q.e==="string" && Array.isArray(q.o) && q.o.length===3 && q.o.every(function(z){ return typeof z==="string" && z; }) && q.o[0]!==q.o[1] && q.o[0]!==q.o[2] && q.o[1]!==q.o[2]; }
+  function rgmKey(s, g){ return s.slice(0,80)+"|"+g.t; }
+  function rgmFind(s, g){ var k=rgmKey(s, g); return rgmSt().L.filter(function(z){ return z.k===k; })[0]||null; }
+  function rgmAdd(x, a, g){ var S=rgmSt(); if(rgmFind(a.t, g)) return true; if(S.L.length>=RGM_MAX){ toast("文法の練習は"+RGM_MAX+"個までです。覚えたものを外すと入れられます"); return false; } S.L.push({k:rgmKey(a.t, g), t:g.t, gl:g.gl||"", q:g.q||"", x:g.x, s:a.t, ja:a.ja||"", p:x.P.title, pid:x.id, d:todayKey(), st:0, qs:[], qi:0}); saveStore(); return true; }
+  function rgmDrop(g){ var S=rgmSt(); S.L=S.L.filter(function(z){ return z!==g; }); saveStore(); }
+  function rgmBtn(x, a, g){ var b=el("button","chip rgmb"); b.type="button"; function d(){ var on=!!rgmFind(a.t, g); b.textContent=on?"✓ 練習に入れた":"＋ あとで練習"; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); } b.addEventListener("click", function(){ var f=rgmFind(a.t, g); if(f){ if(f.last){ toast("練習の記録があるので、「長文の文法」の一覧から外せます"); return; } rgmDrop(f); } else if(rgmAdd(x, a, g)) toast("「読む」タブの「長文の文法」に入れました"); d(); }); d(); return b; }
+  function rgmPlan(){ var t=todayKey(), L=rgmSt().L, R=L.filter(function(g){ return g.due && g.due<=t; }).sort(function(a,b){ return a.due<b.due?-1:1; }), N=L.filter(function(g){ return !g.due; }); return R.concat(N).slice(0,RGM_N); }
+  function rgmLeft(){ var t=todayKey(); return rgmSt().L.filter(function(g){ return !g.due || g.due<=t; }).length; }
+  // 長文に出てきて、まだ入れていない文法(多い順)
+  function rgmMore(){ var M={}, out=[]; rdlList().forEach(function(x){ Object.keys(x.an).forEach(function(i){ (Array.isArray(x.an[i])?x.an[i]:[]).forEach(function(a){ (a.g||[]).forEach(function(g){ var k=g.gl||g.t, m=M[k]; if(!m){ m=M[k]={t:g.t, n:0, x:x, a:a, g:g}; out.push(m); } m.n++; if(rgmFind(a.t, g)) m.has=1; }); }); }); }); return out.filter(function(m){ return !m.has; }).sort(function(a,b){ return b.n-a.n; }).slice(0,6); }
+  function rgmFill(L){ var need=L.filter(function(g){ return !g.qs.length; }); if(!need.length || !aiLive()) return Promise.resolve();
+    return rdgGen("You write reading-grammar practice for a Japanese adult learner of English (about CEFR "+lvCefr()+", target IELTS "+targetBand()+"). For EACH item below, the learner met this grammar point in a reading passage and found it hard.\n"+need.map(function(g, i){ return (i+1)+". Grammar: "+g.t+"\n   Sentence: "+g.s+"\n   Words: "+g.q; }).join("\n")
+      +"\nFor each item write 3 NEW English sentences (12-24 words, IELTS or business reading style, on different topics) that use the same grammar point, easy vocabulary (CEFR B1-B2), so that only the grammar is hard. For each sentence give: ok = the correct natural Japanese meaning; ng = 2 wrong Japanese meanings that a reader would choose if they misread exactly this grammar (similar length and style, clearly wrong for this sentence, never also acceptable); why = 日本語1〜2文で、この文法をどう読めば正しい意味になるか。 Check that only ok is correct.\nReply with only JSON: {\"items\":[{\"n\":1,\"qs\":[{\"e\":\"English sentence\",\"ok\":\"正しい意味\",\"ng\":[\"誤り1\",\"誤り2\"],\"why\":\"説明\"}]}]}", "medium").then(function(d){ var I=d && Array.isArray(d.items) ? d.items : []; I.forEach(function(it, i){ if(!rdlObj(it)) return; var g=need[(parseInt(it.n,10)||i+1)-1]; if(!g || g.qs.length) return; g.qs=(Array.isArray(it.qs)?it.qs:[]).filter(rdlObj).map(function(q){ var n=Array.isArray(q.ng)?q.ng:[]; return {e:sTxt(q.e,300), o:[sTxt(q.ok,240), sTxt(n[0],240), sTxt(n[1],240)], w:sTxt(q.why,400)}; }).filter(function(q){ return q.e && rgmQok(q); }).slice(0,3); }); saveStore(); }).catch(function(){}); }
+  function rgmMark(g, ok){ g.st=ok ? Math.min(6, g.st+1) : Math.max(0, g.st-2); g.due=dateAdd(ok ? WDK_IV[Math.max(0, g.st-1)] : 1); g.last=todayKey(); if(!ok) g.ng=(g.ng||0)+1; saveStore(); }
+  function rgmSen(g, cls){ var d=el("div",cls||"rgms"), i=g.q?g.s.toLowerCase().indexOf(g.q.toLowerCase()):-1; d.setAttribute("lang","en"); if(i<0){ d.textContent=g.s; return d; } d.appendChild(document.createTextNode(g.s.slice(0,i))); d.appendChild(el("b",null,g.s.substr(i, g.q.length))); d.appendChild(document.createTextNode(g.s.slice(i+g.q.length))); return d; }
+  function rgmDots(g){ return wdkDots({s:g.st}); }
+  function rgmHome(){ openSheet(function(s, tok){ stMark("read", tok); s.classList.add("rdgs"); s.appendChild(el("h3",null,"長文の文法")); var box=el("div","stack"); s.appendChild(box);
+      function draw(){ box.textContent=""; var L=rgmSt().L, n=rgmPlan().length, M=rgmMore();
+        if(L.length){ var go=el("button","btn hot",n?"練習する "+n+"個":"今日の分は終わり"); go.type="button"; go.disabled=!n; go.addEventListener("click", rgmRun); box.appendChild(go); var lf=rgmLeft(); if(n) box.appendChild(el("div","sub rdgsm",(lf>n?"待っているのは "+lf+"個 ・ ":"")+"問題づくりは最初だけ約3円"));
+          var bl=el("div","rdllist"); L.slice().reverse().forEach(function(g){ var r=el("button","rdlrow"); r.type="button"; var t=el("div","t"); t.appendChild(el("b",null,g.t)); var e=el("span","rgmc",g.s); e.setAttribute("lang","en"); t.appendChild(e); r.appendChild(t); r.appendChild(rgmDots(g)); r.addEventListener("click", function(){ rgmOne(g); }); bl.appendChild(r); }); box.appendChild(bl); }
+        else box.appendChild(el("div","card empty","「しくみを読む」で、引っかかった文法の「＋ あとで練習」を押すと、ここに集まります。"));
+        if(M.length){ box.appendChild(el("div","rdglb","読んだ長文に出てきた文法")); var ml=el("div","rdllist"); M.forEach(function(m){ var r=el("div","rgwr"), t=el("div","t"); t.appendChild(el("b",null,m.t)); var e=el("span","rgmc",m.a.t); e.setAttribute("lang","en"); t.appendChild(e); r.appendChild(t); var b=el("button","chip","＋ 練習"); b.type="button"; b.setAttribute("aria-label", m.t+" を練習に入れる"); b.addEventListener("click", function(){ if(rgmAdd(m.x, m.a, m.g)) draw(); }); r.appendChild(b); ml.appendChild(r); }); box.appendChild(ml); } }
+      draw(); closeBtn(s); }); }
+  function rgmLinks(c, g){ if(g.gl){ var b=el("button","lnk","この文法のくわしい説明 ›"); b.type="button"; b.addEventListener("click", function(){ glOpen(g.gl); }); c.appendChild(b); } }
+  function rgmOne(g){ openSheet(function(s, tok){ stMark("read", tok); s.classList.add("rdgs"); rdlBack(s, "長文の文法", rgmHome); var c=el("div","card rgmcd"); c.appendChild(el("b","rgmt",g.t)); c.appendChild(rgmSen(g)); if(g.ja) c.appendChild(el("div","rgmj",g.ja)); c.appendChild(el("div","wdknt",g.x)); rgmLinks(c, g); c.appendChild(el("div","sub",(g.p?"「"+g.p+"」より ・ ":"")+(g.due?"次は "+rdlWhen(g.due):"まだ練習していません"))); s.appendChild(c);
+      if(rdlGet(g.pid)){ var o=el("button","btn ghost","この長文を開く"); o.type="button"; o.addEventListener("click", function(){ rdlPage(g.pid); }); s.appendChild(o); } var d=el("button","lnk rdldel","この文法を練習から外す"); d.type="button"; d.addEventListener("click", function(){ rgmDrop(g); toast("外しました"); rgmHome(); }); s.appendChild(d); closeBtn(s); }); }
+  function rgmRun(){ var Q=rgmPlan(), tot=Q.length, i=0, good=0, bad=[]; if(!tot){ rgmHome(); return; } var fill=rgmBusy=rgmBusy||rgmFill(Q).then(function(){ rgmBusy=null; });
+    openSheet(function(s, tok){ stMark("read", tok); s.classList.add("rdgs"); s.appendChild(el("h3",null,"長文の文法")); var hd=el("div","wdkhd"), pg=el("div","rnwg"), pf=el("i"), ct=el("span","rdlct"), area=el("div","stack"); pg.appendChild(pf); hd.appendChild(pg); hd.appendChild(ct); s.appendChild(hd); s.appendChild(area); var cl=el("button","btn ghost","やめる(ここまでは記録)"); cl.type="button"; cl.addEventListener("click", closeSheet); s.appendChild(cl);
+      function btn(t, c, fn){ var b=el("button","btn "+c,t); b.type="button"; b.addEventListener("click", function(){ if(b._d) return; b._d=1; fn(); }); return b; }
+      function show(){ if(tok!==sheetToken) return; area.textContent=""; s.scrollTop=0; if(i>=tot){ end(); return; } pf.style.width=(i/tot*100).toFixed(0)+"%"; ct.textContent=(i+1)+"/"+tot; var g=Q[i], c=el("div","card rgmcd"); c.appendChild(el("div","rdglb","長文で出会った文")); c.appendChild(rgmSen(g)); area.appendChild(c);
+        var rv=btn("意味を言えたら、答えを見る","hot",function(){ rv.remove(); if(g.ja) c.appendChild(el("div","rgmj",g.ja)); c.appendChild(el("b","rgmt",g.t)); c.appendChild(el("div","wdknt",g.x)); rgmLinks(c, g); next(g); }); area.appendChild(rv); }
+      function self(g){ var w=el("div","rdgnx"); w.appendChild(btn("まだ","ghost",function(){ done(g, false); })); w.appendChild(btn("読めた","hot",function(){ done(g, true); })); area.appendChild(w); }
+      function next(g){ if(!g.qs.length && rgmBusy){ var w=loadingCard("同じ文法の新しい問題を作っています…"); area.appendChild(w); fill.then(function(){ if(tok!==sheetToken || !w.isConnected) return; w.remove(); ask(g); }); } else ask(g); }
+      function ask(g){ if(!g.qs.length){ area.appendChild(el("div","sub rdgsm",(aiLive()?"新しい問題を作れなかったので":NOAI()+"ので")+"、自分で確かめます")); self(g); return; } var q=g.qs[(g.qi||0)%g.qs.length], c=el("div","card rgmcd"), O=[0,1,2]; for(var k=2;k>0;k--){ var r=Math.floor(Math.random()*(k+1)), z=O[k]; O[k]=O[r]; O[r]=z; }
+        c.appendChild(el("div","rdglb","同じ文法の、新しい文。意味は?")); var e=el("div","rgms",q.e); e.setAttribute("lang","en"); c.appendChild(e); var ops=el("div","rgmo"); O.forEach(function(v){ var b=el("button","rgmop",q.o[v]); b.type="button"; b.addEventListener("click", function(){ if(ops._d) return; ops._d=1; var ok=v===0; g.qi=(g.qi||0)+1; ops.querySelectorAll("button").forEach(function(y, j){ y.disabled=true; if(O[j]===0){ y.classList.add("ok"); y.textContent="✓ "+y.textContent; } else if(y===b){ y.classList.add("ng"); y.textContent="× "+y.textContent; } }); mark(g, ok); c.appendChild(el("div","rgmr",ok?"正解":"ここで引っかかりました")); if(q.w) c.appendChild(el("div","wdknt",q.w)); var n=btn(i+1<tot?"次へ":"終わり","hot",function(){ i++; show(); }); area.appendChild(n); try{ n.scrollIntoView({block:"nearest"}); }catch(e2){} }); ops.appendChild(b); }); c.appendChild(ops); area.appendChild(c); try{ c.scrollIntoView({block:"start"}); }catch(e3){} }
+      function mark(g, ok){ rgmMark(g, ok); if(ok) good++; else bad.push(g); }
+      function done(g, ok){ mark(g, ok); i++; show(); }
+      function end(){ hd.remove(); cl.remove(); var c=el("div","card sumhead"); c.appendChild(el("span","big",good+"/"+tot)); c.appendChild(el("div",null,bad.length?"明日また出ます:"+bad.map(function(g){ return g.t; }).join("、"):"ぜんぶ読めました")); area.appendChild(c); var n=rgmPlan().length; if(n) area.appendChild(btn("続ける "+n+"個","hot",rgmRun)); area.appendChild(btn("一覧","ghost",rgmHome)); closeBtn(area); }
+      show(); }); }
+  // 読むタブの「まとめて練習」
+  function rgmBox(s){ var W=rgwPlan(), wn=W.rv.length+W.nw.length, G=rgmSt().L.length, gn=rgmLeft(); s.appendChild(el("div","rdglb rgmlb","長文で出会ったものを練習")); var g=el("div","rdltools"); [["単語",wn?"今日 "+wn+"語":W.all?W.all+"語":"まだなし",wn,rgwHome],["文法",gn?"今日 "+Math.min(RGM_N,gn)+"個":G?G+"個":"まだなし",gn,rgmHome]].forEach(function(z){ var b=el("button","card rgmtl"+(z[2]?" on":"")); b.type="button"; b.appendChild(el("b",null,z[0])); b.appendChild(el("span",null,z[1])); b.addEventListener("click", z[3]); g.appendChild(b); }); s.appendChild(g); }
 
   // ================= 必須の単語帳(wdk)=================
   // IELTSに必須の語と、自分の仕事・経歴に必須の語を選んで登録し、めくって覚える。表現帳(40個を会話で使う)とは別で、クリア・レベル・XPには入れない。
@@ -16080,7 +16213,7 @@ var mrS=mockRate(); var fine=el("div","fine","時間はおおよその目安で�
   function wdkBack(c, x, noHead){ if(!noHead){ var h=el("div","wdkw"), b=el("b",null,x.w); b.setAttribute("lang","en"); h.appendChild(b); h.appendChild(wdkSay(x.w)); c.appendChild(h); }
     c.appendChild(el("div","wdkja", x.ja||(WDK_BUSY[x.w]?"意味を用意しています…":aiLive()?"意味を出せませんでした":NOAI()+"、意味を出せません"))); if(x.pos) c.appendChild(el("div","wdkps",x.pos));
     if(x.ex){ var e=el("div","wdkeb"), t=el("div","t"); t.appendChild(wdkEx(x)); if(x.exja) t.appendChild(el("span",null,x.exja)); e.appendChild(t); e.appendChild(wdkSay(x.ex)); c.appendChild(e); }
-    if(x.col.length){ var cl=el("div","vcol"); x.col.forEach(function(z){ var s=el("span",null,z); s.setAttribute("lang","en"); cl.appendChild(s); }); c.appendChild(cl); } if(x.note) c.appendChild(el("div","wdknt",x.note)); if(x.why) c.appendChild(el("div","wdknt","使う場面:"+x.why)); }
+    if(x.col.length){ var cl=el("div","vcol"); x.col.forEach(function(z){ var s=el("span",null,z); s.setAttribute("lang","en"); cl.appendChild(s); }); c.appendChild(cl); } if(x.note) c.appendChild(el("div","wdknt",x.note)); if(x.why) c.appendChild(el("div","wdknt","使う場面:"+x.why)); if(x.sr) c.appendChild(el("div","wdknt","長文では:"+x.sr)); }
   // ---- 入口 ----
   function wdkBox(list){ var S=wdkSt(), c=el("div","card wdkbx"); list.appendChild(c); var h=el("div","vbh"); h.appendChild(el("b",null,"必須の単語帳")); c.appendChild(h);
     if(!S.L.length){ c.appendChild(el("div","sub","IELTSに必須の語と、自分の仕事・経歴に必須の語を登録して、めくって覚えます。")); }
